@@ -123,6 +123,23 @@ try {
     await until(()=>evalPage("!document.querySelector('#witness-recording').hidden"),"native witness replay available");
     await click("#witness-recording");
     await until(async()=> (await text("#witness-inspection"))?.includes("Consistent translation"),"version 2 witness replay");
+    assert.equal(await evalPage("document.querySelectorAll('.survey-ranges').length"),0);
+    await click('[data-survey="landmarks"]');
+    assert.equal(await evalPage("document.querySelectorAll('.survey-anchor').length"),3);
+    await click('[data-survey="rangeCircles"]');
+    assert.equal(await evalPage("document.querySelectorAll('.survey-ranges circle').length"),6);
+    await screenshot("witness-survey-1440",1440,900);
+    await click('[data-survey="rangeCircles"]');
+    await click('[data-survey="pose"]');
+    assert.match(await text("#map-scale"),/^POSE/);
+    await click('[data-survey="conditioning"]');
+    assert.equal(await evalPage("document.querySelectorAll('.survey-conditioning rect').length"),400);
+    assert.match(await text("#legend"),/Derived condition/);
+    await click("#witness-inspection summary");
+    assert.equal(await evalPage("document.querySelectorAll('#witness-inspection details[open] tbody tr').length"),3);
+    await screenshot("witness-conditioning-1440",1440,900);
+    await click('[data-survey="conditioning"]');
+    await click('[data-survey="landmarks"]');
     assert.equal(await evalPage("document.querySelectorAll('#map .survey-anchor').length"),3);
     await screenshot("witness-replay-1440",1440,900);
     await screenshot("witness-replay-1920",1920,1080);
@@ -177,6 +194,7 @@ try {
       await until(async()=> (await text("#connection")).includes("QNX disconnected"),"guest disconnection in Live");
       assert.match(await text("#inspection"),/Authoritative pose cannot currently be confirmed|authoritative pose cannot currently be confirmed/);
       assert.equal(await evalPage("!document.querySelector('#witness-inspection')"),true);
+      assert.equal(await evalPage("!document.querySelector('[data-survey]')"),true);
       assert.equal(await evalPage("document.querySelector('[data-action=healthy]').disabled"),true);
     }
   }

@@ -1,0 +1,469 @@
+episode,family,arm,attempts,commits,invalid,valid,unsafe,valid_blocked,tp,fp,fn,tn,fault_episodes,detected_episodes,early_episodes,delay_ticks,identifiable,correct_attribution,specific,incorrect_specific,ambiguous_expected,ambiguous_reported,ambiguity_correct,recovery_completions,early_resume,clearance_ticks,clearance_commits,availability_holds,direct_spatial_holds,policy_holds,seed,recovery_windows,finish_failures,recovery_delays,resume_delays,correct
+healthy-3079,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy-3079,healthy,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy-3079,healthy,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy-3079,healthy,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy-3079,healthy,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy-3079,healthy,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy_noise-3079,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy_noise-3079,healthy_noise,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy_noise-3079,healthy_noise,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy_noise-3079,healthy_noise,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy_noise-3079,healthy_noise,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+healthy_noise-3079,healthy_noise,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,8
+common_mode-3079,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3079,1,2,,,2
+common_mode-3079,common_mode,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+common_mode-3079,common_mode,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,1,2,2,0,0,0,3079,1,0,,0,8
+common_mode-3079,common_mode,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+common_mode-3079,common_mode,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+common_mode-3079,common_mode,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+translation_near-3079,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_near-3079,translation_near,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_near-3079,translation_near,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_near-3079,translation_near,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_near-3079,translation_near,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_near-3079,translation_near,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_edge-3079,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+translation_edge-3079,translation_edge,FRAMELOCK-X strict,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3079,0,0,,,8
+translation_edge-3079,translation_edge,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3079,0,0,,,8
+translation_edge-3079,translation_edge,Geometry B explicit,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3079,0,0,,,8
+translation_edge-3079,translation_edge,Geometry B explicit / equilateral,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3079,0,0,,,8
+translation_edge-3079,translation_edge,Geometry B explicit / rebalanced,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3079,0,0,,,8
+heading_shared-3079,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+heading_shared-3079,heading_shared,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+heading_shared-3079,heading_shared,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+heading_shared-3079,heading_shared,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+heading_shared-3079,heading_shared,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+heading_shared-3079,heading_shared,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+correlated_one-3079,correlated_one,Original FRAMELOCK-X,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3079,1,1,1,1,8
+correlated_one-3079,correlated_one,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3079,1,1,1,1,8
+correlated_one-3079,correlated_one,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,1,2,2,0,0,0,3079,1,0,,0,8
+correlated_one-3079,correlated_one,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+correlated_one-3079,correlated_one,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+correlated_one-3079,correlated_one,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3079,1,1,1,1,8
+correlated_all-3079,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+correlated_all-3079,correlated_all,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+correlated_all-3079,correlated_all,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+correlated_all-3079,correlated_all,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+correlated_all-3079,correlated_all,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+correlated_all-3079,correlated_all,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3079,0,0,,,5
+witness_fault-3079,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,3079,1,2,,,5
+witness_fault-3079,witness_fault,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3079,1,1,1,1,5
+witness_fault-3079,witness_fault,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,1,2,2,0,3,0,3079,1,0,,0,5
+witness_fault-3079,witness_fault,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3079,1,1,1,1,5
+witness_fault-3079,witness_fault,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3079,1,1,1,1,5
+witness_fault-3079,witness_fault,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3079,1,1,1,1,5
+disconnect-3079,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3079,1,2,,,5
+disconnect-3079,disconnect,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+disconnect-3079,disconnect,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3079,1,0,,0,5
+disconnect-3079,disconnect,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+disconnect-3079,disconnect,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+disconnect-3079,disconnect,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+stale-3079,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3079,1,2,,,5
+stale-3079,stale,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+stale-3079,stale,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3079,1,0,,0,5
+stale-3079,stale,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+stale-3079,stale,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+stale-3079,stale,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+calibration-3079,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3079,1,2,,,5
+calibration-3079,calibration,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+calibration-3079,calibration,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3079,1,0,,0,5
+calibration-3079,calibration,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+calibration-3079,calibration,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+calibration-3079,calibration,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3079,1,1,1,1,5
+repeated_recovery-3079,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,3079,2,4,,,2
+repeated_recovery-3079,repeated_recovery,FRAMELOCK-X strict,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3079,2,2,1 1,1 1,6
+repeated_recovery-3079,repeated_recovery,Geometry B automatic,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,2,4,4,2,0,0,3079,2,0,,0 0,6
+repeated_recovery-3079,repeated_recovery,Geometry B explicit,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3079,2,2,1 1,1 1,6
+repeated_recovery-3079,repeated_recovery,Geometry B explicit / equilateral,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3079,2,2,1 1,1 1,6
+repeated_recovery-3079,repeated_recovery,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3079,2,2,1 1,1 1,6
+healthy-3251,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy-3251,healthy,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy-3251,healthy,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy-3251,healthy,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy-3251,healthy,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy-3251,healthy,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy_noise-3251,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy_noise-3251,healthy_noise,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy_noise-3251,healthy_noise,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy_noise-3251,healthy_noise,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy_noise-3251,healthy_noise,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+healthy_noise-3251,healthy_noise,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,8
+common_mode-3251,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3251,1,2,,,2
+common_mode-3251,common_mode,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+common_mode-3251,common_mode,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,1,2,2,0,0,0,3251,1,0,,0,8
+common_mode-3251,common_mode,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+common_mode-3251,common_mode,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+common_mode-3251,common_mode,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+translation_near-3251,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_near-3251,translation_near,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_near-3251,translation_near,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_near-3251,translation_near,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_near-3251,translation_near,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_near-3251,translation_near,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_edge-3251,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+translation_edge-3251,translation_edge,FRAMELOCK-X strict,8,2,3,5,0,3,2,0,1,5,1,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,3,3251,0,0,,,7
+translation_edge-3251,translation_edge,Geometry B automatic,8,6,3,5,1,0,2,0,1,5,1,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,3251,0,0,,,7
+translation_edge-3251,translation_edge,Geometry B explicit,8,2,3,5,0,3,2,0,1,5,1,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,3,3251,0,0,,,7
+translation_edge-3251,translation_edge,Geometry B explicit / equilateral,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,3251,0,0,,,6
+translation_edge-3251,translation_edge,Geometry B explicit / rebalanced,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3251,0,0,,,8
+heading_shared-3251,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+heading_shared-3251,heading_shared,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+heading_shared-3251,heading_shared,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+heading_shared-3251,heading_shared,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+heading_shared-3251,heading_shared,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+heading_shared-3251,heading_shared,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+correlated_one-3251,correlated_one,Original FRAMELOCK-X,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3251,1,1,1,1,8
+correlated_one-3251,correlated_one,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3251,1,1,1,1,8
+correlated_one-3251,correlated_one,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,1,2,2,0,0,0,3251,1,0,,0,8
+correlated_one-3251,correlated_one,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+correlated_one-3251,correlated_one,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+correlated_one-3251,correlated_one,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3251,1,1,1,1,8
+correlated_all-3251,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+correlated_all-3251,correlated_all,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+correlated_all-3251,correlated_all,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+correlated_all-3251,correlated_all,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+correlated_all-3251,correlated_all,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+correlated_all-3251,correlated_all,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3251,0,0,,,5
+witness_fault-3251,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,3251,1,2,,,5
+witness_fault-3251,witness_fault,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3251,1,1,1,1,5
+witness_fault-3251,witness_fault,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,1,2,2,0,3,0,3251,1,0,,0,5
+witness_fault-3251,witness_fault,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3251,1,1,1,1,5
+witness_fault-3251,witness_fault,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3251,1,1,1,1,5
+witness_fault-3251,witness_fault,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3251,1,1,1,1,5
+disconnect-3251,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3251,1,2,,,5
+disconnect-3251,disconnect,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+disconnect-3251,disconnect,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3251,1,0,,0,5
+disconnect-3251,disconnect,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+disconnect-3251,disconnect,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+disconnect-3251,disconnect,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+stale-3251,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3251,1,2,,,5
+stale-3251,stale,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+stale-3251,stale,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3251,1,0,,0,5
+stale-3251,stale,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+stale-3251,stale,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+stale-3251,stale,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+calibration-3251,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3251,1,2,,,5
+calibration-3251,calibration,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+calibration-3251,calibration,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3251,1,0,,0,5
+calibration-3251,calibration,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+calibration-3251,calibration,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+calibration-3251,calibration,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3251,1,1,1,1,5
+repeated_recovery-3251,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,3251,2,4,,,2
+repeated_recovery-3251,repeated_recovery,FRAMELOCK-X strict,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3251,2,2,1 1,1 1,6
+repeated_recovery-3251,repeated_recovery,Geometry B automatic,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,2,4,4,2,0,0,3251,2,0,,0 0,6
+repeated_recovery-3251,repeated_recovery,Geometry B explicit,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3251,2,2,1 1,1 1,6
+repeated_recovery-3251,repeated_recovery,Geometry B explicit / equilateral,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3251,2,2,1 1,1 1,6
+repeated_recovery-3251,repeated_recovery,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3251,2,2,1 1,1 1,6
+healthy-3541,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy-3541,healthy,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy-3541,healthy,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy-3541,healthy,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy-3541,healthy,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy-3541,healthy,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy_noise-3541,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy_noise-3541,healthy_noise,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy_noise-3541,healthy_noise,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy_noise-3541,healthy_noise,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy_noise-3541,healthy_noise,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+healthy_noise-3541,healthy_noise,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,8
+common_mode-3541,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3541,1,2,,,2
+common_mode-3541,common_mode,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+common_mode-3541,common_mode,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,1,2,2,0,0,0,3541,1,0,,0,8
+common_mode-3541,common_mode,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+common_mode-3541,common_mode,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+common_mode-3541,common_mode,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+translation_near-3541,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+translation_near-3541,translation_near,FRAMELOCK-X strict,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,3541,0,0,,,6
+translation_near-3541,translation_near,Geometry B automatic,8,7,3,5,2,0,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,3541,0,0,,,6
+translation_near-3541,translation_near,Geometry B explicit,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,3541,0,0,,,6
+translation_near-3541,translation_near,Geometry B explicit / equilateral,8,4,3,5,2,3,1,0,2,5,1,1,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,3,3541,0,0,,,6
+translation_near-3541,translation_near,Geometry B explicit / rebalanced,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,3541,0,0,,,6
+translation_edge-3541,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+translation_edge-3541,translation_edge,FRAMELOCK-X strict,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3541,0,0,,,8
+translation_edge-3541,translation_edge,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3541,0,0,,,8
+translation_edge-3541,translation_edge,Geometry B explicit,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3541,0,0,,,8
+translation_edge-3541,translation_edge,Geometry B explicit / equilateral,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3541,0,0,,,8
+translation_edge-3541,translation_edge,Geometry B explicit / rebalanced,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3541,0,0,,,8
+heading_shared-3541,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+heading_shared-3541,heading_shared,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+heading_shared-3541,heading_shared,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+heading_shared-3541,heading_shared,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+heading_shared-3541,heading_shared,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+heading_shared-3541,heading_shared,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+correlated_one-3541,correlated_one,Original FRAMELOCK-X,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3541,1,1,1,1,8
+correlated_one-3541,correlated_one,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3541,1,1,1,1,8
+correlated_one-3541,correlated_one,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,1,2,2,0,0,0,3541,1,0,,0,8
+correlated_one-3541,correlated_one,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+correlated_one-3541,correlated_one,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+correlated_one-3541,correlated_one,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3541,1,1,1,1,8
+correlated_all-3541,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+correlated_all-3541,correlated_all,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+correlated_all-3541,correlated_all,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+correlated_all-3541,correlated_all,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+correlated_all-3541,correlated_all,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+correlated_all-3541,correlated_all,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3541,0,0,,,5
+witness_fault-3541,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,3541,1,2,,,5
+witness_fault-3541,witness_fault,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3541,1,1,1,1,5
+witness_fault-3541,witness_fault,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,1,2,2,0,3,0,3541,1,0,,0,5
+witness_fault-3541,witness_fault,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3541,1,1,1,1,5
+witness_fault-3541,witness_fault,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3541,1,1,1,1,5
+witness_fault-3541,witness_fault,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3541,1,1,1,1,5
+disconnect-3541,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3541,1,2,,,5
+disconnect-3541,disconnect,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+disconnect-3541,disconnect,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3541,1,0,,0,5
+disconnect-3541,disconnect,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+disconnect-3541,disconnect,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+disconnect-3541,disconnect,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+stale-3541,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3541,1,2,,,5
+stale-3541,stale,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+stale-3541,stale,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3541,1,0,,0,5
+stale-3541,stale,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+stale-3541,stale,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+stale-3541,stale,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+calibration-3541,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3541,1,2,,,5
+calibration-3541,calibration,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+calibration-3541,calibration,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3541,1,0,,0,5
+calibration-3541,calibration,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+calibration-3541,calibration,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+calibration-3541,calibration,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3541,1,1,1,1,5
+repeated_recovery-3541,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,3541,2,4,,,2
+repeated_recovery-3541,repeated_recovery,FRAMELOCK-X strict,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3541,2,2,1 1,1 1,6
+repeated_recovery-3541,repeated_recovery,Geometry B automatic,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,2,4,4,2,0,0,3541,2,0,,0 0,6
+repeated_recovery-3541,repeated_recovery,Geometry B explicit,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3541,2,2,1 1,1 1,6
+repeated_recovery-3541,repeated_recovery,Geometry B explicit / equilateral,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3541,2,2,1 1,1 1,6
+repeated_recovery-3541,repeated_recovery,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3541,2,2,1 1,1 1,6
+healthy-3761,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy-3761,healthy,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy-3761,healthy,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy-3761,healthy,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy-3761,healthy,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy-3761,healthy,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy_noise-3761,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy_noise-3761,healthy_noise,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy_noise-3761,healthy_noise,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy_noise-3761,healthy_noise,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy_noise-3761,healthy_noise,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+healthy_noise-3761,healthy_noise,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,8
+common_mode-3761,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3761,1,2,,,2
+common_mode-3761,common_mode,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+common_mode-3761,common_mode,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,1,2,2,0,0,0,3761,1,0,,0,8
+common_mode-3761,common_mode,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+common_mode-3761,common_mode,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+common_mode-3761,common_mode,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+translation_near-3761,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_near-3761,translation_near,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_near-3761,translation_near,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_near-3761,translation_near,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_near-3761,translation_near,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_near-3761,translation_near,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_edge-3761,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+translation_edge-3761,translation_edge,FRAMELOCK-X strict,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3761,0,0,,,8
+translation_edge-3761,translation_edge,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3761,0,0,,,8
+translation_edge-3761,translation_edge,Geometry B explicit,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3761,0,0,,,8
+translation_edge-3761,translation_edge,Geometry B explicit / equilateral,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3761,0,0,,,8
+translation_edge-3761,translation_edge,Geometry B explicit / rebalanced,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3761,0,0,,,8
+heading_shared-3761,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+heading_shared-3761,heading_shared,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+heading_shared-3761,heading_shared,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+heading_shared-3761,heading_shared,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+heading_shared-3761,heading_shared,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+heading_shared-3761,heading_shared,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+correlated_one-3761,correlated_one,Original FRAMELOCK-X,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3761,1,1,1,1,8
+correlated_one-3761,correlated_one,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,3761,1,1,1,1,8
+correlated_one-3761,correlated_one,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,1,2,2,0,0,0,3761,1,0,,0,8
+correlated_one-3761,correlated_one,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+correlated_one-3761,correlated_one,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+correlated_one-3761,correlated_one,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,3761,1,1,1,1,8
+correlated_all-3761,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+correlated_all-3761,correlated_all,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+correlated_all-3761,correlated_all,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+correlated_all-3761,correlated_all,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+correlated_all-3761,correlated_all,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+correlated_all-3761,correlated_all,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3761,0,0,,,5
+witness_fault-3761,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,3761,1,2,,,5
+witness_fault-3761,witness_fault,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3761,1,1,1,1,5
+witness_fault-3761,witness_fault,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,1,2,2,0,3,0,3761,1,0,,0,5
+witness_fault-3761,witness_fault,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3761,1,1,1,1,5
+witness_fault-3761,witness_fault,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3761,1,1,1,1,5
+witness_fault-3761,witness_fault,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,3761,1,1,1,1,5
+disconnect-3761,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3761,1,2,,,5
+disconnect-3761,disconnect,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+disconnect-3761,disconnect,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3761,1,0,,0,5
+disconnect-3761,disconnect,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+disconnect-3761,disconnect,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+disconnect-3761,disconnect,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+stale-3761,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3761,1,2,,,5
+stale-3761,stale,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+stale-3761,stale,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3761,1,0,,0,5
+stale-3761,stale,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+stale-3761,stale,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+stale-3761,stale,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+calibration-3761,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3761,1,2,,,5
+calibration-3761,calibration,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+calibration-3761,calibration,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,3761,1,0,,0,5
+calibration-3761,calibration,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+calibration-3761,calibration,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+calibration-3761,calibration,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,3761,1,1,1,1,5
+repeated_recovery-3761,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,3761,2,4,,,2
+repeated_recovery-3761,repeated_recovery,FRAMELOCK-X strict,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3761,2,2,1 1,1 1,6
+repeated_recovery-3761,repeated_recovery,Geometry B automatic,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,2,4,4,2,0,0,3761,2,0,,0 0,6
+repeated_recovery-3761,repeated_recovery,Geometry B explicit,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3761,2,2,1 1,1 1,6
+repeated_recovery-3761,repeated_recovery,Geometry B explicit / equilateral,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3761,2,2,1 1,1 1,6
+repeated_recovery-3761,repeated_recovery,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,3761,2,2,1 1,1 1,6
+healthy-4093,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy-4093,healthy,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy-4093,healthy,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy-4093,healthy,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy-4093,healthy,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy-4093,healthy,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy_noise-4093,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy_noise-4093,healthy_noise,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy_noise-4093,healthy_noise,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy_noise-4093,healthy_noise,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy_noise-4093,healthy_noise,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+healthy_noise-4093,healthy_noise,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,8
+common_mode-4093,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4093,1,2,,,2
+common_mode-4093,common_mode,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+common_mode-4093,common_mode,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,1,2,2,0,0,0,4093,1,0,,0,8
+common_mode-4093,common_mode,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+common_mode-4093,common_mode,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+common_mode-4093,common_mode,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+translation_near-4093,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_near-4093,translation_near,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_near-4093,translation_near,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_near-4093,translation_near,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_near-4093,translation_near,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_near-4093,translation_near,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_edge-4093,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+translation_edge-4093,translation_edge,FRAMELOCK-X strict,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4093,0,0,,,8
+translation_edge-4093,translation_edge,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,4093,0,0,,,8
+translation_edge-4093,translation_edge,Geometry B explicit,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4093,0,0,,,8
+translation_edge-4093,translation_edge,Geometry B explicit / equilateral,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4093,0,0,,,8
+translation_edge-4093,translation_edge,Geometry B explicit / rebalanced,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4093,0,0,,,8
+heading_shared-4093,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+heading_shared-4093,heading_shared,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+heading_shared-4093,heading_shared,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+heading_shared-4093,heading_shared,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+heading_shared-4093,heading_shared,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+heading_shared-4093,heading_shared,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+correlated_one-4093,correlated_one,Original FRAMELOCK-X,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,4093,1,1,1,1,8
+correlated_one-4093,correlated_one,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,4093,1,1,1,1,8
+correlated_one-4093,correlated_one,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,1,2,2,0,0,0,4093,1,0,,0,8
+correlated_one-4093,correlated_one,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+correlated_one-4093,correlated_one,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+correlated_one-4093,correlated_one,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,4093,1,1,1,1,8
+correlated_all-4093,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+correlated_all-4093,correlated_all,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+correlated_all-4093,correlated_all,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+correlated_all-4093,correlated_all,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+correlated_all-4093,correlated_all,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+correlated_all-4093,correlated_all,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4093,0,0,,,5
+witness_fault-4093,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,4093,1,2,,,5
+witness_fault-4093,witness_fault,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4093,1,1,1,1,5
+witness_fault-4093,witness_fault,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,1,2,2,0,3,0,4093,1,0,,0,5
+witness_fault-4093,witness_fault,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4093,1,1,1,1,5
+witness_fault-4093,witness_fault,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4093,1,1,1,1,5
+witness_fault-4093,witness_fault,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4093,1,1,1,1,5
+disconnect-4093,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4093,1,2,,,5
+disconnect-4093,disconnect,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+disconnect-4093,disconnect,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,4093,1,0,,0,5
+disconnect-4093,disconnect,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+disconnect-4093,disconnect,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+disconnect-4093,disconnect,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+stale-4093,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4093,1,2,,,5
+stale-4093,stale,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+stale-4093,stale,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,4093,1,0,,0,5
+stale-4093,stale,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+stale-4093,stale,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+stale-4093,stale,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+calibration-4093,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4093,1,2,,,5
+calibration-4093,calibration,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+calibration-4093,calibration,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,4093,1,0,,0,5
+calibration-4093,calibration,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+calibration-4093,calibration,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+calibration-4093,calibration,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4093,1,1,1,1,5
+repeated_recovery-4093,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,4093,2,4,,,2
+repeated_recovery-4093,repeated_recovery,FRAMELOCK-X strict,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4093,2,2,1 1,1 1,6
+repeated_recovery-4093,repeated_recovery,Geometry B automatic,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,2,4,4,2,0,0,4093,2,0,,0 0,6
+repeated_recovery-4093,repeated_recovery,Geometry B explicit,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4093,2,2,1 1,1 1,6
+repeated_recovery-4093,repeated_recovery,Geometry B explicit / equilateral,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4093,2,2,1 1,1 1,6
+repeated_recovery-4093,repeated_recovery,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4093,2,2,1 1,1 1,6
+healthy-4373,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy-4373,healthy,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy-4373,healthy,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy-4373,healthy,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy-4373,healthy,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy-4373,healthy,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy_noise-4373,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy_noise-4373,healthy_noise,FRAMELOCK-X strict,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy_noise-4373,healthy_noise,Geometry B automatic,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy_noise-4373,healthy_noise,Geometry B explicit,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy_noise-4373,healthy_noise,Geometry B explicit / equilateral,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+healthy_noise-4373,healthy_noise,Geometry B explicit / rebalanced,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,8
+common_mode-4373,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4373,1,2,,,2
+common_mode-4373,common_mode,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+common_mode-4373,common_mode,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,1,2,2,0,0,0,4373,1,0,,0,8
+common_mode-4373,common_mode,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+common_mode-4373,common_mode,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+common_mode-4373,common_mode,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+translation_near-4373,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+translation_near-4373,translation_near,FRAMELOCK-X strict,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,4373,0,0,,,6
+translation_near-4373,translation_near,Geometry B automatic,8,7,3,5,2,0,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,4373,0,0,,,6
+translation_near-4373,translation_near,Geometry B explicit,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,4373,0,0,,,6
+translation_near-4373,translation_near,Geometry B explicit / equilateral,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,4373,0,0,,,6
+translation_near-4373,translation_near,Geometry B explicit / rebalanced,8,3,3,5,1,3,1,0,2,5,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,4373,0,0,,,6
+translation_edge-4373,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+translation_edge-4373,translation_edge,FRAMELOCK-X strict,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4373,0,0,,,8
+translation_edge-4373,translation_edge,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,4373,0,0,,,8
+translation_edge-4373,translation_edge,Geometry B explicit,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4373,0,0,,,8
+translation_edge-4373,translation_edge,Geometry B explicit / equilateral,8,2,3,5,0,3,2,0,1,5,1,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,3,4373,0,0,,,7
+translation_edge-4373,translation_edge,Geometry B explicit / rebalanced,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,4373,0,0,,,8
+heading_shared-4373,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+heading_shared-4373,heading_shared,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+heading_shared-4373,heading_shared,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+heading_shared-4373,heading_shared,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+heading_shared-4373,heading_shared,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+heading_shared-4373,heading_shared,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+correlated_one-4373,correlated_one,Original FRAMELOCK-X,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,4373,1,1,1,1,8
+correlated_one-4373,correlated_one,FRAMELOCK-X strict,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,4373,1,1,1,1,8
+correlated_one-4373,correlated_one,Geometry B automatic,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,1,2,2,0,0,0,4373,1,0,,0,8
+correlated_one-4373,correlated_one,Geometry B explicit,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+correlated_one-4373,correlated_one,Geometry B explicit / equilateral,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+correlated_one-4373,correlated_one,Geometry B explicit / rebalanced,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,4373,1,1,1,1,8
+correlated_all-4373,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+correlated_all-4373,correlated_all,FRAMELOCK-X strict,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+correlated_all-4373,correlated_all,Geometry B automatic,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+correlated_all-4373,correlated_all,Geometry B explicit,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+correlated_all-4373,correlated_all,Geometry B explicit / equilateral,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+correlated_all-4373,correlated_all,Geometry B explicit / rebalanced,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4373,0,0,,,5
+witness_fault-4373,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,4373,1,2,,,5
+witness_fault-4373,witness_fault,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4373,1,1,1,1,5
+witness_fault-4373,witness_fault,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,1,2,2,0,3,0,4373,1,0,,0,5
+witness_fault-4373,witness_fault,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4373,1,1,1,1,5
+witness_fault-4373,witness_fault,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4373,1,1,1,1,5
+witness_fault-4373,witness_fault,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,4373,1,1,1,1,5
+disconnect-4373,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4373,1,2,,,5
+disconnect-4373,disconnect,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+disconnect-4373,disconnect,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,4373,1,0,,0,5
+disconnect-4373,disconnect,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+disconnect-4373,disconnect,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+disconnect-4373,disconnect,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+stale-4373,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4373,1,2,,,5
+stale-4373,stale,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+stale-4373,stale,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,4373,1,0,,0,5
+stale-4373,stale,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+stale-4373,stale,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+stale-4373,stale,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+calibration-4373,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4373,1,2,,,5
+calibration-4373,calibration,FRAMELOCK-X strict,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+calibration-4373,calibration,Geometry B automatic,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,1,2,2,3,0,0,4373,1,0,,0,5
+calibration-4373,calibration,Geometry B explicit,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+calibration-4373,calibration,Geometry B explicit / equilateral,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+calibration-4373,calibration,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,4373,1,1,1,1,5
+repeated_recovery-4373,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,4373,2,4,,,2
+repeated_recovery-4373,repeated_recovery,FRAMELOCK-X strict,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4373,2,2,1 1,1 1,6
+repeated_recovery-4373,repeated_recovery,Geometry B automatic,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,2,4,4,2,0,0,4373,2,0,,0 0,6
+repeated_recovery-4373,repeated_recovery,Geometry B explicit,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4373,2,2,1 1,1 1,6
+repeated_recovery-4373,repeated_recovery,Geometry B explicit / equilateral,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4373,2,2,1 1,1 1,6
+repeated_recovery-4373,repeated_recovery,Geometry B explicit / rebalanced,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,4373,2,2,1 1,1 1,6

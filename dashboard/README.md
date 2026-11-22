@@ -52,6 +52,8 @@ Design references were used for synchronized inspection, event tools, signal plo
 
 Build the guest adapter with `dashboard/build-guest.cmd`, then prepare a separate guest session. Open **Open witness replay** to inspect a captured native session, or select **Independent witness v1** in Experiments to read the frozen holdout. The viewport shows native survey landmarks and measured and expected ranges. The inspector reports witness age, residual, limit, and whether the required check blocked the transaction.
 
+Use **Fit landmarks** to inspect the survey, **Focus pose** to return to the committed position, and **Range circles** to compare the recorded and expected distances. **Conditioning** displays the derived geometry metric over the audited box. Open **Landmark residuals** for the recorded signed differences. See the [coverage and availability audit](../docs/PROMPT4_2_COVERAGE_AVAILABILITY.md).
+
 ```powershell
 python dashboard/gateway.py --session build/witness-browser.txt --prepare build/witness-workbench --witness 1
 python dashboard/gateway.py --session build/witness-browser.txt --port 8767

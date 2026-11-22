@@ -45,7 +45,8 @@ const reasonText = {
 const state = {
   view:0, mode:"replay", index:0, replay:[], replayName:"Native scenario sequence", live:[],
   online:false, status:null, session:null, busy:false, token:null, liveMessage:"",
-  timer:null, zoom:1, offset:[0,0], focus:false, hidden:new Set(), experimentRows:[], witnessRows:[],
+  timer:null, zoom:1, offset:[0,0], focus:false, surveyFit:"", rangeCircles:false, conditioning:false,
+  hidden:new Set(), experimentRows:[], witnessRows:[],
   witnessReplay:[], experimentVersion:"archived", family:"All families", eventFilter:"All events",
 };
 const escape = value => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -233,8 +234,16 @@ function renderWitness(witness, assessment) {
     ["Max residual / bound",Number.isFinite(maximum) ? format(1000*maximum,2)+" / "+format(1000*witness.limit_m,2)+" mm" : "—"],
     ["Transaction input",assessment?.startsWith("WITNESS_") ? "Required check blocked" : "Required position check"],
   ];
+  const residuals = Number.isFinite(maximum) ? '<details class="witness-ranges"><summary>Landmark residuals</summary>'+
+    '<table><thead><tr><th>Landmark</th><th>Expected · mm</th><th>Measured · mm</th><th>Residual · mm</th></tr></thead><tbody>'+
+    witness.expected_m.map((value,i)=>{
+      const measured = witness.measured_m[i];
+      return "<tr><td>"+(i+1)+"</td><td>"+format(1000*value,1)+"</td><td>"+
+        format(1000*measured,1)+"</td><td>"+format(1000*(measured-value),1)+"</td></tr>";
+    }).join("")+"</tbody></table></details>" : "";
   return '<div class="separator" id="witness-inspection"><div class="subhead">Independent witness</div>'+
     items.map(([name,value])=>'<div class="meta-row"><span>'+escape(name)+'</span><span class="reading">'+escape(value)+'</span></div>').join("")+
+    residuals+
     '<p class="witness-note">Survey ranges constrain position. Heading is unobservable to this witness.</p></div>';
 }
 
@@ -255,6 +264,27 @@ function mapTick(value) {
   return (Math.abs(value) < 1e-8 ? 0 : value).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
 }
 
+function conditioningCells(anchors, X, Y) {
+  let tiles = "";
+  for (let row=0;row<20;row++) for (let col=0;col<20;col++) {
+    const x = -.095+col*.01, y = -.095+row*.01;
+    const directions = anchors.map(([a,b])=>{
+      const dx=x-a, dy=y-b, distance=Math.hypot(dx,dy);
+      return distance>1e-12 ? [dx/distance,dy/distance] : null;
+    });
+    if (directions.includes(null)) continue;
+    const xx = directions.reduce((sum,[u])=>sum+u*u,0);
+    const xy = directions.reduce((sum,[u,v])=>sum+u*v,0);
+    const spread = Math.hypot(2*xx-3,2*xy);
+    const condition = Math.sqrt((3+spread)/Math.max(3-spread,1e-12));
+    const weak = Math.min(1,Math.max(0,condition-1));
+    tiles += '<rect x="'+X(x-.005)+'" y="'+Y(y+.005)+'" width="'+(X(.01)-X(0)+.15)+
+      '" height="'+(Y(0)-Y(.01)+.15)+'" fill="rgb('+Math.round(61+141*weak)+' '+
+      Math.round(149-37*weak)+' '+Math.round(177-107*weak)+')" opacity=".38"/>';
+  }
+  return '<g class="survey-conditioning" aria-hidden="true">'+tiles+'</g>';
+}
+
 function renderMap() {
   const svg = $("map");
   const width = Math.max(320, svg.clientWidth);
@@ -262,13 +292,17 @@ function renderMap() {
   svg.setAttribute("viewBox", "0 0 " + width + " " + height);
   const {current,currentPose,history,sources} = mapData();
   const survey = current?.decision?.witness;
-  const anchors = !state.hidden.has("witness") && Array.isArray(survey?.landmarks_m) ?
-    survey.landmarks_m.filter(point=>Array.isArray(point) && point.length===2 &&
-      point.every(value=>Number.isFinite(value) && Math.abs(value)<=1000)) : [];
+  const anchors = Array.isArray(survey?.landmarks_m) && survey.landmarks_m.length===3 &&
+    survey.landmarks_m.every(point=>Array.isArray(point) && point.length===2 &&
+      point.every(value=>Number.isFinite(value) && Math.abs(value)<=1000)) ? survey.landmarks_m : [];
+  const coverage = anchors.length===3 && state.conditioning;
   const eventPoints = [...(currentPose ? [currentPose] : []), ...sources.map(source => source.world),
-    ...(isPose(current?.planned) ? [current.planned] : []), ...anchors];
-  const fitEvent = state.focus && eventPoints.length > 0;
-  const points = fitEvent ? eventPoints : [[0,0,0], ...history, ...eventPoints,
+    ...(isPose(current?.planned) ? [current.planned] : [])];
+  const fitSurvey = state.surveyFit==="landmarks" && anchors.length;
+  const fitPose = state.surveyFit==="pose" && currentPose;
+  const fitEvent = !fitSurvey && !fitPose && state.focus && eventPoints.length > 0;
+  const points = fitPose ? [currentPose] : fitSurvey ? [...anchors,...eventPoints] : fitEvent ? eventPoints :
+    [[0,0,0], ...history, ...eventPoints, ...(coverage ? [[-.10,-.10],[.10,.10]] : []),
     ...(isPose(current?.registration) ? [current.registration] : [])];
   const min = [0,1].map(i=>Math.min(...points.map(point=>point[i])));
   const max = [0,1].map(i=>Math.max(...points.map(point=>point[i])));
@@ -302,6 +336,20 @@ function renderMap() {
     marks += '<g transform="translate('+X(tx)+' '+Y(ty)+') rotate('+(-angle*180/Math.PI)+')"><path d="M0 -10v20m-10 -10h20" stroke="#987db6" opacity=".8"/></g>' +
       '<text class="grid-label camera-label" x="'+(X(tx)+9)+'" y="'+(Y(ty)+(atOrigin ? 35 : 22))+'">CAMERA ORIGIN</text>';
   }
+  let rangeMarks = "";
+  anchors.forEach(([x,y],index)=>{
+    const expected=survey.expected_m?.[index], measured=survey.measured_m?.[index];
+    const px=X(x), py=Y(y);
+    if (state.rangeCircles && [expected,measured].every(value=>Number.isFinite(value) && value>=0 && value<=400)) {
+      rangeMarks += '<g class="survey-ranges" transform="translate('+px+' '+py+')">'+
+        '<circle r="'+expected*unit+'" fill="none" stroke="#7caddf" stroke-dasharray="2 5" opacity=".55"/>'+
+        '<circle r="'+measured*unit+'" fill="none" stroke="#e3b26f" opacity=".55"/></g>';
+    }
+    if (px<6 || py<12 || px>width-6 || py>height-6) return;
+    marks += '<g class="survey-anchor" transform="translate('+px+' '+py+')">'+
+      '<path d="M-5 0H5M0 -5V5" stroke="#e2e8ee"/>'+
+      '<text class="grid-label" x="9" y="-8">LANDMARK '+(index+1)+'</text></g>';
+  });
   if (!state.hidden.has("pose") && history.length>1) {
     marks += '<polyline class="pose-path" points="'+history.map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
   }
@@ -338,25 +386,20 @@ function renderMap() {
       '<path d="M-4 -5L9 0 -4 5 -2 0Z" fill="'+palette.pose+'"/></g>' +
       '<text class="grid-label pose-label" x="'+(X(x)+15)+'" y="'+(Y(y)-10)+'">COMMITTED</text>';
   }
-  anchors.forEach(([x,y],index)=>{
-    const expected=survey.expected_m?.[index], measured=survey.measured_m?.[index];
-    if (![expected,measured].every(value=>Number.isFinite(value) && value>=0 && value<=400)) return;
-    marks += '<g class="survey-anchor" transform="translate('+X(x)+' '+Y(y)+')">'+
-      '<circle r="'+expected*unit+'" fill="none" stroke="#7caddf" stroke-dasharray="2 5" opacity=".55"/>'+
-      '<circle r="'+measured*unit+'" fill="none" stroke="#e3b26f" opacity=".55"/>'+
-      '<path d="M-5 0H5M0 -5V5" stroke="#e2e8ee"/>'+
-      '<text class="grid-label" x="9" y="-8">LANDMARK '+(index+1)+'</text></g>';
-  });
   if (!currentPose) marks += '<text x="'+width/2+'" y="'+height/2+'" class="empty-label" text-anchor="middle">Authoritative pose unavailable</text>';
-  svg.innerHTML = grid + marks;
-  $("map-scale").textContent = (fitEvent ? "EVENT FIT · " : "") + "GRID " + mapTick(step) + " m  ·  " + format(state.zoom,1) + "×";
+  svg.innerHTML = (coverage ? conditioningCells(anchors,X,Y) : "") + grid + rangeMarks + marks;
+  $("map-scale").textContent = (fitPose ? "POSE · " : fitSurvey ? "SURVEY · " : fitEvent ? "EVENT FIT · " : "") +
+    "GRID " + mapTick(step) + " m  ·  " + format(state.zoom,1) + "×";
   $("focus-event").setAttribute("aria-pressed", state.focus);
   $("focus-event").disabled = !eventPoints.length;
   $("legend").innerHTML = layers.map(key => '<button data-layer="'+key+'" aria-pressed="'+!state.hidden.has(key)+
     '"><i style="--key:'+palette[key]+'"></i>'+layerLabels[key]+"</button>").join("") +
-    (survey ? '<button data-layer="witness" aria-pressed="'+!state.hidden.has("witness")+
-      '"><i style="--key:#e3b26f"></i>Survey ranges</button>' : "") +
-    '<span class="legend-note">'+(anchors.length ? "Dashed expected · solid measured" :
+    (anchors.length ? '<button data-survey="landmarks" aria-pressed="'+Boolean(fitSurvey)+'">Fit landmarks</button>'+
+      '<button data-survey="pose" aria-pressed="'+Boolean(fitPose)+'" '+(currentPose ? "" : "disabled")+'>Focus pose</button>'+
+      '<button data-survey="rangeCircles" aria-pressed="'+state.rangeCircles+'">Range circles</button>'+
+      '<button data-survey="conditioning" aria-pressed="'+state.conditioning+'">Conditioning</button>' : "") +
+    '<span class="legend-note">'+(coverage ? "Derived condition κ · blue 1 · amber ≥2" :
+       anchors.length && state.rangeCircles ? "Dashed expected · solid measured" :
        '<span class="warn">× Rejected</span> · Rings are declared 1σ')+'</span>';
 }
 
@@ -502,7 +545,7 @@ function render() {
   if (!$("timeline-panel").hidden) renderTimeline();
 }
 
-function resetView() { state.zoom = 1; state.offset = [0,0]; state.focus = false; }
+function resetView() { state.zoom = 1; state.offset = [0,0]; state.focus = false; state.surveyFit = ""; }
 function seek(index) {
   state.index = Math.max(0,Math.min(frames().length-1,index));
   render();
@@ -571,6 +614,20 @@ $("recording-input").addEventListener("change",async event=>{
   finally { input.value = ""; }
 });
 $("legend").addEventListener("click",event=>{
+  const survey = event.target.closest("button[data-survey]")?.dataset.survey;
+  if (survey) {
+    if (survey==="rangeCircles" || survey==="conditioning") {
+      state[survey] = !state[survey];
+      if (survey==="conditioning" && state.conditioning) resetView();
+    } else {
+      const next = state.surveyFit===survey ? "" : survey;
+      resetView();
+      state.surveyFit = next;
+    }
+    renderMap();
+    $("legend").querySelector('[data-survey="'+survey+'"]').focus();
+    return;
+  }
   const key = event.target.closest("button[data-layer]")?.dataset.layer;
   if (!key) return;
   if (state.hidden.has(key)) state.hidden.delete(key);
