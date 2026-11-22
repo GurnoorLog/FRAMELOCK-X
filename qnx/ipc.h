@@ -30,7 +30,8 @@ enum { OUTCOME_KNOWN, OUTCOME_UNAVAILABLE, OUTCOME_UNKNOWN };
 enum { STEP_NORMAL, STEP_DUPLICATE, STEP_EXPIRED, STEP_OLD };
 enum { C_HEALTHY, C_FAULT, C_AMBIGUOUS, C_MISSING, C_BEGIN, C_FINISH, C_DUPLICATE,
        C_EXPIRED, C_OLD, C_NODATA, C_SHARED, C_WITNESS_BAD, C_WITNESS_CORRELATED,
-       C_WITNESS_STALE, C_WITNESS_LOST, C_WITNESS_CAL, C_LAST };
+       C_WITNESS_STALE, C_WITNESS_LOST, C_WITNESS_CAL, C_GUIDED_BEGIN,
+       C_GUIDED_SAMPLE, C_GUIDED_COLLECT, C_GUIDED_FINISH, C_LAST };
 
 /* The first eight bytes and every payload word have asserted offsets. No core
  * struct crosses the channel. Floating point words are IEEE binary64 bit patterns. */

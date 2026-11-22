@@ -22,6 +22,11 @@ const controls = [
   ["witness-stale","Stale witness"],["witness-lost","Missing witness"],["witness-cal","Witness calibration mismatch"],
 ];
 const actions = new Map(controls);
+const recoveryActions = {
+  "recovery-begin":"Begin revalidation", "recovery-collect":"Collect qualifying sets",
+  "recovery-finish":"Request finish",
+};
+for (const [key,label] of Object.entries(recoveryActions)) actions.set(key,label);
 const palette = {pose:"#63d1bb",encoder:"#7caddf",optical:"#ba9cdd",reference:"#e3b26f",planned:"#bec9d7"};
 const layers = Object.keys(palette);
 const layerLabels = {pose:"Committed pose", encoder:"Encoder", optical:"Optical", reference:"Reference", planned:"Proposed pose"};
@@ -69,7 +74,7 @@ $("scenario-actions").innerHTML = controls.map(([key,name]) =>
 function parseRecording(text) {
   const data = text.trim().split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
   if (data.length > 10000 || data.some(row =>
-    row?.event !== "workbench_frame" || ![1,2].includes(row.schema) ||
+    row?.event !== "workbench_frame" || ![1,2].includes(row.schema) || typeof row.action !== "string" ||
     row.result?.env !== "qnx" || !isPose(eventPose(row.result)) ||
     !Array.isArray(row.observations) || row.observations.length > 3 ||
     row.observations.some(source => !Number.isInteger(source?.source) || source.source < 0 || source.source > 2) ||
@@ -90,14 +95,20 @@ async function request(path, options) {
   return response.json();
 }
 
-async function updateLive(action) {
+async function updateLive(action, epoch) {
   if (state.busy) return;
   state.busy = true;
+  state.pendingRecovery = action === "recovery-finish";
+  if (state.pendingRecovery && state.status) {
+    state.finishRequest = {session:state.session,instance:state.status.instance,epoch};
+  }
   if (action) notice("Running " + actions.get(action) + " on QNX…");
   renderChrome();
+  if (action && state.view === 0) renderInspection();
   try {
     const data = await request(action ? "/api/action/" + action : "/api/live", action ? {
-      method:"POST", headers:{"X-Workbench-Token":state.token},
+      method:"POST", headers:{"X-Workbench-Token":state.token,
+        ...(epoch === undefined ? {} : {"X-Workbench-Epoch":String(epoch)})},
     } : undefined);
     state.online = data.connected;
     state.status = data.status;
@@ -117,6 +128,7 @@ async function updateLive(action) {
     }
   } finally {
     state.busy = false;
+    state.pendingRecovery = false;
     if (state.mode === "live") notice(state.liveMessage);
     render();
   }
@@ -208,7 +220,8 @@ function renderInspection() {
     '</span>' + (assessment === "AMBIGUOUS" ? '<span class="decision-code">AMBIGUOUS</span>' : "") +
     '<p class="reason">' + escape(reason) + '</p><div class="subhead">Authoritative committed pose</div><div class="measurements">' +
     ["X · m","Y · m","Heading · rad"].map((name,i)=>'<div><span>'+name+"</span><strong>"+format(actual?.[i],5)+"</strong></div>").join("") +
-    '</div>' + renderWitness(current?.decision?.witness, assessment) +
+    '</div>' + renderRecovery(state.mode === "live" && !state.online ? null : liveResult) +
+    renderWitness(current?.decision?.witness, assessment) +
     '<div class="separator"><div class="subhead">Observation inputs</div><table><tbody>' +
     ["Encoder","Optical","Reference"].map((name,i) => {
       const sample = obs.find(source => source.source === i);
@@ -220,6 +233,59 @@ function renderInspection() {
     pairRows + '</tbody></table></div><div class="separator">' +
     [["Epoch",identifiers?.epoch],["Session",identifiers?.session],["Last commit",identifiers?.last_command || "—"]]
       .map(([name,value]) => '<div class="meta-row"><span>'+name+'</span><span class="reading">'+escape(value)+'</span></div>').join("") + "</div>";
+}
+
+function renderRecovery(authority) {
+  const live = state.mode === "live";
+  const data = frames().slice(0,state.index+1);
+  const key = reply => reply ? reply.instance + "/" + reply.epoch : "";
+  const matching = authority ? data.filter(row => key(row.result) === key(authority)) : [];
+  const start = matching.findLast(row => ["begin","recovery-begin"].includes(row.action) &&
+    row.result.state === "REVALIDATING");
+  const finish = matching.findLast(row => ["finish","recovery-finish"].includes(row.action));
+  const witness = matching.findLast(row => row.decision?.witness)?.decision.witness;
+  const latest = data.at(-1);
+  const held = authority?.state?.startsWith("HOLD") || authority?.state === "INIT";
+  const capturedHold = key(latest?.result) === key(authority) &&
+    (latest?.result.state?.startsWith("HOLD") || latest?.action === "restart");
+  if (!(start || finish || (live && (held && capturedHold ||
+       !state.online && data.some(row => row.action.startsWith("recovery-")))))) {
+    return "";
+  }
+  const accepted = finish?.result.reason === "RECOVERED" && !finish.result.error &&
+    !finish.result.outcome && finish.events?.some(event => event?.event === "finish" &&
+      event.epoch === finish.result.epoch && event.reason === "RECOVERED");
+  const count = authority?.recovery;
+  const progress = index => !start || authority?.state !== "REVALIDATING" && count < 2 ? "—" :
+    count >= index ? "Qualified" : "Awaiting set";
+  const finishStatus = state.pendingRecovery && live ? "Requested · awaiting QNX" :
+    live && !state.online ? "Authority unavailable" : accepted ?
+      (count >= 2 ? "Accepted by QNX" : "Earlier finish accepted · held again") :
+    finish ? "Rejected · " + finish.result.reason :
+    live && state.finishRequest?.session === state.session && key(state.finishRequest) === key(authority) ?
+      "Requested · acknowledgement unavailable" : "Not requested";
+  let action;
+  if (live && state.online && state.token) {
+    if (accepted && (authority.state === "VERIFIED" || authority.reason === "STALE" && count >= 2)) {
+      action = ["healthy","Request new proposal"];
+    } else if (held) {
+      action = ["recovery-begin",recoveryActions["recovery-begin"]];
+    } else if (start?.action === "recovery-begin" && authority.state === "REVALIDATING") {
+      const next = count >= 2 ? "recovery-finish" : "recovery-collect";
+      action = [next,recoveryActions[next]];
+    }
+  }
+  const authorization = !authority || !state.online && live ? "Unavailable" :
+    authority.state === "VERIFIED" ? "Verified · new proposal checked by QNX" : "Held · " + authority.reason;
+  return '<section class="separator" id="recovery-inspection"><div class="subhead">Explicit revalidation</div>'+
+    [["Authority reason",authority?.reason ?? "—"],["Registration epoch",authority?.epoch ?? "—"],
+      ["Witness evidence",witness ? (live ? "Last capture · " : "Recorded · ") + witness.reason : "—"],
+      ["First set",progress(1)],["Second set",progress(2)],["Finish",finishStatus],
+      ["Motion authorization",authorization]].map(([label,value])=>
+      '<div class="meta-row"><span>'+escape(label)+'</span><span class="reading">'+escape(value)+'</span></div>').join("")+
+    (action ? '<button data-recovery-action="'+action[0]+'" data-epoch="'+authority.epoch+'" '+
+      (state.busy || !Number.isSafeInteger(authority.epoch) ? "disabled" : "")+'>'+action[1]+'</button>' : "")+
+    '</section>';
 }
 
 function renderWitness(witness, assessment) {
@@ -446,7 +512,7 @@ function renderTimeline() {
         (result.outcome === 2 ? "Unknown" : result.outcome === 1 ? "Unavailable" : result.allow ? "Committed" : "Held")+'</title></rect>';
     }
     if (row.action !== "healthy") {
-      const color = ["begin","finish"].includes(row.action) ? palette.encoder : palette.reference;
+      const color = ["begin","finish"].includes(row.action) || row.action.startsWith("recovery-") ? palette.encoder : palette.reference;
       content += '<circle cx="'+x[i]+'" cy="130" r="3.5" fill="'+color+'"><title>'+escape(label(row))+'</title></circle>';
     }
   });
@@ -517,7 +583,7 @@ function renderSecondary() {
   } else if (state.view === 3) {
     const types = ["All events","Committed","Held","Recovery","Unknown","Unavailable"];
     const kind = row => row.result.outcome === 2 ? "Unknown" : row.result.outcome === 1 ? "Unavailable" :
-      ["begin","finish","restart"].includes(row.action) ? "Recovery" :
+      ["begin","finish","restart"].includes(row.action) || row.action.startsWith("recovery-") ? "Recovery" :
       row.result.allow ? "Committed" : "Held";
     panel.innerHTML = '<h2>Event log</h2><div class="filters"><label for="event-filter">Show</label><select id="event-filter">'+
       types.map(type=>'<option'+(type===state.eventFilter?" selected":"")+">"+type+"</option>").join("")+"</select></div>"+
@@ -594,6 +660,11 @@ $("scenario-actions").addEventListener("click",event=>{
   if (!button || button.disabled) return;
   $("scenario-menu").open = false;
   updateLive(button.dataset.action);
+});
+$("inspection").addEventListener("click",event=>{
+  const button = event.target.closest("button[data-recovery-action]");
+  if (!button || button.disabled || state.mode !== "live" || !state.online) return;
+  updateLive(button.dataset.recoveryAction,Number(button.dataset.epoch));
 });
 $("open-recording").addEventListener("click",()=>$("recording-input").click());
 $("witness-recording").addEventListener("click",()=>{

@@ -6,11 +6,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 typedef struct {
     uint32_t rng[FL_SOURCE_COUNT];
-    uint64_t epoch, sequence, witness_sequence;
+    uint64_t epoch, sequence, witness_sequence, recovery_epoch;
     uint32_t witness_rng;
     bool witness;
     double optical_bias;
@@ -139,7 +140,7 @@ static wire observe(sensor_state *sensor, unsigned action, const wire *current)
     return observed;
 }
 
-static wire step(sensor_state *sensor, unsigned action)
+static wire step(sensor_state *sensor, unsigned action, uint64_t expected_epoch)
 {
     wire observed = ipc_packet(W_REPLY, R_WORDS);
     wire current;
@@ -147,12 +148,40 @@ static wire step(sensor_state *sensor, unsigned action)
         const wire status = ipc_packet(W_STATUS, 0);
         if (ipc_call("safety", &status, &current, SAFETY_MS) < 0) observed = transport_error(errno);
     }
-    if (action == C_BEGIN || action == C_FINISH) {
+    if (expected_epoch != 0) {
         if (observed.word[R_ERROR] != 0) return observed;
-        wire request = ipc_packet(action == C_BEGIN ? W_BEGIN : W_FINISH,
-                                  action == C_BEGIN ? 4 : 1);
+        if (current.word[R_EPOCH] != expected_epoch) {
+            current.word[R_REASON] = FL_EPOCH;
+            return current;
+        }
+    }
+    if (action >= C_GUIDED_SAMPLE && action <= C_GUIDED_FINISH) {
+        if (observed.word[R_ERROR] != 0) return observed;
+        if (sensor->recovery_epoch == 0 || current.word[R_EPOCH] != sensor->recovery_epoch) {
+            current.word[R_REASON] = FL_EPOCH;
+            return current;
+        }
+        if (action != C_GUIDED_FINISH) {
+            wire sample = current;
+            const unsigned limit = action == C_GUIDED_SAMPLE ? 1 : RECOVERY_SETS;
+            for (unsigned i = 0; i < limit && sample.word[R_STATE] == FL_REVALIDATING &&
+                 sample.word[R_RECOVERY] < RECOVERY_SETS && sample.word[R_ERROR] == 0; ++i) {
+                if (i > 0) {
+                    const struct timespec interval = {.tv_nsec = 5 * MS};
+                    if (nanosleep(&interval, NULL) != 0) return transport_error(errno);
+                }
+                sample = observe(sensor, C_HEALTHY, &current);
+            }
+            log_result(action, &sample, &sample);
+            return sample;
+        }
+    }
+    const bool begin = action == C_BEGIN || action == C_GUIDED_BEGIN;
+    if (begin || action == C_FINISH || action == C_GUIDED_FINISH) {
+        if (observed.word[R_ERROR] != 0) return observed;
+        wire request = ipc_packet(begin ? W_BEGIN : W_FINISH, begin ? 4 : 1);
         request.word[0] = current.word[R_EPOCH];
-        if (action == C_BEGIN) {
+        if (begin) {
             ipc_put_pose(request.word + 1, (fl_pose2){{-sensor->optical_bias, 0}, 0});
         } else if (current.word[R_STATE] == FL_REVALIDATING &&
                    current.word[R_RECOVERY] >= RECOVERY_SETS) {
@@ -161,6 +190,12 @@ static wire step(sensor_state *sensor, unsigned action)
             if (observed.word[R_ERROR] != 0 || observed.word[R_STATE] != FL_REVALIDATING) return observed;
         }
         if (ipc_call("safety", &request, &observed, SAFETY_MS) < 0) observed = transport_error(errno);
+        if (begin) {
+            sensor->recovery_epoch = action == C_GUIDED_BEGIN &&
+                observed.word[R_STATE] == FL_REVALIDATING ? observed.word[R_EPOCH] : 0;
+        } else if (observed.word[R_REASON] == FL_RECOVERED) {
+            sensor->recovery_epoch = 0;
+        }
         log_result(action, &observed, &observed);
         return observed;
     }
@@ -207,7 +242,7 @@ int main(int argc, char **argv)
     uint64_t next = ipc_now() + (uint64_t)period * MS;
     for (;;) {
         if (period != 0 && ipc_now() >= next) {
-            (void)step(&sensor, C_HEALTHY);
+            (void)step(&sensor, C_HEALTHY, 0);
             next = ipc_now() + (uint64_t)period * MS;
         }
         wire request;
@@ -219,7 +254,7 @@ int main(int argc, char **argv)
         if (request.type == W_STATUS) {
             reply.word[R_EPOCH] = sensor.epoch;
         } else if (request.type == W_CONTROL && request.word[0] < C_LAST) {
-            reply = step(&sensor, (unsigned)request.word[0]);
+            reply = step(&sensor, (unsigned)request.word[0], request.length == 24 ? request.word[1] : 0);
             reply.word[R_PID] = (uint64_t)getpid();
         } else {
             ipc_reject(rcvid, EPROTO);

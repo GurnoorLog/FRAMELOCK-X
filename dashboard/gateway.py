@@ -30,7 +30,8 @@ ACTIONS = {
     "begin": "./framelock_ctl begin",
     "finish": "./framelock_ctl finish",
     **{name: f"./framelock_ctl {name}" for name in (
-        "shared", "witness-bad", "witness-correlated", "witness-stale", "witness-lost", "witness-cal")},
+        "shared", "witness-bad", "witness-correlated", "witness-stale", "witness-lost", "witness-cal",
+        "recovery-begin", "recovery-sample", "recovery-collect", "recovery-finish")},
     "restart": (
         'kill -KILL "$(cat safety.pid)" && '
         'while kill -0 "$(cat safety.pid)" 2>/dev/null; do sleep 0.1; done; '
@@ -39,6 +40,7 @@ ACTIONS = {
     ),
 }
 READY = 'wait_ready() { i=0; until ./framelock_ctl safety 2>/dev/null; do i=$((i+1)); [ "$i" -lt 15 ] || return 1; sleep 0.1; done; }; '
+GUIDED_EPOCH = ("recovery-begin", "recovery-collect", "recovery-finish")
 
 
 def run(command):
@@ -109,13 +111,21 @@ class Guest:
         remote = self.checked_path(self.session.read_text(encoding="ascii").strip())
         return self.ssh(f"cd {shlex.quote(remote)} || exit 2; {command}")
 
-    def action(self, name):
-        return rows(self.call(
+    def action(self, name, epoch=None):
+        command = ACTIONS[name]
+        if epoch is not None:
+            if name not in (*GUIDED_EPOCH, "healthy") or not isinstance(epoch, int) or not 0 < epoch < 2**64:
+                raise ValueError("Invalid explicit workflow epoch")
+            command = f"./framelock_ctl --epoch {epoch} {name}"
+        return rows(self.call(self.capture(command)))
+
+    @staticmethod
+    def capture(command):
+        return (
             's=$(wc -l < sensor.log); v=$(wc -l < safety.log); m=$(wc -l < motion.log); '
-            + READY + ACTIONS[name] + '; rc=$?; '
+            + READY + command + '; rc=$?; '
             'for file in "sensor:$s" "safety:$v" "motion:$m"; do '
-            r'n=${file#*:}; sed -n "$((n+1)),\$p" "${file%:*}.log"; done; exit $rc'
-        ))
+            r'n=${file#*:}; sed -n "$((n+1)),\$p" "${file%:*}.log"; done; exit $rc')
 
     def registration(self, epoch):
         entries = rows(self.call("""grep '"event":"registration"' sensor.log | tail -n 1"""))
@@ -210,7 +220,7 @@ class Workbench:
         self.registration = None
         self.reconcile_pending = False
 
-    def live(self, action=None):
+    def live(self, action=None, epoch=None):
         with self.lock:
             submitted = False
             try:
@@ -220,7 +230,7 @@ class Workbench:
                         self.registration = self.guest.registration(before["epoch"])
                     previous = pose(before) if before else None
                     submitted = True
-                    frame = make_frame(self.guest.action(action), action, self.registration or [0, 0, 0], previous)
+                    frame = make_frame(self.guest.action(action, epoch), action, self.registration or [0, 0, 0], previous)
                     self.registration = frame["registration"]
                     self.frames.append(frame)
                     if frame["result"].get("outcome") == 2:
@@ -294,7 +304,14 @@ def serve(app, port):
             action = self.path.removeprefix("/api/action/")
             if action not in ACTIONS or not self.path.startswith("/api/action/"):
                 return self.send_error(404)
-            self.send(app.live(action))
+            supplied = self.headers.get("X-Workbench-Epoch")
+            if supplied is not None or action in GUIDED_EPOCH:
+                if (action not in (*GUIDED_EPOCH, "healthy") or
+                        not re.fullmatch(r"[0-9]{1,20}", supplied or "") or not 0 < int(supplied) < 2**64):
+                    return self.send_error(400)
+                self.send(app.live(action, int(supplied)))
+            else:
+                self.send(app.live(action))
 
     print(f"Local workbench http://127.0.0.1:{port}/", flush=True)
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:

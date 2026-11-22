@@ -29,7 +29,7 @@ static int probe(const char *kind)
     return error == expected ? 0 : 2;
 }
 
-static int invoke(const char *action)
+static int invoke(const char *action, uint64_t expected_epoch)
 {
     const char *role = NULL;
     wire request = ipc_packet(W_STATUS, 0);
@@ -41,13 +41,15 @@ static int invoke(const char *action)
     } else {
         static const char *const verbs[] = {"healthy", "fault", "ambiguous", "missing",
             "begin", "finish", "duplicate", "expired", "old", "nodata", "shared",
-            "witness-bad", "witness-correlated", "witness-stale", "witness-lost", "witness-cal"};
+            "witness-bad", "witness-correlated", "witness-stale", "witness-lost", "witness-cal",
+            "recovery-begin", "recovery-sample", "recovery-collect", "recovery-finish"};
         _Static_assert(sizeof verbs / sizeof *verbs == C_LAST, "control names");
         for (size_t i = 0; i < sizeof verbs / sizeof verbs[0]; ++i) {
             if (strcmp(action, verbs[i]) == 0) {
                 role = "sensor";
-                request = ipc_packet(W_CONTROL, 1);
+                request = ipc_packet(W_CONTROL, expected_epoch ? 2 : 1);
                 request.word[0] = i;
+                request.word[1] = expected_epoch;
                 break;
             }
         }
@@ -56,6 +58,9 @@ static int invoke(const char *action)
         fprintf(stderr, "Unknown action: %s\n", action);
         return 2;
     }
+    if (expected_epoch && (request.type != W_CONTROL ||
+        (request.word[0] != C_GUIDED_BEGIN && request.word[0] != C_GUIDED_COLLECT && request.word[0] != C_GUIDED_FINISH &&
+         request.word[0] != C_HEALTHY))) return 2;
     wire reply;
     if (ipc_call(role, &request, &reply, CLI_MS) < 0) { perror(role); return 2; }
     fl_pose2 pose;
@@ -80,12 +85,18 @@ static int invoke(const char *action)
 int main(int argc, char **argv)
 {
     if (argc == 3 && strcmp(argv[1], "probe") == 0) return probe(argv[2]);
+    if (argc == 4 && strcmp(argv[1], "--epoch") == 0) {
+        if (strspn(argv[2], "0123456789") != strlen(argv[2])) return 2;
+        errno = 0;
+        const uintmax_t epoch = strtoumax(argv[2], NULL, 10);
+        return errno || epoch == 0 || epoch > UINT64_MAX ? 2 : invoke(argv[3], (uint64_t)epoch);
+    }
     if (argc < 2) {
         fputs("Usage: framelock_ctl ACTION [ACTION ...] | probe TYPE\n", stderr);
         return 2;
     }
     for (int i = 1; i < argc; ++i) {
-        const int result = invoke(argv[i]);
+        const int result = invoke(argv[i], 0);
         if (result != 0) return result;
     }
     return 0;

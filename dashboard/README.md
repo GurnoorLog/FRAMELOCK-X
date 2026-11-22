@@ -54,6 +54,8 @@ Build the guest adapter with `dashboard/build-guest.cmd`, then prepare a separat
 
 Use **Fit landmarks** to inspect the survey, **Focus pose** to return to the committed position, and **Range circles** to compare the recorded and expected distances. **Conditioning** displays the derived geometry metric over the audited box. Open **Landmark residuals** for the recorded signed differences. See the [coverage and availability audit](../docs/PROMPT4_2_COVERAGE_AVAILABILITY.md).
 
+After a hold, use **Begin revalidation** in the inspector. **Collect qualifying sets** acquires up to two separate sets without requesting motion. Once both qualify, select **Request finish**. The inspector shows the QNX acknowledgement before it offers **Request new proposal**. The native recording can be opened through **Open recording** and preserves the recorded recovery state.
+
 ```powershell
 python dashboard/gateway.py --session build/witness-browser.txt --prepare build/witness-workbench --witness 1
 python dashboard/gateway.py --session build/witness-browser.txt --port 8767

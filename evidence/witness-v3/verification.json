@@ -1,0 +1,37 @@
+{
+  "guest": "QNX 8.0 x86-64",
+  "sha256_deployed": {
+    "qnx": {
+      "framelock_ctl": "81acf81db1f5cdd380b13a6d10da3a827c0badbf4126fc4cdd8e19e9bb140547",
+      "framelock_hello": "da8ff0b8fd0a751dc63c84479a98ca22081276853369428ea07fe9cc1c284e80",
+      "framelock_motion_sim": "198ef041cb6e1f105633b277a60c42ff1820927d604d03afcc788e1eb2af5648",
+      "framelock_safety": "a72241855db90de48dd897adbfc3ce03954b0c4012f1529f5a6db2c7880c7ea0",
+      "framelock_sensor_sim": "92fd6760145375b7f094eda8be76e1454239a4c0749ce8dba6c2c4ef91056544",
+      "qnx-e2e.sh": "11c4a5e0ff5f72ed6d51efbc6a7aa5a890f75781ef34730c3152efdd8f10e2b9",
+      "verifier_tests": "9d2e2cf3c4ea6f3d06bf7fc3d2f916ac139e18b9b0dc207930590153e396423b"
+    },
+    "race": {
+      "framelock_ctl": "d4268d0b88d9701360dbe6a88a609702b3f0b35ddd3ffaeae4f0ab68867eb6ba",
+      "framelock_hello": "da8ff0b8fd0a751dc63c84479a98ca22081276853369428ea07fe9cc1c284e80",
+      "framelock_motion_sim": "f1d66eb78920502359994c92b3b962e9c7a7dbdc4e632665087725a8d0ac8b04",
+      "framelock_safety": "df91cbf1de8cce3457606956a67a033cfb926195a5b4fba80f7a5c66f65d8cc1",
+      "framelock_sensor_sim": "d6c09163e97cf3adf5efcc7d5682a9c1b7f5cab9cc7e23c3ccceb769c867d837",
+      "qnx-e2e.sh": "347b208956ebe59ccda31e90352c2d3a8603499473fc320b3acc81e1e72e4ae3",
+      "verifier_tests": "9d2e2cf3c4ea6f3d06bf7fc3d2f916ac139e18b9b0dc207930590153e396423b"
+    },
+    "workbench": {
+      "workbench_sensor": "c338b931c966f3d77d8a5a69a80480c457fd58e5fb1a1aed9811593dea033a8a",
+      "framelock_safety": "df91cbf1de8cce3457606956a67a033cfb926195a5b4fba80f7a5c66f65d8cc1",
+      "framelock_motion_sim": "f1d66eb78920502359994c92b3b962e9c7a7dbdc4e632665087725a8d0ac8b04",
+      "framelock_ctl": "d4268d0b88d9701360dbe6a88a609702b3f0b35ddd3ffaeae4f0ab68867eb6ba"
+    }
+  },
+  "sha256_evidence": {
+    "episodes.csv": "c47faeb368b055e84bef86e6c6074d5ae0bd06b3755cbc9d0e9796a108fe229c",
+    "freeze.json": "34380d32b2c3ae2af1e80f01b52c49ffe59c230a49f624e15202c813356d135d",
+    "native-recovery.jsonl": "ce04d32e87ff6b746128f781a7b8af2e47fa7904482e27d5bed56fa8c441df30",
+    "recovery-finished.png": "804644a723d3ec3b37d4b6ccd164596f7905181846ac84c8344e4633f7a1be56",
+    "recovery-qualified.png": "f2930740a4f9d3b4f05d16bd157ae29f7651b60b50fc50d89948aea35404c1c7",
+    "recovery-replay-mobile.png": "286e2a30133d98abb861c24dd9eee0e02e91a7675a94d9c3df4932013e40125b"
+  }
+}

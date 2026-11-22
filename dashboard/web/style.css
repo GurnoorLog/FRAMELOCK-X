@@ -106,6 +106,7 @@ summary::-webkit-details-marker { display: none; }
 .witness-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .witness-ranges summary { cursor: pointer; margin-block: 6px; color: var(--ink); font-size: 12px; }
 .witness-ranges td { font-variant-numeric: tabular-nums; }
+#recovery-inspection button { margin-top: 7px; }
 .reason { color: var(--muted); font-size: 13px; margin: 6px 0 6px; min-height: 36px; }
 .subhead { font-weight: 650; font-size: 13px; margin: 5px 0 3px; }
 .separator { border-top: 1px solid var(--edge); margin-top: 6px; padding-top: 3px; }

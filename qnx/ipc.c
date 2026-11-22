@@ -88,7 +88,13 @@ static bool shape(const wire *w)
     unsigned count;
     switch (w->type) {
     case W_STATUS: case W_POSE: count = 0; break;
-    case W_FINISH: case W_STEP: case W_CONTROL: count = 1; break;
+    case W_FINISH: case W_STEP: count = 1; break;
+    case W_CONTROL:
+        count = 1;
+        if (w->length == 24 && w->word[1] != 0 &&
+            (w->word[0] == C_GUIDED_BEGIN || w->word[0] == C_GUIDED_COLLECT || w->word[0] == C_GUIDED_FINISH ||
+             w->word[0] == C_HEALTHY)) count = 2;
+        break;
     case W_BEGIN: count = 4; break;
     case W_TRANSACTION: count = A_WORDS; break;
     case W_REPLY: count = R_WORDS; break;

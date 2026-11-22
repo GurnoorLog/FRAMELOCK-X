@@ -3,9 +3,40 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 static bool record_capture = true;
+
+#ifdef FL_RACE_TEST
+static void recovery_fixture(wire *batch)
+{
+    static wire previous;
+    if (unlink("recovery.duplicate") == 0 && previous.length != 0) {
+        *batch = previous;
+        return;
+    }
+    previous = *batch;
+    if (batch->type != W_OBSERVE_WITNESS) return;
+    uint64_t *witness = batch->word + 2 + batch->word[1] * O_WORDS;
+    if (unlink("recovery.delay") == 0) {
+        const struct timespec interval = {.tv_nsec = 45 * MS};
+        (void)nanosleep(&interval, NULL);
+    }
+    if (unlink("recovery.missing") == 0) {
+        batch->type = W_OBSERVE;
+        batch->length -= 8 * X_WORDS;
+    } else if (unlink("recovery.stale") == 0) {
+        witness[X_CAPTURE] = witness[X_CAPTURE] > 151 * MS ? witness[X_CAPTURE] - 151 * MS : 0;
+    } else if (unlink("recovery.calibration") == 0) {
+        witness[X_CAL] += 1;
+    } else if (unlink("recovery.epoch") == 0) {
+        witness[X_EPOCH] += 1;
+    } else if (unlink("recovery.disagreement") == 0) {
+        witness[X_RANGES] = ipc_encode(ipc_double(witness[X_RANGES]) + .2);
+    }
+}
+#endif
 
 static int observed_call(const char *role, const wire *request, wire *reply, unsigned timeout_ms)
 {
@@ -31,14 +62,17 @@ static int observed_call(const char *role, const wire *request, wire *reply, uns
             source[O_X] = ipc_encode(ipc_double(source[O_X]) + .2);
         }
     }
+#ifdef FL_RACE_TEST
+    if (record_capture) recovery_fixture(&batch);
+#endif
     int result = ipc_call(role, &batch, reply, timeout_ms);
     if (!record_capture) return result;
     printf("{\"event\":\"capture\",\"received_ns\":%" PRIu64 ",\"observations\":[", ipc_now());
     for (unsigned i = 0; i < batch.word[1]; ++i) {
         const uint64_t *source = batch.word + 2 + i * O_WORDS;
-        printf("%s{\"source\":%" PRIu64 ",\"capture_ns\":%" PRIu64
+        printf("%s{\"source\":%" PRIu64 ",\"capture_ns\":%" PRIu64 ",\"sequence\":%" PRIu64
                ",\"valid\":%" PRIu64 ",\"sigma_m\":%.17g,\"sigma_rad\":%.17g,\"pose\":[",
-               i ? "," : "", source[O_SOURCE], source[O_CAPTURE], source[O_VALID],
+               i ? "," : "", source[O_SOURCE], source[O_CAPTURE], source[O_SEQUENCE], source[O_VALID],
                ipc_double(source[O_SIGMA]), ipc_double(source[O_ANGLE_SIGMA]));
         for (unsigned axis = O_X; axis <= O_TH; ++axis) {
             double value = ipc_double(source[axis]);
@@ -48,7 +82,14 @@ static int observed_call(const char *role, const wire *request, wire *reply, uns
         }
         fputs("]}", stdout);
     }
-    puts("]}");
+    putchar(']');
+    if (batch.type == W_OBSERVE_WITNESS) {
+        const uint64_t *w = batch.word + 2 + batch.word[1] * O_WORDS;
+        printf(",\"witness_capture_ns\":%" PRIu64 ",\"witness_sequence\":%" PRIu64
+               ",\"witness_epoch\":%" PRIu64 ",\"witness_calibration\":%" PRIu64,
+               w[X_CAPTURE], w[X_SEQUENCE], w[X_EPOCH], w[X_CAL]);
+    }
+    puts("}");
     return result;
 }
 
@@ -94,10 +135,11 @@ int main(int argc, char **argv)
         if (request.type == W_STATUS) {
             reply.word[R_EPOCH] = sensor.epoch;
         } else if (request.type == W_CONTROL && request.word[0] < C_LAST) {
-            reply = step(&sensor, (unsigned)request.word[0]);
+            reply = step(&sensor, (unsigned)request.word[0], request.length == 24 ? request.word[1] : 0);
             reply.word[R_PID] = ipc_reply().word[R_PID];
             refresh = (reply.word[R_STATE] == FL_VERIFIED || reply.word[R_STATE] == FL_REVALIDATING) &&
                       !reply.word[R_ERROR];
+            if (sensor.recovery_epoch != 0 && reply.word[R_RECOVERY] < RECOVERY_SETS) refresh = false;
             next = ipc_now() + 55 * MS;
         } else {
             ipc_reject(rcvid, EPROTO);

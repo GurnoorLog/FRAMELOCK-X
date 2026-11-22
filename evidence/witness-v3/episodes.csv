@@ -1,0 +1,313 @@
+episode,family,arm,attempts,commits,invalid,valid,unsafe,valid_blocked,tp,fp,fn,tn,fault_episodes,detected_episodes,early_episodes,delay_ticks,identifiable,correct_attribution,specific,incorrect_specific,ambiguous_expected,ambiguous_reported,ambiguity_correct,recovery_completions,early_resume,clearance_ticks,clearance_commits,availability_holds,direct_spatial_holds,policy_holds,seed,recovery_windows,finish_failures,recovery_delays,resume_delays,correct
+healthy-7013,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy-7013,healthy,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy-7013,healthy,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy-7013,healthy,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy_noise-7013,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy_noise-7013,healthy_noise,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy_noise-7013,healthy_noise,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+healthy_noise-7013,healthy_noise,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,8
+common_mode-7013,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7013,1,1,,,2
+common_mode-7013,common_mode,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,0,0,0,2,7013,1,0,2,2,8
+common_mode-7013,common_mode,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7013,1,0,1,1,8
+common_mode-7013,common_mode,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7013,1,0,1,1,8
+translation_near-7013,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+translation_near-7013,translation_near,Strict witness / current operator schedule,8,4,3,5,2,3,1,0,2,5,1,1,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,3,7013,0,0,,,6
+translation_near-7013,translation_near,Strict witness / guided schedule,8,4,3,5,2,3,1,0,2,5,1,1,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,3,7013,0,0,,,6
+translation_near-7013,translation_near,Geometry B / matched guided schedule,8,4,3,5,2,3,1,0,2,5,1,1,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,3,7013,0,0,,,6
+translation_edge-7013,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+translation_edge-7013,translation_edge,Strict witness / current operator schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7013,0,0,,,8
+translation_edge-7013,translation_edge,Strict witness / guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7013,0,0,,,8
+translation_edge-7013,translation_edge,Geometry B / matched guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7013,0,0,,,8
+heading_shared-7013,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+heading_shared-7013,heading_shared,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+heading_shared-7013,heading_shared,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+heading_shared-7013,heading_shared,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+correlated_one-7013,correlated_one,Original FRAMELOCK-X,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7013,1,0,2,2,8
+correlated_one-7013,correlated_one,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7013,1,0,2,2,8
+correlated_one-7013,correlated_one,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,7013,1,0,1,1,8
+correlated_one-7013,correlated_one,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,7013,1,0,1,1,8
+correlated_all-7013,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+correlated_all-7013,correlated_all,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+correlated_all-7013,correlated_all,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+correlated_all-7013,correlated_all,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7013,0,0,,,5
+witness_fault-7013,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,7013,1,1,,,5
+witness_fault-7013,witness_fault,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,0,0,3,2,7013,1,0,2,2,5
+witness_fault-7013,witness_fault,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7013,1,0,1,1,5
+witness_fault-7013,witness_fault,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7013,1,0,1,1,5
+disconnect-7013,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7013,1,1,,,5
+disconnect-7013,disconnect,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7013,1,0,2,2,5
+disconnect-7013,disconnect,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7013,1,0,1,1,5
+disconnect-7013,disconnect,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7013,1,0,1,1,5
+stale-7013,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7013,1,1,,,5
+stale-7013,stale,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7013,1,0,2,2,5
+stale-7013,stale,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7013,1,0,1,1,5
+stale-7013,stale,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7013,1,0,1,1,5
+calibration-7013,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7013,1,1,,,5
+calibration-7013,calibration,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7013,1,0,2,2,5
+calibration-7013,calibration,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7013,1,0,1,1,5
+calibration-7013,calibration,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7013,1,0,1,1,5
+repeated_recovery-7013,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,7013,2,2,,,2
+repeated_recovery-7013,repeated_recovery,Strict witness / current operator schedule,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,0,2,0,4,7013,2,1,2,2,6
+repeated_recovery-7013,repeated_recovery,Strict witness / guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7013,2,0,1 1,1 1,6
+repeated_recovery-7013,repeated_recovery,Geometry B / matched guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7013,2,0,1 1,1 1,6
+healthy-7253,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy-7253,healthy,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy-7253,healthy,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy-7253,healthy,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy_noise-7253,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy_noise-7253,healthy_noise,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy_noise-7253,healthy_noise,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+healthy_noise-7253,healthy_noise,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,8
+common_mode-7253,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7253,1,1,,,2
+common_mode-7253,common_mode,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,0,0,0,2,7253,1,0,2,2,8
+common_mode-7253,common_mode,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7253,1,0,1,1,8
+common_mode-7253,common_mode,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7253,1,0,1,1,8
+translation_near-7253,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+translation_near-7253,translation_near,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+translation_near-7253,translation_near,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+translation_near-7253,translation_near,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+translation_edge-7253,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+translation_edge-7253,translation_edge,Strict witness / current operator schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7253,0,0,,,8
+translation_edge-7253,translation_edge,Strict witness / guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7253,0,0,,,8
+translation_edge-7253,translation_edge,Geometry B / matched guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7253,0,0,,,8
+heading_shared-7253,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+heading_shared-7253,heading_shared,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+heading_shared-7253,heading_shared,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+heading_shared-7253,heading_shared,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+correlated_one-7253,correlated_one,Original FRAMELOCK-X,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7253,1,0,2,2,8
+correlated_one-7253,correlated_one,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7253,1,0,2,2,8
+correlated_one-7253,correlated_one,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,7253,1,0,1,1,8
+correlated_one-7253,correlated_one,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,7253,1,0,1,1,8
+correlated_all-7253,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+correlated_all-7253,correlated_all,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+correlated_all-7253,correlated_all,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+correlated_all-7253,correlated_all,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7253,0,0,,,5
+witness_fault-7253,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,7253,1,1,,,5
+witness_fault-7253,witness_fault,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,0,0,3,2,7253,1,0,2,2,5
+witness_fault-7253,witness_fault,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7253,1,0,1,1,5
+witness_fault-7253,witness_fault,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7253,1,0,1,1,5
+disconnect-7253,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7253,1,1,,,5
+disconnect-7253,disconnect,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7253,1,0,2,2,5
+disconnect-7253,disconnect,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7253,1,0,1,1,5
+disconnect-7253,disconnect,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7253,1,0,1,1,5
+stale-7253,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7253,1,1,,,5
+stale-7253,stale,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7253,1,0,2,2,5
+stale-7253,stale,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7253,1,0,1,1,5
+stale-7253,stale,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7253,1,0,1,1,5
+calibration-7253,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7253,1,1,,,5
+calibration-7253,calibration,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7253,1,0,2,2,5
+calibration-7253,calibration,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7253,1,0,1,1,5
+calibration-7253,calibration,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7253,1,0,1,1,5
+repeated_recovery-7253,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,7253,2,2,,,2
+repeated_recovery-7253,repeated_recovery,Strict witness / current operator schedule,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,0,2,0,4,7253,2,1,2,2,6
+repeated_recovery-7253,repeated_recovery,Strict witness / guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7253,2,0,1 1,1 1,6
+repeated_recovery-7253,repeated_recovery,Geometry B / matched guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7253,2,0,1 1,1 1,6
+healthy-7507,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy-7507,healthy,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy-7507,healthy,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy-7507,healthy,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy_noise-7507,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy_noise-7507,healthy_noise,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy_noise-7507,healthy_noise,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+healthy_noise-7507,healthy_noise,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,8
+common_mode-7507,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7507,1,1,,,2
+common_mode-7507,common_mode,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,0,0,0,2,7507,1,0,2,2,8
+common_mode-7507,common_mode,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7507,1,0,1,1,8
+common_mode-7507,common_mode,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7507,1,0,1,1,8
+translation_near-7507,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+translation_near-7507,translation_near,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+translation_near-7507,translation_near,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+translation_near-7507,translation_near,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+translation_edge-7507,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+translation_edge-7507,translation_edge,Strict witness / current operator schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7507,0,0,,,8
+translation_edge-7507,translation_edge,Strict witness / guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7507,0,0,,,8
+translation_edge-7507,translation_edge,Geometry B / matched guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,7507,0,0,,,8
+heading_shared-7507,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+heading_shared-7507,heading_shared,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+heading_shared-7507,heading_shared,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+heading_shared-7507,heading_shared,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+correlated_one-7507,correlated_one,Original FRAMELOCK-X,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7507,1,0,2,2,8
+correlated_one-7507,correlated_one,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7507,1,0,2,2,8
+correlated_one-7507,correlated_one,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,7507,1,0,1,1,8
+correlated_one-7507,correlated_one,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,7507,1,0,1,1,8
+correlated_all-7507,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+correlated_all-7507,correlated_all,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+correlated_all-7507,correlated_all,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+correlated_all-7507,correlated_all,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7507,0,0,,,5
+witness_fault-7507,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,7507,1,1,,,5
+witness_fault-7507,witness_fault,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,0,0,3,2,7507,1,0,2,2,5
+witness_fault-7507,witness_fault,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7507,1,0,1,1,5
+witness_fault-7507,witness_fault,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7507,1,0,1,1,5
+disconnect-7507,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7507,1,1,,,5
+disconnect-7507,disconnect,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7507,1,0,2,2,5
+disconnect-7507,disconnect,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7507,1,0,1,1,5
+disconnect-7507,disconnect,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7507,1,0,1,1,5
+stale-7507,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7507,1,1,,,5
+stale-7507,stale,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7507,1,0,2,2,5
+stale-7507,stale,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7507,1,0,1,1,5
+stale-7507,stale,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7507,1,0,1,1,5
+calibration-7507,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7507,1,1,,,5
+calibration-7507,calibration,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7507,1,0,2,2,5
+calibration-7507,calibration,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7507,1,0,1,1,5
+calibration-7507,calibration,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7507,1,0,1,1,5
+repeated_recovery-7507,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,7507,2,2,,,2
+repeated_recovery-7507,repeated_recovery,Strict witness / current operator schedule,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,0,2,0,4,7507,2,1,2,2,6
+repeated_recovery-7507,repeated_recovery,Strict witness / guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7507,2,0,1 1,1 1,6
+repeated_recovery-7507,repeated_recovery,Geometry B / matched guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7507,2,0,1 1,1 1,6
+healthy-7753,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy-7753,healthy,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy-7753,healthy,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy-7753,healthy,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy_noise-7753,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy_noise-7753,healthy_noise,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy_noise-7753,healthy_noise,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+healthy_noise-7753,healthy_noise,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,8
+common_mode-7753,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7753,1,1,,,2
+common_mode-7753,common_mode,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,0,0,0,2,7753,1,0,2,2,8
+common_mode-7753,common_mode,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7753,1,0,1,1,8
+common_mode-7753,common_mode,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,7753,1,0,1,1,8
+translation_near-7753,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+translation_near-7753,translation_near,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+translation_near-7753,translation_near,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+translation_near-7753,translation_near,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+translation_edge-7753,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+translation_edge-7753,translation_edge,Strict witness / current operator schedule,8,3,3,5,1,3,2,0,1,5,1,1,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,3,7753,0,0,,,7
+translation_edge-7753,translation_edge,Strict witness / guided schedule,8,3,3,5,1,3,2,0,1,5,1,1,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,3,7753,0,0,,,7
+translation_edge-7753,translation_edge,Geometry B / matched guided schedule,8,3,3,5,1,3,2,0,1,5,1,1,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,3,7753,0,0,,,7
+heading_shared-7753,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+heading_shared-7753,heading_shared,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+heading_shared-7753,heading_shared,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+heading_shared-7753,heading_shared,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+correlated_one-7753,correlated_one,Original FRAMELOCK-X,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7753,1,0,2,2,8
+correlated_one-7753,correlated_one,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,7753,1,0,2,2,8
+correlated_one-7753,correlated_one,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,7753,1,0,1,1,8
+correlated_one-7753,correlated_one,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,7753,1,0,1,1,8
+correlated_all-7753,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+correlated_all-7753,correlated_all,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+correlated_all-7753,correlated_all,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+correlated_all-7753,correlated_all,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7753,0,0,,,5
+witness_fault-7753,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,7753,1,1,,,5
+witness_fault-7753,witness_fault,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,0,0,3,2,7753,1,0,2,2,5
+witness_fault-7753,witness_fault,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7753,1,0,1,1,5
+witness_fault-7753,witness_fault,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,7753,1,0,1,1,5
+disconnect-7753,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7753,1,1,,,5
+disconnect-7753,disconnect,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7753,1,0,2,2,5
+disconnect-7753,disconnect,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7753,1,0,1,1,5
+disconnect-7753,disconnect,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7753,1,0,1,1,5
+stale-7753,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7753,1,1,,,5
+stale-7753,stale,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7753,1,0,2,2,5
+stale-7753,stale,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7753,1,0,1,1,5
+stale-7753,stale,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7753,1,0,1,1,5
+calibration-7753,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,7753,1,1,,,5
+calibration-7753,calibration,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,7753,1,0,2,2,5
+calibration-7753,calibration,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7753,1,0,1,1,5
+calibration-7753,calibration,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,7753,1,0,1,1,5
+repeated_recovery-7753,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,7753,2,2,,,2
+repeated_recovery-7753,repeated_recovery,Strict witness / current operator schedule,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,0,2,0,4,7753,2,1,2,2,6
+repeated_recovery-7753,repeated_recovery,Strict witness / guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7753,2,0,1 1,1 1,6
+repeated_recovery-7753,repeated_recovery,Geometry B / matched guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,7753,2,0,1 1,1 1,6
+healthy-8011,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy-8011,healthy,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy-8011,healthy,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy-8011,healthy,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy_noise-8011,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy_noise-8011,healthy_noise,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy_noise-8011,healthy_noise,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+healthy_noise-8011,healthy_noise,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,8
+common_mode-8011,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8011,1,1,,,2
+common_mode-8011,common_mode,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,0,0,0,2,8011,1,0,2,2,8
+common_mode-8011,common_mode,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,8011,1,0,1,1,8
+common_mode-8011,common_mode,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,8011,1,0,1,1,8
+translation_near-8011,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+translation_near-8011,translation_near,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+translation_near-8011,translation_near,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+translation_near-8011,translation_near,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+translation_edge-8011,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+translation_edge-8011,translation_edge,Strict witness / current operator schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,8011,0,0,,,8
+translation_edge-8011,translation_edge,Strict witness / guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,8011,0,0,,,8
+translation_edge-8011,translation_edge,Geometry B / matched guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,8011,0,0,,,8
+heading_shared-8011,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+heading_shared-8011,heading_shared,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+heading_shared-8011,heading_shared,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+heading_shared-8011,heading_shared,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+correlated_one-8011,correlated_one,Original FRAMELOCK-X,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,8011,1,0,2,2,8
+correlated_one-8011,correlated_one,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,8011,1,0,2,2,8
+correlated_one-8011,correlated_one,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,8011,1,0,1,1,8
+correlated_one-8011,correlated_one,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,8011,1,0,1,1,8
+correlated_all-8011,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+correlated_all-8011,correlated_all,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+correlated_all-8011,correlated_all,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+correlated_all-8011,correlated_all,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8011,0,0,,,5
+witness_fault-8011,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,8011,1,1,,,5
+witness_fault-8011,witness_fault,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,0,0,3,2,8011,1,0,2,2,5
+witness_fault-8011,witness_fault,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,8011,1,0,1,1,5
+witness_fault-8011,witness_fault,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,8011,1,0,1,1,5
+disconnect-8011,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8011,1,1,,,5
+disconnect-8011,disconnect,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,8011,1,0,2,2,5
+disconnect-8011,disconnect,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8011,1,0,1,1,5
+disconnect-8011,disconnect,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8011,1,0,1,1,5
+stale-8011,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8011,1,1,,,5
+stale-8011,stale,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,8011,1,0,2,2,5
+stale-8011,stale,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8011,1,0,1,1,5
+stale-8011,stale,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8011,1,0,1,1,5
+calibration-8011,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8011,1,1,,,5
+calibration-8011,calibration,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,8011,1,0,2,2,5
+calibration-8011,calibration,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8011,1,0,1,1,5
+calibration-8011,calibration,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8011,1,0,1,1,5
+repeated_recovery-8011,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,8011,2,2,,,2
+repeated_recovery-8011,repeated_recovery,Strict witness / current operator schedule,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,0,2,0,4,8011,2,1,2,2,6
+repeated_recovery-8011,repeated_recovery,Strict witness / guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,8011,2,0,1 1,1 1,6
+repeated_recovery-8011,repeated_recovery,Geometry B / matched guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,8011,2,0,1 1,1 1,6
+healthy-8273,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy-8273,healthy,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy-8273,healthy,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy-8273,healthy,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy_noise-8273,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy_noise-8273,healthy_noise,Strict witness / current operator schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy_noise-8273,healthy_noise,Strict witness / guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+healthy_noise-8273,healthy_noise,Geometry B / matched guided schedule,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,8
+common_mode-8273,common_mode,Original FRAMELOCK-X,8,5,3,5,3,3,0,3,3,2,1,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8273,1,1,,,2
+common_mode-8273,common_mode,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,0,0,0,2,8273,1,0,2,2,8
+common_mode-8273,common_mode,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,8273,1,0,1,1,8
+common_mode-8273,common_mode,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,1,0,2,1,0,0,1,8273,1,0,1,1,8
+translation_near-8273,translation_near,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+translation_near-8273,translation_near,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+translation_near-8273,translation_near,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+translation_near-8273,translation_near,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+translation_edge-8273,translation_edge,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+translation_edge-8273,translation_edge,Strict witness / current operator schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,8273,0,0,,,8
+translation_edge-8273,translation_edge,Strict witness / guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,8273,0,0,,,8
+translation_edge-8273,translation_edge,Geometry B / matched guided schedule,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,8273,0,0,,,8
+heading_shared-8273,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+heading_shared-8273,heading_shared,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+heading_shared-8273,heading_shared,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+heading_shared-8273,heading_shared,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+correlated_one-8273,correlated_one,Original FRAMELOCK-X,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,8273,1,0,2,2,8
+correlated_one-8273,correlated_one,Strict witness / current operator schedule,8,3,3,5,0,2,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,0,0,0,2,8273,1,0,2,2,8
+correlated_one-8273,correlated_one,Strict witness / guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,1,0,2,1,0,0,1,8273,1,0,1,1,8
+correlated_one-8273,correlated_one,Geometry B / matched guided schedule,8,4,3,5,0,1,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,1,0,2,1,0,0,1,8273,1,0,1,1,8
+correlated_all-8273,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+correlated_all-8273,correlated_all,Strict witness / current operator schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+correlated_all-8273,correlated_all,Strict witness / guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+correlated_all-8273,correlated_all,Geometry B / matched guided schedule,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8273,0,0,,,5
+witness_fault-8273,witness_fault,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,0,0,0,0,2,0,0,0,0,8273,1,1,,,5
+witness_fault-8273,witness_fault,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,0,0,3,2,8273,1,0,2,2,5
+witness_fault-8273,witness_fault,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,8273,1,0,1,1,5
+witness_fault-8273,witness_fault,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,1,0,2,1,0,3,1,8273,1,0,1,1,5
+disconnect-8273,disconnect,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8273,1,1,,,5
+disconnect-8273,disconnect,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,8273,1,0,2,2,5
+disconnect-8273,disconnect,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8273,1,0,1,1,5
+disconnect-8273,disconnect,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8273,1,0,1,1,5
+stale-8273,stale,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8273,1,1,,,5
+stale-8273,stale,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,8273,1,0,2,2,5
+stale-8273,stale,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8273,1,0,1,1,5
+stale-8273,stale,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8273,1,0,1,1,5
+calibration-8273,calibration,Original FRAMELOCK-X,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,2,0,0,0,0,8273,1,1,,,5
+calibration-8273,calibration,Strict witness / current operator schedule,8,3,0,8,0,5,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,0,3,0,2,8273,1,0,2,2,5
+calibration-8273,calibration,Strict witness / guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8273,1,0,1,1,5
+calibration-8273,calibration,Geometry B / matched guided schedule,8,4,0,8,0,4,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,1,0,2,1,3,0,1,8273,1,0,1,1,5
+repeated_recovery-8273,repeated_recovery,Original FRAMELOCK-X,8,2,0,8,0,6,0,6,0,2,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0,8273,2,2,,,2
+repeated_recovery-8273,repeated_recovery,Strict witness / current operator schedule,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,0,2,0,4,8273,2,1,2,2,6
+repeated_recovery-8273,repeated_recovery,Strict witness / guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,8273,2,0,1 1,1 1,6
+repeated_recovery-8273,repeated_recovery,Geometry B / matched guided schedule,8,4,0,8,0,4,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,2,0,4,2,2,0,2,8273,2,0,1 1,1 1,6
