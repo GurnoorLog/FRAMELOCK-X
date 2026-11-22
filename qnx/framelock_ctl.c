@@ -40,7 +40,9 @@ static int invoke(const char *action)
         request = ipc_packet(W_POSE, 0);
     } else {
         static const char *const verbs[] = {"healthy", "fault", "ambiguous", "missing",
-            "begin", "finish", "duplicate", "expired", "old", "nodata"};
+            "begin", "finish", "duplicate", "expired", "old", "nodata", "shared",
+            "witness-bad", "witness-correlated", "witness-stale", "witness-lost", "witness-cal"};
+        _Static_assert(sizeof verbs / sizeof *verbs == C_LAST, "control names");
         for (size_t i = 0; i < sizeof verbs / sizeof verbs[0]; ++i) {
             if (strcmp(action, verbs[i]) == 0) {
                 role = "sensor";

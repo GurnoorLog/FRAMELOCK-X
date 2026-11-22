@@ -2,13 +2,17 @@
 
 #include <errno.h>
 #include <inttypes.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 typedef struct {
     uint32_t rng[FL_SOURCE_COUNT];
-    uint64_t epoch, sequence;
+    uint64_t epoch, sequence, witness_sequence;
+    uint32_t witness_rng;
+    bool witness;
     double optical_bias;
 } sensor_state;
 
@@ -20,6 +24,37 @@ static double noise(uint32_t *state, double amplitude)
     bits ^= bits << 5;
     *state = bits;
     return amplitude * (2.0 * (double)(bits & UINT32_C(0xffff)) / 65535.0 - 1.0);
+}
+
+/* Survey range transducer at the body origin. Input is simulator physical state,
+ * before the primary frame transformation and primary sensor fault injection. */
+static void capture_witness(sensor_state *sensor, fl_point2 physical, unsigned action, uint64_t *x)
+{
+    uint64_t capture = ipc_now();
+    if (action == C_WITNESS_STALE) capture = capture > 151 * MS ? capture - 151 * MS : 0;
+    x[X_VERSION] = FL_WITNESS_VERSION;
+    x[X_SOURCE] = FL_WITNESS_RANGE_SOURCE;
+    x[X_CAL] = action == C_WITNESS_CAL ? FL_WITNESS_CALIBRATION + 1 : FL_WITNESS_CALIBRATION;
+    x[X_FRAME] = FL_WITNESS_SURVEY_FRAME;
+    x[X_VALID] = 1;
+    x[X_EPOCH] = sensor->epoch;
+    x[X_SESSION] = fl_witness_session(sensor->epoch);
+    x[X_SEQUENCE] = ++sensor->witness_sequence;
+    x[X_CAPTURE] = capture;
+    x[X_SIGMA] = ipc_encode(.004);
+    if (action == C_WITNESS_CORRELATED) physical.x_m += .2;
+    for (size_t i = 0; i < FL_WITNESS_LANDMARKS; ++i) {
+        const fl_point2 a = fl_survey.landmarks[i];
+        const double range = hypot(physical.x_m-a.x_m, physical.y_m-a.y_m);
+        x[X_RANGES+i] = ipc_encode(range + noise(&sensor->witness_rng, .006) +
+                                   (action == C_WITNESS_BAD ? .2 : 0));
+    }
+}
+
+static bool witness_enabled(void)
+{
+    const char *mode = getenv("FRAMELOCK_WITNESS");
+    return mode && (strcmp(mode, "1") == 0 || strcmp(mode, "degenerate") == 0);
 }
 
 static wire transport_error(int error)
@@ -56,6 +91,7 @@ static wire observe(sensor_state *sensor, unsigned action, const wire *current)
     if (current->word[R_EPOCH] != sensor->epoch) {
         sensor->epoch = current->word[R_EPOCH];
         sensor->sequence = 0;
+        sensor->witness_sequence = 0;
     }
     uint64_t capture = ipc_now();
 #ifdef FL_RACE_TEST
@@ -65,7 +101,9 @@ static wire observe(sensor_state *sensor, unsigned action, const wire *current)
     if (capture == 0 || sensor->sequence == UINT64_MAX) return transport_error(EOVERFLOW);
     if (action == C_FAULT) sensor->optical_bias += .2;
     const unsigned count = action == C_MISSING ? 2 : 3;
-    wire batch = ipc_packet(W_OBSERVE, 2 + O_WORDS * count);
+    const bool witness = sensor->witness && action != C_WITNESS_LOST;
+    wire batch = ipc_packet(witness ? W_OBSERVE_WITNESS : W_OBSERVE,
+                           2 + O_WORDS * count + (witness ? X_WORDS : 0));
     batch.word[0] = sensor->epoch;
     batch.word[1] = count;
     ++sensor->sequence;
@@ -76,6 +114,9 @@ static wire observe(sensor_state *sensor, unsigned action, const wire *current)
         measurement.translation.y_m += noise(&sensor->rng[i], .002);
         measurement.heading_rad += noise(&sensor->rng[i], .004);
         if (i == FL_OPTICAL) measurement.translation.x_m += sensor->optical_bias;
+        if (action == C_SHARED || (action == C_WITNESS_CORRELATED && i == FL_ENCODER)) {
+            measurement.translation.x_m += .2;
+        }
         if (action == C_AMBIGUOUS) {
             if (i == FL_OPTICAL) measurement.translation.x_m += .2;
             if (i == FL_REFERENCE) measurement.translation.y_m += .2;
@@ -93,6 +134,7 @@ static wire observe(sensor_state *sensor, unsigned action, const wire *current)
         if (invalidate && i == FL_OPTICAL) o[O_X] = UINT64_C(0x7ff8000000000000);
 #endif
     }
+    if (witness) capture_witness(sensor, pose.translation, action, batch.word + 2 + O_WORDS * count);
     if (ipc_call("safety", &batch, &observed, SAFETY_MS) < 0) return transport_error(errno);
     return observed;
 }
@@ -160,7 +202,8 @@ int main(int argc, char **argv)
     printf("{\"env\":\"qnx\",\"event\":\"seed\",\"pid\":%d,\"seed\":%d,\"period_ms\":%d}\n",
            getpid(), seed, period);
     sensor_state sensor = {.rng = {(uint32_t)seed, (uint32_t)seed ^ UINT32_C(0xa511e9b3),
-                                   (uint32_t)seed ^ UINT32_C(0xd1b54a35)}};
+                                   (uint32_t)seed ^ UINT32_C(0xd1b54a35)},
+                           .witness = witness_enabled(), .witness_rng = (uint32_t)seed ^ UINT32_C(0x9e3779b9)};
     uint64_t next = ipc_now() + (uint64_t)period * MS;
     for (;;) {
         if (period != 0 && ipc_now() >= next) {

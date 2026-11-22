@@ -168,17 +168,88 @@ static fl_reason check_observation(const fl_verifier *v, const fl_observation *o
     return FL_AGREEMENT;
 }
 
+const fl_witness_calibration fl_survey = {FL_WITNESS_CALIBRATION,
+    {{-.60, -.38}, {.75, -.31}, {-.16, .83}}};
+
+uint64_t fl_witness_session(uint64_t epoch)
+{
+    return epoch ^ UINT64_C(0x8000000000000000);
+}
+
+bool fl_require_witness(fl_verifier *v, fl_witness_calibration calibration)
+{
+    if (!v || !v->ready || v->state != FL_INIT || !calibration.id ||
+        v->witness_calibration.id) return false;
+    v->witness_calibration = calibration;
+    return true;
+}
+
+static fl_reason check_witness(const fl_verifier *v, const fl_witness_observation *w,
+                              fl_point2 comparison, const fl_source_evidence *encoder,
+                              uint64_t oldest, uint64_t newest, uint64_t now, fl_witness_evidence *e)
+{
+    const fl_witness_calibration *survey = &v->witness_calibration;
+    e->required = true;
+    if (!w) return FL_WITNESS_MISSING;
+    e->seen = true;
+    e->calibration = w->calibration;
+    if (w->capture_ns <= now) e->age_ns = now - w->capture_ns;
+    if (w->version != FL_WITNESS_VERSION || w->source != FL_WITNESS_RANGE_SOURCE ||
+        w->calibration != survey->id || w->frame != FL_WITNESS_SURVEY_FRAME || w->valid != 1 ||
+        w->epoch != v->registration.epoch || !w->session || w->session != fl_witness_session(w->epoch) ||
+        w->capture_ns <= v->epoch_started_ns || w->receipt_ns < w->capture_ns ||
+        w->receipt_ns > now || w->capture_ns > UINT64_MAX - v->config.capture_ttl_ns ||
+        !isfinite(w->sigma_m) || w->sigma_m <= 0 || w->sigma_m > v->config.max_position_sigma_m) {
+        return FL_WITNESS_METADATA;
+    }
+    if (e->age_ns >= v->config.capture_ttl_ns ||
+        (w->capture_ns < oldest && newest - w->capture_ns > v->config.capture_window_ns) ||
+        (w->capture_ns > newest && w->capture_ns - oldest > v->config.capture_window_ns)) {
+        return FL_WITNESS_STALE;
+    }
+    if (w->sequence <= v->witness_sequence || w->capture_ns <= v->witness_capture)
+        return FL_WITNESS_METADATA;
+    for (size_t i = 0; i < FL_WITNESS_LANDMARKS; ++i) {
+        fl_point2 a = survey->landmarks[i];
+        if (!isfinite(a.x_m) || !isfinite(a.y_m) ||
+            fabs(a.x_m) > v->config.max_coordinate_m || fabs(a.y_m) > v->config.max_coordinate_m) {
+            return FL_WITNESS_UNOBSERVABLE;
+        }
+        if (!isfinite(w->ranges_m[i]) || w->ranges_m[i] <= 0 ||
+            w->ranges_m[i] > 4 * v->config.max_coordinate_m) return FL_WITNESS_METADATA;
+    }
+    const fl_point2 a = survey->landmarks[0], b = survey->landmarks[1], c = survey->landmarks[2];
+    const double area_twice = (b.x_m-a.x_m)*(c.y_m-a.y_m) - (b.y_m-a.y_m)*(c.x_m-a.x_m);
+    if (fabs(area_twice) < .1) return FL_WITNESS_UNOBSERVABLE;
+
+    e->compared = true;
+    e->sigma_m = w->sigma_m;
+    e->limit_m = encoder->radius_m + v->config.sigma_multiplier * w->sigma_m +
+                 v->config.max_speed_m_s * (double)e->age_ns / NS_PER_SECOND +
+                 v->config.position_margin_m;
+    bool agree = true;
+    for (size_t i = 0; i < FL_WITNESS_LANDMARKS; ++i) {
+        const fl_point2 anchor = survey->landmarks[i];
+        e->expected_m[i] = hypot(comparison.x_m-anchor.x_m, comparison.y_m-anchor.y_m);
+        e->measured_m[i] = w->ranges_m[i];
+        if (fabs(e->expected_m[i]-e->measured_m[i]) > e->limit_m) agree = false;
+    }
+    return agree ? FL_AGREEMENT : FL_WITNESS_DISAGREEMENT;
+}
+
 static fl_decision reject_set(fl_verifier *v, fl_decision d, fl_reason reason)
 {
     fl_state state = FL_HOLD_FAULT;
     if (reason == FL_STALE || reason == FL_MISSING) state = FL_HOLD_STALE;
     if (reason == FL_AMBIGUOUS || reason == FL_WINDOW) state = FL_HOLD_AMBIGUOUS;
+    if (reason == FL_WITNESS_MISSING || reason == FL_WITNESS_STALE) state = FL_HOLD_STALE;
+    if (reason == FL_WITNESS_DISAGREEMENT || reason == FL_WITNESS_UNOBSERVABLE) state = FL_HOLD_AMBIGUOUS;
     latch(v, state);
     return report(d, v, reason);
 }
 
-fl_decision fl_evaluate(fl_verifier *v, const fl_observation *observations,
-                        size_t count, uint64_t now)
+fl_decision fl_evaluate_witness(fl_verifier *v, const fl_observation *observations,
+                               size_t count, const fl_witness_observation *witness, uint64_t now)
 {
     fl_decision d = decision(v, now);
     const fl_reason clock = tick(v, now);
@@ -236,14 +307,24 @@ fl_decision fl_evaluate(fl_verifier *v, const fl_observation *observations,
         p->agree = p->distance_m <= p->tolerance_m && p->angle_rad <= p->tolerance_rad;
         if (p->agree) ++agreements;
     }
+    if (v->witness_calibration.id) {
+        d.witness.reason = check_witness(v, witness, world[FL_ENCODER].translation,
+                                         &d.sources[FL_ENCODER], oldest, newest, now, &d.witness);
+    }
     // One agreeing pair cannot distinguish a singleton fault from a correlated pair.
     if (agreements != FL_PAIR_COUNT) return reject_set(v, d, FL_AMBIGUOUS);
+    if (d.witness.required && d.witness.reason != FL_AGREEMENT) return reject_set(v, d, d.witness.reason);
     if (holding(v->state)) return report(d, v, FL_RECOVERY_REQUIRED);
     if (now > UINT64_MAX - v->config.max_decision_age_ns) return reject_set(v, d, FL_CLOCK);
 
     for (size_t i = 0; i < FL_SOURCE_COUNT; ++i) {
         v->capture[i] = by_source[i]->capture_ns;
         v->sequence[i] = by_source[i]->sequence;
+    }
+    if (d.witness.required) {
+        v->witness_sequence = witness->sequence;
+        v->witness_capture = witness->capture_ns;
+        if (witness->capture_ns < oldest) oldest = witness->capture_ns;
     }
     v->capture_until_ns = oldest + v->config.capture_ttl_ns;
     v->verified_ns = now;
@@ -256,6 +337,11 @@ fl_decision fl_evaluate(fl_verifier *v, const fl_observation *observations,
     }
     v->state = FL_VERIFIED;
     return report(d, v, FL_AGREEMENT);
+}
+
+fl_decision fl_evaluate(fl_verifier *v, const fl_observation *observations, size_t count, uint64_t now)
+{
+    return fl_evaluate_witness(v, observations, count, NULL, now);
 }
 
 fl_decision fl_begin_revalidation(fl_verifier *v, const fl_registration *r, uint64_t now)
@@ -276,7 +362,9 @@ fl_decision fl_begin_revalidation(fl_verifier *v, const fl_registration *r, uint
         }
     }
     const fl_config config = v->config;
+    const fl_witness_calibration survey = v->witness_calibration;
     if (!fl_verifier_init(v, &config, r, now)) return report(d, v, FL_BAD_INPUT);
+    v->witness_calibration = survey;
     v->state = FL_REVALIDATING;
     return report(d, v, FL_RECOVERY_PENDING);
 }
@@ -376,7 +464,9 @@ const char *fl_reason_name(fl_reason reason)
         "FUTURE", "RECEIPT", "STALE", "WINDOW", "INVALID_POSE", "INVALID_FLAG",
         "UNCERTAINTY", "REFERENCE_FIT", "MISSING", "DUPLICATE_SOURCE",
         "OUTLIER_HYPOTHESIS", "AMBIGUOUS", "RECOVERY_REQUIRED", "RECOVERY_PENDING",
-        "RECOVERED", "COMMAND", "COMMAND_ORDER", "EXPIRED", "GRANTED", "CONSUMED"
+        "RECOVERED", "COMMAND", "COMMAND_ORDER", "EXPIRED", "GRANTED", "CONSUMED",
+        "WITNESS_MISSING", "WITNESS_METADATA", "WITNESS_STALE", "WITNESS_UNOBSERVABLE",
+        "WITNESS_DISAGREEMENT"
     };
     return reason < sizeof names / sizeof names[0] ? names[reason] : "UNKNOWN";
 }

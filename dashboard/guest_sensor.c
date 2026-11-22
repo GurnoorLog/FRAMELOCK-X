@@ -9,7 +9,7 @@ static bool record_capture = true;
 
 static int observed_call(const char *role, const wire *request, wire *reply, unsigned timeout_ms)
 {
-    if (request->type != W_OBSERVE) {
+    if (request->type != W_OBSERVE && request->type != W_OBSERVE_WITNESS) {
         int result = ipc_call(role, request, reply, timeout_ms);
         if (request->type == W_BEGIN && result == 0 && reply->word[R_STATE] == FL_REVALIDATING) {
             printf("{\"event\":\"registration\",\"epoch\":%" PRIu64 ",\"x\":%.17g,\"y\":%.17g,\"heading\":%.17g}\n",
@@ -66,7 +66,8 @@ int main(int argc, char **argv)
     if (chid < 0) return 2;
     ipc_start_log("sensor", chid);
     sensor_state sensor = {.rng = {(uint32_t)seed, (uint32_t)seed ^ UINT32_C(0xa511e9b3),
-                                  (uint32_t)seed ^ UINT32_C(0xd1b54a35)}};
+                                  (uint32_t)seed ^ UINT32_C(0xd1b54a35)},
+                           .witness = witness_enabled(), .witness_rng = (uint32_t)seed ^ UINT32_C(0x9e3779b9)};
     bool refresh = false;
     uint64_t next = 0;
     for (;;) {

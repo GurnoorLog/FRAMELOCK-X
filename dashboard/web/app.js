@@ -18,6 +18,8 @@ const controls = [
   ["healthy","Healthy step"],["fault","Optical registration shift"],["stale","Stale capture"],["missing","Reference tracking loss"],
   ["encoder","Encoder discrepancy"],["reference","Reference discrepancy"],["ambiguous","Ambiguous multi-fault"],
   ["expired","Expired proposal"],["begin","Begin revalidation"],["finish","Finish revalidation"],["restart","Restart safety service"],
+  ["shared","Shared primary offset"],["witness-bad","Witness range bias"],["witness-correlated","Witness and encoder offset"],
+  ["witness-stale","Stale witness"],["witness-lost","Missing witness"],["witness-cal","Witness calibration mismatch"],
 ];
 const actions = new Map(controls);
 const palette = {pose:"#63d1bb",encoder:"#7caddf",optical:"#ba9cdd",reference:"#e3b26f",planned:"#bec9d7"};
@@ -34,11 +36,17 @@ const reasonText = {
   STARTUP:"The authority is waiting for eligible observations or restart recovery.",
   MISSING:"At least one required observation was absent.",
   EXPIRED:"The proposal deadline elapsed before it could be consumed.",
+  WITNESS_DISAGREEMENT:"Survey ranges and primary position disagree. The source of the error is ambiguous.",
+  WITNESS_MISSING:"The required independent witness did not deliver a packet.",
+  WITNESS_STALE:"The witness capture is too old or outside the sample window.",
+  WITNESS_METADATA:"The witness packet or calibration identity failed validation.",
+  WITNESS_UNOBSERVABLE:"The landmark geometry cannot constrain the required translation.",
 };
 const state = {
   view:0, mode:"replay", index:0, replay:[], replayName:"Native scenario sequence", live:[],
   online:false, status:null, session:null, busy:false, token:null, liveMessage:"",
-  timer:null, zoom:1, offset:[0,0], focus:false, hidden:new Set(), experimentRows:[], family:"All families", eventFilter:"All events",
+  timer:null, zoom:1, offset:[0,0], focus:false, hidden:new Set(), experimentRows:[], witnessRows:[],
+  witnessReplay:[], experimentVersion:"archived", family:"All families", eventFilter:"All events",
 };
 const escape = value => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const format = (value, digits=3) => Number.isFinite(value) ? value.toFixed(digits) : "—";
@@ -60,7 +68,7 @@ $("scenario-actions").innerHTML = controls.map(([key,name]) =>
 function parseRecording(text) {
   const data = text.trim().split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
   if (data.length > 10000 || data.some(row =>
-    row?.event !== "workbench_frame" || row.schema !== 1 ||
+    row?.event !== "workbench_frame" || ![1,2].includes(row.schema) ||
     row.result?.env !== "qnx" || !isPose(eventPose(row.result)) ||
     !Array.isArray(row.observations) || row.observations.length > 3 ||
     row.observations.some(source => !Number.isInteger(source?.source) || source.source < 0 || source.source > 2) ||
@@ -180,7 +188,8 @@ function renderInspection() {
   const reason = result?.outcome === 1 ? "Safety was unavailable before submission. No completion was acknowledged." :
     unknown ? "An authoritative pose cannot currently be confirmed." :
     reconciled ? "The authority supplied its current pose and last committed command." :
-    reasonText[assessment === "AMBIGUOUS" ? assessment : result?.reason] || "Select an event or take a Live sample.";
+    reasonText[assessment === "AMBIGUOUS" || assessment?.startsWith("WITNESS_") ? assessment : result?.reason] ||
+      "Select an event or take a Live sample.";
   const actual = state.mode === "live" ? (state.online && poseKnown(liveResult) ? eventPose(liveResult) : null) :
     poseKnown(result) ? eventPose(result) : null;
   const identifiers = liveResult || result;
@@ -198,7 +207,8 @@ function renderInspection() {
     '</span>' + (assessment === "AMBIGUOUS" ? '<span class="decision-code">AMBIGUOUS</span>' : "") +
     '<p class="reason">' + escape(reason) + '</p><div class="subhead">Authoritative committed pose</div><div class="measurements">' +
     ["X · m","Y · m","Heading · rad"].map((name,i)=>'<div><span>'+name+"</span><strong>"+format(actual?.[i],5)+"</strong></div>").join("") +
-    '</div><div class="separator"><div class="subhead">Observation inputs</div><table><tbody>' +
+    '</div>' + renderWitness(current?.decision?.witness, assessment) +
+    '<div class="separator"><div class="subhead">Observation inputs</div><table><tbody>' +
     ["Encoder","Optical","Reference"].map((name,i) => {
       const sample = obs.find(source => source.source === i);
       const validity = !current ? "—" : !sample ? (obs.length ? "Missing" : "—") :
@@ -209,6 +219,23 @@ function renderInspection() {
     pairRows + '</tbody></table></div><div class="separator">' +
     [["Epoch",identifiers?.epoch],["Session",identifiers?.session],["Last commit",identifiers?.last_command || "—"]]
       .map(([name,value]) => '<div class="meta-row"><span>'+name+'</span><span class="reading">'+escape(value)+'</span></div>').join("") + "</div>";
+}
+
+function renderWitness(witness, assessment) {
+  if (!witness) return "";
+  const maximum = Array.isArray(witness.expected_m) && Array.isArray(witness.measured_m) ?
+    Math.max(...witness.expected_m.map((value,i)=>Math.abs(value-witness.measured_m[i]))) : null;
+  const items = [
+    ["Status",witness.reason==="AGREEMENT" ? "Consistent translation" : witness.reason],
+    ["Calibration",witness.calibration || "—"],
+    ["Acquisition age",witness.seen ? format(witness.age_ns/1e6,2)+" ms" : "—"],
+    ["Range σ",Number.isFinite(witness.sigma_m) ? format(1000*witness.sigma_m,2)+" mm" : "—"],
+    ["Max residual / bound",Number.isFinite(maximum) ? format(1000*maximum,2)+" / "+format(1000*witness.limit_m,2)+" mm" : "—"],
+    ["Transaction input",assessment?.startsWith("WITNESS_") ? "Required check blocked" : "Required position check"],
+  ];
+  return '<div class="separator" id="witness-inspection"><div class="subhead">Independent witness</div>'+
+    items.map(([name,value])=>'<div class="meta-row"><span>'+escape(name)+'</span><span class="reading">'+escape(value)+'</span></div>').join("")+
+    '<p class="witness-note">Survey ranges constrain position. Heading is unobservable to this witness.</p></div>';
 }
 
 function mapData() {
@@ -234,8 +261,12 @@ function renderMap() {
   const height = Math.max(280, svg.clientHeight);
   svg.setAttribute("viewBox", "0 0 " + width + " " + height);
   const {current,currentPose,history,sources} = mapData();
+  const survey = current?.decision?.witness;
+  const anchors = !state.hidden.has("witness") && Array.isArray(survey?.landmarks_m) ?
+    survey.landmarks_m.filter(point=>Array.isArray(point) && point.length===2 &&
+      point.every(value=>Number.isFinite(value) && Math.abs(value)<=1000)) : [];
   const eventPoints = [...(currentPose ? [currentPose] : []), ...sources.map(source => source.world),
-    ...(isPose(current?.planned) ? [current.planned] : [])];
+    ...(isPose(current?.planned) ? [current.planned] : []), ...anchors];
   const fitEvent = state.focus && eventPoints.length > 0;
   const points = fitEvent ? eventPoints : [[0,0,0], ...history, ...eventPoints,
     ...(isPose(current?.registration) ? [current.registration] : [])];
@@ -307,6 +338,15 @@ function renderMap() {
       '<path d="M-4 -5L9 0 -4 5 -2 0Z" fill="'+palette.pose+'"/></g>' +
       '<text class="grid-label pose-label" x="'+(X(x)+15)+'" y="'+(Y(y)-10)+'">COMMITTED</text>';
   }
+  anchors.forEach(([x,y],index)=>{
+    const expected=survey.expected_m?.[index], measured=survey.measured_m?.[index];
+    if (![expected,measured].every(value=>Number.isFinite(value) && value>=0 && value<=400)) return;
+    marks += '<g class="survey-anchor" transform="translate('+X(x)+' '+Y(y)+')">'+
+      '<circle r="'+expected*unit+'" fill="none" stroke="#7caddf" stroke-dasharray="2 5" opacity=".55"/>'+
+      '<circle r="'+measured*unit+'" fill="none" stroke="#e3b26f" opacity=".55"/>'+
+      '<path d="M-5 0H5M0 -5V5" stroke="#e2e8ee"/>'+
+      '<text class="grid-label" x="9" y="-8">LANDMARK '+(index+1)+'</text></g>';
+  });
   if (!currentPose) marks += '<text x="'+width/2+'" y="'+height/2+'" class="empty-label" text-anchor="middle">Authoritative pose unavailable</text>';
   svg.innerHTML = grid + marks;
   $("map-scale").textContent = (fitEvent ? "EVENT FIT · " : "") + "GRID " + mapTick(step) + " m  ·  " + format(state.zoom,1) + "×";
@@ -314,7 +354,10 @@ function renderMap() {
   $("focus-event").disabled = !eventPoints.length;
   $("legend").innerHTML = layers.map(key => '<button data-layer="'+key+'" aria-pressed="'+!state.hidden.has(key)+
     '"><i style="--key:'+palette[key]+'"></i>'+layerLabels[key]+"</button>").join("") +
-    '<span class="legend-note"><span class="warn">× Rejected</span> · Rings are declared 1σ</span>';
+    (survey ? '<button data-layer="witness" aria-pressed="'+!state.hidden.has("witness")+
+      '"><i style="--key:#e3b26f"></i>Survey ranges</button>' : "") +
+    '<span class="legend-note">'+(anchors.length ? "Dashed expected · solid measured" :
+       '<span class="warn">× Rejected</span> · Rings are declared 1σ')+'</span>';
 }
 
 function timelineCoordinates(data, width) {
@@ -406,12 +449,18 @@ function renderSecondary() {
           format(source.sigma_m,5),format(source.sigma_rad,5),format(source.age_ms,2)])).join("")) +
       (!current?.observations.length ? "<p>No captured measurements at this cursor.</p>" : "");
   } else if (state.view === 2) {
-    const data = state.experimentRows;
+    const witnessVersion = state.experimentVersion==="witness";
+    const data = witnessVersion ? state.witnessRows : state.experimentRows;
     const families = ["All families",...new Set(data.map(row=>row.family))];
     const arms = [...new Set(data.map(row=>row.arm))];
     const sum = (rows,key) => rows.reduce((total,row)=>total+row[key],0);
     const ratio = (n,d) => d ? n+"/"+d+" · "+format(100*n/d,1)+"%" : "—";
-    panel.innerHTML = '<h2>Prompt 3 v1 · archived holdout</h2><p>Original Prompt 3 Windows replay, before the 3.1 attribution correction and 3.3 native transaction change. All methods saw the same scenarios and seeds. Recovery policies differ.</p>'+
+    panel.innerHTML = '<h2>'+(witnessVersion ? "Prompt 4.1 v1 · survey witness holdout" : "Prompt 3 v1 · archived holdout")+
+      '</h2><p>'+(witnessVersion ? "Identical primary data. Geometry B and enhanced FRAMELOCK-X receive identical witness ranges. Recovery policies differ." :
+      "Original Prompt 3 Windows replay, before the 3.1 attribution correction and 3.3 native transaction change. All methods saw the same scenarios and seeds. Recovery policies differ.")+'</p>'+
+      (state.witnessRows.length ? '<div class="filters"><label for="experiment-version">Evaluation</label><select id="experiment-version">'+
+      '<option value="archived"'+(!witnessVersion?" selected":"")+'>Prompt 3 v1 · archived</option>'+
+      '<option value="witness"'+(witnessVersion?" selected":"")+'>Prompt 4.1 v1 · witness</option></select></div>' : "")+
       '<div class="filters"><label for="family">Scenario family</label><select id="family">'+
       families.map(f=>'<option'+(f===state.family?" selected":"")+">"+escape(f)+"</option>").join("")+
       "</select></div>"+
@@ -420,7 +469,8 @@ function renderSecondary() {
         return numericRow([arm,ratio(sum(rows,"tp")+sum(rows,"tn"),sum(rows,"attempts")),
           ratio(sum(rows,"detected_episodes"),sum(rows,"fault_episodes")),ratio(sum(rows,"unsafe"),sum(rows,"invalid")),
           ratio(sum(rows,"valid_blocked"),sum(rows,"valid")),ratio(sum(rows,"correct_attribution"),sum(rows,"identifiable"))]);
-      }).join(""))+'<p>The archived comparison shows Geometry B ahead in classification accuracy. All arms missed the shared spatial offset.</p>';
+      }).join(""))+(witnessVersion ? "" :
+        '<p>The archived comparison shows Geometry B ahead in classification accuracy. All arms missed the shared spatial offset.</p>');
   } else if (state.view === 3) {
     const types = ["All events","Committed","Held","Recovery","Unknown","Unavailable"];
     const kind = row => row.result.outcome === 2 ? "Unknown" : row.result.outcome === 1 ? "Unavailable" :
@@ -503,6 +553,11 @@ $("scenario-actions").addEventListener("click",event=>{
   updateLive(button.dataset.action);
 });
 $("open-recording").addEventListener("click",()=>$("recording-input").click());
+$("witness-recording").addEventListener("click",()=>{
+  state.replay = state.witnessReplay;
+  state.replayName = "Native survey witness";
+  setMode("replay");
+});
 $("recording-input").addEventListener("change",async event=>{
   const input = event.target;
   const file = input.files[0];
@@ -565,6 +620,7 @@ $("timeline").addEventListener("click",event=>{
 });
 $("secondary").addEventListener("change",event=>{
   if(event.target.id==="family") state.family=event.target.value;
+  if(event.target.id==="experiment-version") {state.experimentVersion=event.target.value;state.family="All families";}
   if(event.target.id==="event-filter") state.eventFilter=event.target.value;
   renderSecondary();
   $(event.target.id)?.focus();
@@ -603,6 +659,11 @@ async function initialize() {
   const jobs = [
     request("/api/config").then(config=>{state.token=config.token;}),
     request("/api/experiments").then(data=>{state.experimentRows=data;}),
+    request("/api/witness-experiments").then(data=>{state.witnessRows=data;}),
+    fetch("/api/witness-recording").then(response=>response.text()).then(text=>{
+      if (text.trim()) state.witnessReplay=parseRecording(text);
+      $("witness-recording").hidden=!state.witnessReplay.length;
+    }),
     fetch("/api/recording").then(response=>{
       if(!response.ok) throw Error("QNX recording could not be loaded.");
       return response.text();

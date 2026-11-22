@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
@@ -119,6 +119,28 @@ try {
   assert.match(await text("#inspection"),/Unknown/);
   assert.match(await text("#connection"),/QNX connected/);
 
+  if (process.argv.includes("--witness")) {
+    await until(()=>evalPage("!document.querySelector('#witness-recording').hidden"),"native witness replay available");
+    await click("#witness-recording");
+    await until(async()=> (await text("#witness-inspection"))?.includes("Consistent translation"),"version 2 witness replay");
+    assert.equal(await evalPage("document.querySelectorAll('#map .survey-anchor').length"),3);
+    await screenshot("witness-replay-1440",1440,900);
+    await screenshot("witness-replay-1920",1920,1080);
+    await screenshot("witness-replay-390",390,844,true);
+    await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+    const lost = await evalPage(`(async()=>{
+      const data=await (await fetch('/api/witness-recording')).text();
+      return data.trim().split(String.fromCharCode(10)).map(JSON.parse).findIndex(frame=>frame.result.outcome===2);
+    })()`);
+    assert.ok(lost>=0,"Native recording includes an interrupted transaction");
+    await evalPage("document.querySelector('#seek').value="+lost+"; document.querySelector('#seek').dispatchEvent(new Event('input'))");
+    assert.match(await text("#inspection"),/Unknown/);
+    await click('[data-view="2"]');
+    await evalPage("document.querySelector('#experiment-version').value='witness'; document.querySelector('#experiment-version').dispatchEvent(new Event('change',{bubbles:true}))");
+    assert.match(await text("#secondary"),/Geometry B \+ witness/);
+    await click('[data-view="0"]');
+  }
+
   if (process.argv.includes("--live")) {
     await click('[data-mode="live"]');
     const scenario = async (action, predicate) => {
@@ -141,6 +163,22 @@ try {
     assert.equal(agreement,true,"Rendered pose matches authoritative guest status");
     await screenshot("live-1440",1440,900);
     await scenario("ambiguous",value=>value.includes("unique faulty source"));
+    if (process.argv.includes("--witness")) {
+      await scenario("begin",value=>value.includes("Revalidating"));
+      await scenario("finish",value=>value.includes("completed revalidation"));
+      await scenario("shared",value=>value.includes("Survey ranges and primary position disagree"));
+      assert.match(await text("#witness-inspection"),/WITNESS_DISAGREEMENT/);
+      await screenshot("witness-live-1440",1440,900);
+    }
+    if (process.env.WORKBENCH_TEST_SESSION) {
+      const stopped=spawnSync("python",["dashboard/gateway.py","--session",process.env.WORKBENCH_TEST_SESSION,"--stop-session"],
+        {encoding:"utf8",windowsHide:true});
+      assert.equal(stopped.status,0,stopped.stderr);
+      await until(async()=> (await text("#connection")).includes("QNX disconnected"),"guest disconnection in Live");
+      assert.match(await text("#inspection"),/Authoritative pose cannot currently be confirmed|authoritative pose cannot currently be confirmed/);
+      assert.equal(await evalPage("!document.querySelector('#witness-inspection')"),true);
+      assert.equal(await evalPage("document.querySelector('[data-action=healthy]').disabled"),true);
+    }
   }
   assert.deepEqual(pageErrors,[]);
   console.log("Browser interaction, pose and layout checks passed. Screenshots in " + output);

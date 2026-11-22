@@ -50,7 +50,7 @@ The starter scope trusts other programs under the same guest UID and the private
 
 ## Protocol version 2
 
-The [wire definitions](../qnx/ipc.h) restrict the build to little-endian QNX x86-64. The header is an unsigned 16-bit type, 16-bit version, and 32-bit byte count. Types start at `0x5200`, above the QNX-reserved `_IO_MAX`. An asserted 8-byte header is followed by 64-bit words. An IEEE binary64 uses its bit pattern in one word. No portable verifier structs travel on the wire. All lengths are exact, with a 288-byte maximum. The receive buffer also holds a QNX pulse.
+The [wire definitions](../qnx/ipc.h) restrict the build to little-endian QNX x86-64. The header is an unsigned 16-bit type, 16-bit version, and 32-bit byte count. Types start at `0x5200`, above the QNX-reserved `_IO_MAX`. An asserted 8-byte header is followed by 64-bit words. An IEEE binary64 uses its bit pattern in one word. No portable verifier structs travel on the wire. All lengths are exact, with a 392-byte maximum. The receive buffer also holds a QNX pulse.
 
 | Request | Payload |
 |---|---|
@@ -68,3 +68,7 @@ The receiver checks kernel source and copied sizes, expected reply capacity, env
 The sensor uses separate xorshift32 states derived from one positive launch seed. All three sources share the sampled virtual pose and clock. Per-source deterministic noise is bounded at ±0.002 m per coordinate and ±0.004 rad in heading. Reported deviation scales are 0.005 m and 0.01 rad. The known optical fault adds 0.2 m on the camera x-axis. A controlled new registration compensates that accumulated offset. An ambiguous case independently shifts the optical x and reference y by 0.2 m. A missing case sends only two sources. See [test plan](TEST_PLAN.md) for the deterministic fixture.
 
 Manual mode uses a separate native tick request for a repeatable ordering. Periodic mode uses a 50–100 ms scheduled interval between completed ticks. After two qualifying recovery sets, an explicit finish request captures one more fresh set and checks it before requesting completion within the same sensor call. This avoids relying on the time between launching two CLI processes. A tick proposes a local-frame delta of (0.004 m, 0.001 m, 0.002 rad), bounded by a 50 ms virtual command duration. The portable freshness window governs when an update can start. Neither that interval nor QNX timer timeouts demonstrate timing guarantees on the retained VM.
+
+## Witness observations
+
+Optional `W_OBSERVE_WITNESS` uses the existing version 2 header and a distinct exact length. Its 13-word extension encodes packet version, source, frame, calibration, epoch, session, sequence, capture time, validity, uncertainty, and three ranges. Safety stamps receipt time on the receiving end. Legacy message lengths and replies are preserved. The private run directory records the required witness policy, and restart refuses an absent or mismatched record. Start a fresh private directory when moving from pre-witness binaries. See the [validation report](PROMPT4_1_WITNESS_REPORT.md).

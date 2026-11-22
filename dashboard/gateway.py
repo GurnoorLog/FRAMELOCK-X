@@ -29,6 +29,8 @@ ACTIONS = {
     "expired": "./framelock_ctl expired",
     "begin": "./framelock_ctl begin",
     "finish": "./framelock_ctl finish",
+    **{name: f"./framelock_ctl {name}" for name in (
+        "shared", "witness-bad", "witness-correlated", "witness-stale", "witness-lost", "witness-cal")},
     "restart": (
         'kill -KILL "$(cat safety.pid)" && '
         'while kill -0 "$(cat safety.pid)" 2>/dev/null; do sleep 0.1; done; '
@@ -69,7 +71,7 @@ class Guest:
     def ssh(self, command):
         return run(["ssh", *self.options, "-p", self.port, self.target, command])
 
-    def prepare(self, directory):
+    def prepare(self, directory, witness=None):
         lines = self.ssh('set -e; uname -a; umask 077; mktemp -d "$HOME/framelock-workbench.XXXXXXXX"').splitlines()
         if len(lines) != 2 or not re.fullmatch(r"QNX .+ 8\.0\.\d+ .+ x86_64", lines[0]):
             raise RuntimeError("Expected the authorized QNX 8.0 x86-64 VM")
@@ -80,8 +82,12 @@ class Guest:
             f'case "$(openssl dgst -sha256 {path.name})" in *{hashlib.sha256(path.read_bytes()).hexdigest()}) '
             ';; *) exit 2;; esac; ' for path in files
         )
+        if witness not in (None, "1", "degenerate"):
+            raise ValueError("Invalid witness configuration")
+        mode = f"export FRAMELOCK_WITNESS={witness}; " if witness else ""
         self.ssh(
             f"set -e; cd {shlex.quote(remote)}; {verify}chmod u+x {' '.join(FILES)}; "
+            + mode +
             "./workbench_sensor 731 0 > sensor.log 2>&1 </dev/null & echo $! > sensor.pid; "
             './framelock_motion_sim "$(cat sensor.pid)" > motion.log 2>&1 </dev/null & echo $! > motion.pid; '
             './framelock_safety "$(cat sensor.pid)" "$(cat motion.pid)" > safety.log 2>&1 </dev/null & echo $! > safety.pid; '
@@ -165,7 +171,8 @@ def make_frame(events, action, registration, previous):
     stamp = (observed.get("now_ns") or motion.get("check_ns") or
              next((e["now_ns"] for e in reversed(events) if e.get("now_ns")), None))
     return {
-        "event": "workbench_frame", "schema": 1, "action": action, "time_ns": stamp,
+        "event": "workbench_frame", "schema": 2 if observed.get("witness") else 1,
+        "action": action, "time_ns": stamp,
         "result": cli, "decision": observed, "motion": motion, "observations": observations,
         "registration": registration, "planned": candidate, "events": events, "derived_limits": limits,
     }
@@ -183,6 +190,15 @@ def experiments():
                  "identifiable", "ambiguity_correct", "ambiguous_expected")} |
                 {"family": row["family"], "arm": row["arm"], "seed": int(row["seed"])}
                 for row in csv.DictReader(file) if row["split"] == "holdout"]
+
+
+def witness_experiments():
+    path = ROOT / "evidence/witness-v1/episodes.csv"
+    if not path.is_file():
+        return []
+    with path.open(newline="", encoding="utf-8") as file:
+        return [{key: value if key in ("episode","arm","family") else int(value)
+                 for key,value in row.items() if key != "delay_ticks"} for row in csv.DictReader(file)]
 
 
 class Workbench:
@@ -259,6 +275,11 @@ def serve(app, port):
                     self.send(app.live())
                 elif self.path == "/api/experiments":
                     self.send(experiments())
+                elif self.path == "/api/witness-experiments":
+                    self.send(witness_experiments())
+                elif self.path == "/api/witness-recording":
+                    path = ROOT / "evidence/witness-v1/native-replay.jsonl"
+                    self.send(path.read_bytes() if path.is_file() else b"", "application/x-ndjson")
                 elif self.path == "/api/recording":
                     path = ROOT / "dashboard/demo.jsonl"
                     self.send(path.read_bytes() if path.is_file() else b"", "application/x-ndjson")
@@ -287,11 +308,12 @@ def main():
     parser.add_argument("--key", type=Path, default=Path.home() / ".ssh/id_ed25519")
     parser.add_argument("--session", type=Path, default=ROOT / "build/prompt4/session.txt")
     parser.add_argument("--prepare", type=Path, help="Upload and launch a fresh guest session, then exit")
+    parser.add_argument("--witness", choices=("1","degenerate"), help="Require witness in a new guest session")
     parser.add_argument("--stop-session", action="store_true", help="Stop the processes owned by this session")
     args = parser.parse_args()
     guest = Guest(args.key, args.ssh_port, args.session)
     if args.prepare:
-        guest.prepare(args.prepare)
+        guest.prepare(args.prepare,args.witness)
     elif args.stop_session:
         guest.call('for f in safety.pid motion.pid sensor.pid; do kill "$(cat "$f")" 2>/dev/null || :; done')
     else:

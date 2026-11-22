@@ -41,6 +41,7 @@ Relative agreement cannot reveal a shared shift or establish which source failed
 
 - [Evidence index](docs/EVIDENCE_INDEX.md)
 - [Final release audit](docs/FINAL_RELEASE_AUDIT.md)
+- [Optional independent spatial witness and frozen comparison](docs/PROMPT4_1_WITNESS_REPORT.md)
 - [Devpost description draft](docs/DEVPOST_DRAFT.md)
 - [Three-minute demo storyboard](docs/DEMO_STORYBOARD.md)
 

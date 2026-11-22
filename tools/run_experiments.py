@@ -78,7 +78,7 @@ def transition_time(tick):
 
 
 def to_cli(ep):
-    rows = [line("init", ep["start_ns"], ep["initial_epoch"], 14, 11, 12, 13, 0, 0, 0)]
+    rows = [line(ep.get("init", "init"), ep["start_ns"], ep["initial_epoch"], 14, 11, 12, 13, 0, 0, 0)]
     for t in ep["ticks"]:
         b = t["begin"]
         if b:
@@ -89,6 +89,11 @@ def to_cli(ep):
                              int(o["fit"]), o["epoch"], o["session"], o["sequence"], o["capture_ns"],
                              o["delivery_ns"], *o["pose"], o["sigma_m"], o["sigma_rad"],
                              o["fit_residual_m"]))
+        if ep.get("init") and t.get("witness"):
+            w = t["witness"]
+            rows.append(line("witness", *(w[key] for key in ("version", "source", "calibration", "frame",
+                             "valid", "epoch", "session", "sequence", "capture_ns", "receipt_ns")),
+                             *w["ranges_m"], w["sigma_m"]))
         rows.append(line("evaluate", t["now_ns"]))
         if t["finish"]:
             rows.append(line("finish", t["now_ns"]))
@@ -144,7 +149,7 @@ def candidate(ep, cli, temporary):
     require(next(events, None) is None, "Extra CLI events")
 
 
-def baseline(ep, evaluate, config, settings):
+def baseline(ep, evaluate, config, settings, witness_gate=None):
     epoch, session, sessions = ep["initial_epoch"], 14, [11,12,13]
     registration, started = (0.0,0.0,0.0), ep["start_ns"]
     last, history, blocked_epoch = 0, {}, False
@@ -159,6 +164,8 @@ def baseline(ep, evaluate, config, settings):
         observation, limit = ("EPOCH", 0) if blocked_epoch else evaluate(
             tick["observations"], tick["now_ns"], epoch, sessions, history,
             started, config, registration, settings)
+        if witness_gate and observation == "AGREEMENT":
+            observation, limit = witness_gate(tick, limit, started)
         decision, previous = "HOLD", last
         if observation == "AGREEMENT":
             decision, last = command_gate(tick["command"], tick["authorize_ns"], tick["consume_ns"],

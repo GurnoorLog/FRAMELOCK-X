@@ -6,6 +6,7 @@
 #include <math.h>
 #include <signal.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -144,6 +145,45 @@ static bool decode_command(const uint64_t *w, fl_motion *command)
            ipc_pose(w + A_X, &command->delta);
 }
 
+static bool witness_policy(fl_verifier *v, bool restart)
+{
+    const char *mode = getenv("FRAMELOCK_WITNESS");
+    int policy = 0;
+    if (mode && strcmp(mode, "1") == 0) policy = 1;
+    else if (mode && strcmp(mode, "degenerate") == 0) policy = 2;
+    else if (mode && strcmp(mode, "0") != 0) return false;
+    if (restart) {
+        FILE *file = fopen("safety.witness", "r");
+        if (!file) return false;
+        char extra;
+        int saved;
+        const bool read = fscanf(file, "%d %c", &saved, &extra) == 1 && saved >= 0 && saved <= 2;
+        const bool closed = fclose(file) == 0;
+        if (!read || !closed || (mode && policy != saved)) return false;
+        policy = saved;
+    } else {
+        FILE *file = fopen("safety.witness", "w");
+        if (!file) return false;
+        const bool wrote = fprintf(file, "%d\n", policy) > 0;
+        if (fclose(file) != 0 || !wrote) return false;
+    }
+    if (!policy) return true;
+    fl_witness_calibration survey = fl_survey;
+    if (policy == 2) survey.landmarks[2] = survey.landmarks[0];
+    return fl_require_witness(v, survey);
+}
+
+static fl_witness_observation decode_witness(const uint64_t *x, uint64_t now)
+{
+    fl_witness_observation w = {
+        .version=x[X_VERSION], .source=x[X_SOURCE], .calibration=x[X_CAL], .frame=x[X_FRAME],
+        .valid=x[X_VALID], .epoch=x[X_EPOCH], .session=x[X_SESSION], .sequence=x[X_SEQUENCE],
+        .capture_ns=x[X_CAPTURE], .receipt_ns=now, .sigma_m=ipc_double(x[X_SIGMA]),
+    };
+    for (size_t i = 0; i < FL_WITNESS_LANDMARKS; ++i) w.ranges_m[i] = ipc_double(x[X_RANGES+i]);
+    return w;
+}
+
 static uint64_t oldest_age(const fl_verifier *v, uint64_t now)
 {
     uint64_t age = 0;
@@ -171,6 +211,23 @@ static void log_result(const char *event, int peer, const wire *r, const fl_deci
         printf(",\"ab_m\":%.9f,\"ac_m\":%.9f,\"bc_m\":%.9f,\"ab_limit_m\":%.9f",
                d->pairs[0].distance_m, d->pairs[1].distance_m, d->pairs[2].distance_m,
                d->pairs[0].tolerance_m);
+    }
+    if (d->witness.required) {
+        const fl_witness_evidence *w = &d->witness;
+        printf(",\"witness\":{\"reason\":\"%s\",\"seen\":%s,\"age_ns\":%" PRIu64
+               ",\"calibration\":%" PRIu64, fl_reason_name(w->reason), w->seen ? "true" : "false",
+               w->age_ns, w->calibration);
+        if (w->compared) {
+            printf(",\"sigma_m\":%.9f,\"limit_m\":%.9f,\"expected_m\":[%.9f,%.9f,%.9f],"
+                   "\"measured_m\":[%.9f,%.9f,%.9f],"
+                   "\"landmarks_m\":[[%.9f,%.9f],[%.9f,%.9f],[%.9f,%.9f]]",
+                   w->sigma_m, w->limit_m, w->expected_m[0], w->expected_m[1], w->expected_m[2],
+                   w->measured_m[0], w->measured_m[1], w->measured_m[2],
+                   fl_survey.landmarks[0].x_m, fl_survey.landmarks[0].y_m,
+                   fl_survey.landmarks[1].x_m, fl_survey.landmarks[1].y_m,
+                   fl_survey.landmarks[2].x_m, fl_survey.landmarks[2].y_m);
+        }
+        putchar('}');
     }
     printf(",\"commit_ns\":%" PRIu64 ",\"x_m\":%.12f,\"y_m\":%.12f,\"heading_rad\":%.12f",
            r->word[R_COMMIT_NS], ipc_double(r->word[R_X]), ipc_double(r->word[R_Y]),
@@ -207,7 +264,10 @@ int main(int argc, char **argv)
         return 2;
     }
     fl_verifier v;
-    if (!fl_verifier_init(&v, &config, &initial, start)) return 2;
+    if (!fl_verifier_init(&v, &config, &initial, start) || !witness_policy(&v, restart_locked)) {
+        fputs("Invalid or changed witness policy\n", stderr);
+        return 2;
+    }
     const int chid = ipc_publish("safety");
     if (chid < 0) { perror("safety channel"); return 2; }
     ipc_start_log("safety", chid);
@@ -267,7 +327,7 @@ int main(int argc, char **argv)
                 d = transact(&v, &command, now, &pose, record, &reply.word[R_COMMIT_NS]);
                 if (d.state != FL_VERIFIED && d.reason == FL_STALE) last_reason = FL_STALE;
             }
-        } else if (request.type == W_OBSERVE && info.pid == sensor) {
+        } else if ((request.type == W_OBSERVE || request.type == W_OBSERVE_WITNESS) && info.pid == sensor) {
             event = "observations";
             if (!restart_locked) {
                 const size_t count = (size_t)request.word[1];
@@ -277,7 +337,10 @@ int main(int argc, char **argv)
                     if (!decode_observation(request.word + 2 + O_WORDS * i,
                                             request.word[0], now, &observations[i])) valid = false;
                 }
-                d = valid ? fl_evaluate(&v, observations, count, now) :
+                const bool extended = request.type == W_OBSERVE_WITNESS;
+                fl_witness_observation w;
+                if (extended) w = decode_witness(request.word + 2 + O_WORDS * count, now);
+                d = valid ? fl_evaluate_witness(&v, observations, count, extended ? &w : NULL, now) :
                             fl_evaluate(&v, NULL, FL_SOURCE_COUNT, now);
             }
         } else if (request.type == W_BEGIN && info.pid == sensor) {

@@ -100,6 +100,7 @@ summary::-webkit-details-marker { display: none; }
 .decision-badge.verified { color: var(--teal); background: #223732; border-color: #37564e; }
 .decision-badge.unknown { color: #c3cfdb; background: #252f39; border-color: #425365; }
 .decision-code { margin-left: 9px; color: var(--amber); font: 11px var(--mono); }
+.witness-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .reason { color: var(--muted); font-size: 13px; margin: 6px 0 6px; min-height: 36px; }
 .subhead { font-weight: 650; font-size: 13px; margin: 5px 0 3px; }
 .separator { border-top: 1px solid var(--edge); margin-top: 6px; padding-top: 3px; }

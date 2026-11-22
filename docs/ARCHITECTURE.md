@@ -68,3 +68,7 @@ Known reasons include initialization, all sources eligible and consistent, sourc
 | REVALIDATING to HOLD state | Revalidation fails or times out |
 
 On safety process loss the client cannot effect a pose update. A restarted service loads the last committed record, starts in INIT under a new instance identity, and requires explicit registration revalidation. A completed reply acknowledges an already committed step. An interrupted reply requires an authoritative snapshot before the next proposal. See [transaction and restart semantics](IPC_DESIGN.md#authoritative-transaction-and-restart).
+
+## Optional independent spatial witness
+
+The witness-enabled sensor simulator generates three ranges to surveyed landmarks in a separate frame, before applying registration faults to encoder, optical, and reference observations. The safety service receives the range packet over native QNX IPC and evaluates it in the portable verifier. Only the safety service commits the simulated pose. The dashboard and host gateway submit simulator requests and display native decisions. The original three-source pipeline remains the default. See [Prompt 4.1 witness report](PROMPT4_1_WITNESS_REPORT.md).

@@ -19,8 +19,32 @@ enum {
     FL_FUTURE, FL_RECEIPT, FL_STALE, FL_WINDOW, FL_INVALID_POSE, FL_INVALID_FLAG,
     FL_UNCERTAINTY, FL_REFERENCE_FIT, FL_MISSING, FL_DUPLICATE_SOURCE,
     FL_OUTLIER, FL_AMBIGUOUS, FL_RECOVERY_REQUIRED, FL_RECOVERY_PENDING,
-    FL_RECOVERED, FL_COMMAND, FL_COMMAND_ORDER, FL_EXPIRED, FL_GRANTED, FL_CONSUMED
+    FL_RECOVERED, FL_COMMAND, FL_COMMAND_ORDER, FL_EXPIRED, FL_GRANTED, FL_CONSUMED,
+    FL_WITNESS_MISSING, FL_WITNESS_METADATA, FL_WITNESS_STALE, FL_WITNESS_UNOBSERVABLE,
+    FL_WITNESS_DISAGREEMENT
 };
+
+enum { FL_WITNESS_VERSION = 1, FL_WITNESS_RANGE_SOURCE = 4, FL_WITNESS_SURVEY_FRAME = 3,
+       FL_WITNESS_CALIBRATION = 1, FL_WITNESS_LANDMARKS = 3 };
+
+typedef struct {
+    uint64_t id;
+    fl_point2 landmarks[FL_WITNESS_LANDMARKS];
+} fl_witness_calibration;
+
+typedef struct {
+    uint64_t version, source, calibration, frame, valid;
+    uint64_t epoch, session, sequence, capture_ns, receipt_ns;
+    double ranges_m[FL_WITNESS_LANDMARKS], sigma_m;
+} fl_witness_observation;
+
+typedef struct {
+    bool required, compared, seen;
+    fl_reason reason;
+    uint64_t age_ns, calibration;
+    double sigma_m;
+    double expected_m[FL_WITNESS_LANDMARKS], measured_m[FL_WITNESS_LANDMARKS], limit_m;
+} fl_witness_evidence;
 
 /* These structures are in-process values. All times use one injected monotonic clock. */
 typedef struct {
@@ -81,6 +105,7 @@ typedef struct {
     fl_motion command;
     fl_source_evidence sources[FL_SOURCE_COUNT];
     fl_pair_evidence pairs[FL_PAIR_COUNT];
+    fl_witness_evidence witness;
 } fl_decision;
 
 /* Caller-owned storage. Initialize once per trusted safety instance, serialize calls,
@@ -95,6 +120,8 @@ typedef struct {
     uint64_t sequence[FL_SOURCE_COUNT], capture[FL_SOURCE_COUNT], last_command;
     fl_motion pending_command;
     uint64_t pending_until_ns;
+    fl_witness_calibration witness_calibration;
+    uint64_t witness_sequence, witness_capture;
 } fl_verifier;
 
 bool fl_config_valid(const fl_config *config);
@@ -102,6 +129,11 @@ bool fl_verifier_init(fl_verifier *verifier, const fl_config *config,
                       const fl_registration *registration, uint64_t now_ns);
 fl_decision fl_evaluate(fl_verifier *verifier, const fl_observation *observations,
                         size_t count, uint64_t now_ns);
+extern const fl_witness_calibration fl_survey;
+uint64_t fl_witness_session(uint64_t epoch);
+bool fl_require_witness(fl_verifier *verifier, fl_witness_calibration calibration);
+fl_decision fl_evaluate_witness(fl_verifier *verifier, const fl_observation *observations,
+                               size_t count, const fl_witness_observation *witness, uint64_t now_ns);
 fl_decision fl_begin_revalidation(fl_verifier *verifier, const fl_registration *registration,
                                   uint64_t now_ns);
 fl_decision fl_finish_revalidation(fl_verifier *verifier, uint64_t now_ns);

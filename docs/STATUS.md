@@ -161,3 +161,7 @@ Exact CMake, CTest and guard commands and passing case names are in [windows-hos
 The initial attempt ended with the guest powered off and retained. The user subsequently updated VirtualBox. Prompt 0.1 reused the same VM configuration under `%LOCALAPPDATA%\FRAMELOCK-X\qnx8-vbox` and its attached disk under `%USERPROFILE%\VirtualBox VMs`. The guest booted with the new VirtualBox version and passed the smoke check above.
 
 Prompt 0 implemented SE(2), the QNX smoke program, build tooling, tests and design documentation.
+
+## Optional witness feature branch
+
+The Prompt 4.1 branch evaluates an optional translation witness against the original three-source release and Geometry B with identical witness inputs. The frozen results expose higher hold costs and missed correlated translation and heading faults. Keep `07fd70d` as the release checkpoint. See the [witness report](PROMPT4_1_WITNESS_REPORT.md).

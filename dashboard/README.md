@@ -47,3 +47,21 @@ python dashboard/test-guest.py build/prompt4/guest
 The browser test uses installed Chrome and Node.js, writes screenshots to `build/prompt4/screenshots`, and checks replay, zoom, navigation, desktop and mobile widths. Use `CHROME_PATH` if Chrome is installed elsewhere. Run `--live` against a fresh workbench session. The guest test provisions a separate private directory and deliberately exercises a lost completion reply and service restart, then stops its own processes.
 
 Design references were used for synchronized inspection, event tools, signal plots, and compact interface hierarchy. [Foxglove](https://foxglove.dev/product/visualization) · [Rerun](https://github.com/rerun-io/rerun) · [Grafana](https://github.com/grafana/grafana) · [Linear](https://linear.app/now/behind-the-latest-design-refresh) · [PlotJuggler](https://github.com/PlotJuggler/PlotJuggler)
+
+## Optional witness session
+
+Build the guest adapter with `dashboard/build-guest.cmd`, then prepare a separate guest session. Open **Open witness replay** to inspect a captured native session, or select **Independent witness v1** in Experiments to read the frozen holdout. The viewport shows native survey landmarks and measured and expected ranges. The inspector reports witness age, residual, limit, and whether the required check blocked the transaction.
+
+```powershell
+python dashboard/gateway.py --session build/witness-browser.txt --prepare build/witness-workbench --witness 1
+python dashboard/gateway.py --session build/witness-browser.txt --port 8767
+```
+
+With that gateway running, use a fresh shell for the browser checks. The test intentionally disconnects its private guest session after the live assertions.
+
+```powershell
+$env:WORKBENCH_URL='http://127.0.0.1:8767/'
+$env:WORKBENCH_SCREENSHOTS='build/witness-screenshots'
+$env:WORKBENCH_TEST_SESSION='build/witness-browser.txt'
+node dashboard/test-browser.mjs --live --witness
+```

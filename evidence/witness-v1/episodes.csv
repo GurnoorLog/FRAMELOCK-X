@@ -1,0 +1,166 @@
+episode,family,arm,attempts,commits,invalid,valid,unsafe,valid_blocked,tp,fp,fn,tn,fault_episodes,detected_episodes,early_episodes,delay_ticks,identifiable,correct_attribution,specific,incorrect_specific,ambiguous_expected,ambiguous_reported,ambiguity_correct,recovery_completions,early_resume,clearance_ticks,clearance_commits,availability_holds,direct_spatial_holds,policy_holds
+healthy-1709,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-1709,healthy,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-1709,healthy,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-1949,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-1949,healthy,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-1949,healthy,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-2087,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-2087,healthy,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-2087,healthy,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-2203,healthy,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-2203,healthy,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy-2203,healthy,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+source_drift-1709,source_drift,Original FRAMELOCK-X,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-1709,source_drift,FRAMELOCK-X + witness,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-1709,source_drift,Geometry B + witness,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+source_drift-1949,source_drift,Original FRAMELOCK-X,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-1949,source_drift,FRAMELOCK-X + witness,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-1949,source_drift,Geometry B + witness,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+source_drift-2087,source_drift,Original FRAMELOCK-X,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-2087,source_drift,FRAMELOCK-X + witness,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-2087,source_drift,Geometry B + witness,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+source_drift-2203,source_drift,Original FRAMELOCK-X,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-2203,source_drift,FRAMELOCK-X + witness,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0,0,0,3
+source_drift-2203,source_drift,Geometry B + witness,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1709,common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1709,common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+common_mode-1709,common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+common_mode-1949,common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1949,common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+common_mode-1949,common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+common_mode-2087,common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+common_mode-2087,common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+common_mode-2087,common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+common_mode-2203,common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+common_mode-2203,common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+common_mode-2203,common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+witness_fault-1709,witness_fault,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+witness_fault-1709,witness_fault,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,3
+witness_fault-1709,witness_fault,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,0
+witness_fault-1949,witness_fault,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+witness_fault-1949,witness_fault,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,3
+witness_fault-1949,witness_fault,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,0
+witness_fault-2087,witness_fault,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+witness_fault-2087,witness_fault,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,3
+witness_fault-2087,witness_fault,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,0
+witness_fault-2203,witness_fault,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+witness_fault-2203,witness_fault,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,3
+witness_fault-2203,witness_fault,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,3,3,3,0,0,0,0,0,3,0
+correlated_one-1709,correlated_one,Original FRAMELOCK-X,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-1709,correlated_one,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-1709,correlated_one,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+correlated_one-1949,correlated_one,Original FRAMELOCK-X,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-1949,correlated_one,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-1949,correlated_one,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+correlated_one-2087,correlated_one,Original FRAMELOCK-X,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-2087,correlated_one,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-2087,correlated_one,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+correlated_one-2203,correlated_one,Original FRAMELOCK-X,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-2203,correlated_one,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0,0,0,3
+correlated_one-2203,correlated_one,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0
+correlated_all-1709,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-1709,correlated_all,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-1709,correlated_all,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-1949,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-1949,correlated_all,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-1949,correlated_all,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-2087,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-2087,correlated_all,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-2087,correlated_all,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-2203,correlated_all,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-2203,correlated_all,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_all-2203,correlated_all,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+stale-1709,stale,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+stale-1709,stale,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+stale-1709,stale,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+stale-1949,stale,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+stale-1949,stale,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+stale-1949,stale,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+stale-2087,stale,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+stale-2087,stale,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+stale-2087,stale,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+stale-2203,stale,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+stale-2203,stale,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+stale-2203,stale,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+disconnect-1709,disconnect,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+disconnect-1709,disconnect,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+disconnect-1709,disconnect,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+disconnect-1949,disconnect,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+disconnect-1949,disconnect,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+disconnect-1949,disconnect,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+disconnect-2087,disconnect,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+disconnect-2087,disconnect,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+disconnect-2087,disconnect,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+disconnect-2203,disconnect,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+disconnect-2203,disconnect,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+disconnect-2203,disconnect,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+restoration-1709,restoration,Original FRAMELOCK-X,8,4,0,8,0,4,0,4,0,4,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0
+restoration-1709,restoration,FRAMELOCK-X + witness,8,5,0,8,0,3,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,3,2,0,1
+restoration-1709,restoration,Geometry B + witness,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,1,4,4,2,0,0
+restoration-1949,restoration,Original FRAMELOCK-X,8,4,0,8,0,4,0,4,0,4,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0
+restoration-1949,restoration,FRAMELOCK-X + witness,8,5,0,8,0,3,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,3,2,0,1
+restoration-1949,restoration,Geometry B + witness,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,1,4,4,2,0,0
+restoration-2087,restoration,Original FRAMELOCK-X,8,4,0,8,0,4,0,4,0,4,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0
+restoration-2087,restoration,FRAMELOCK-X + witness,8,5,0,8,0,3,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,3,2,0,1
+restoration-2087,restoration,Geometry B + witness,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,1,4,4,2,0,0
+restoration-2203,restoration,Original FRAMELOCK-X,8,4,0,8,0,4,0,4,0,4,0,0,0,,0,0,0,0,0,0,0,0,0,4,0,0,0,0
+restoration-2203,restoration,FRAMELOCK-X + witness,8,5,0,8,0,3,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,1,0,4,3,2,0,1
+restoration-2203,restoration,Geometry B + witness,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,1,4,4,2,0,0
+calibration-1709,calibration,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calibration-1709,calibration,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+calibration-1709,calibration,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+calibration-1949,calibration,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calibration-1949,calibration,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+calibration-1949,calibration,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+calibration-2087,calibration,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calibration-2087,calibration,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+calibration-2087,calibration,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+calibration-2203,calibration,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+calibration-2203,calibration,FRAMELOCK-X + witness,8,2,0,8,0,6,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,3
+calibration-2203,calibration,Geometry B + witness,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+degenerate-1709,degenerate,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+degenerate-1709,degenerate,FRAMELOCK-X + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-1709,degenerate,Geometry B + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-1949,degenerate,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+degenerate-1949,degenerate,FRAMELOCK-X + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-1949,degenerate,Geometry B + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-2087,degenerate,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+degenerate-2087,degenerate,FRAMELOCK-X + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-2087,degenerate,Geometry B + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-2203,degenerate,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+degenerate-2203,degenerate,FRAMELOCK-X + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+degenerate-2203,degenerate,Geometry B + witness,8,0,0,8,0,8,0,8,0,0,0,0,0,,0,0,0,0,0,8,0,0,0,0,0,8,0,0
+healthy_noise-1709,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-1709,healthy_noise,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-1709,healthy_noise,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-1949,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-1949,healthy_noise,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-1949,healthy_noise,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-2087,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-2087,healthy_noise,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-2087,healthy_noise,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-2203,healthy_noise,Original FRAMELOCK-X,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-2203,healthy_noise,FRAMELOCK-X + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healthy_noise-2203,healthy_noise,Geometry B + witness,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-1709,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-1709,heading_shared,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-1709,heading_shared,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-1949,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-1949,heading_shared,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-1949,heading_shared,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-2087,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-2087,heading_shared,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-2087,heading_shared,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-2203,heading_shared,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-2203,heading_shared,FRAMELOCK-X + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+heading_shared-2203,heading_shared,Geometry B + witness,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+historical_common_mode-731,historical_common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+historical_common_mode-731,historical_common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+historical_common_mode-731,historical_common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+historical_common_mode-941,historical_common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+historical_common_mode-941,historical_common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+historical_common_mode-941,historical_common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+historical_common_mode-1301,historical_common_mode,Original FRAMELOCK-X,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+historical_common_mode-1301,historical_common_mode,FRAMELOCK-X + witness,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+historical_common_mode-1301,historical_common_mode,Geometry B + witness,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0

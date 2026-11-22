@@ -18,7 +18,7 @@ _Static_assert(offsetof(wire, type) == 0 && offsetof(wire, version) == 2 &&
                sizeof(wire) == 8 + IPC_WORDS * 8, "wire ABI");
 _Static_assert(sizeof(wire) >= sizeof(struct _pulse), "pulse receive buffer");
 _Static_assert(sizeof(double) == 8 && DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024, "binary64 ABI");
-_Static_assert(2 + 3 * O_WORDS == IPC_WORDS && (int)R_WORDS <= (int)IPC_WORDS, "wire capacity");
+_Static_assert(2 + 3 * O_WORDS + X_WORDS <= IPC_WORDS && (int)R_WORDS <= (int)IPC_WORDS, "wire capacity");
 
 uint64_t ipc_now(void)
 {
@@ -92,9 +92,10 @@ static bool shape(const wire *w)
     case W_BEGIN: count = 4; break;
     case W_TRANSACTION: count = A_WORDS; break;
     case W_REPLY: count = R_WORDS; break;
-    case W_OBSERVE:
+    case W_OBSERVE: case W_OBSERVE_WITNESS:
         if (w->length < 24 || w->word[1] > FL_SOURCE_COUNT) return false;
         count = 2 + (unsigned)w->word[1] * O_WORDS;
+        if (w->type == W_OBSERVE_WITNESS) count += X_WORDS;
         break;
     default: return false;
     }
@@ -156,7 +157,7 @@ int ipc_send(int coid, const wire *request, size_t length, wire *reply, unsigned
     const long value = MsgSend(coid, request, length, reply, sizeof *reply);
     if (value < 0) return -1;
     if (reply->type != W_REPLY || !shape(reply) || value != (long)reply->length ||
-        reply->word[R_STATE] > FL_REVALIDATING || reply->word[R_REASON] > FL_CONSUMED ||
+        reply->word[R_STATE] > FL_REVALIDATING || reply->word[R_REASON] > FL_WITNESS_DISAGREEMENT ||
         reply->word[R_HYPOTHESIS] > FL_NO_SOURCE || reply->word[R_ALLOW] > 1 ||
         reply->word[R_PID] == 0 || reply->word[R_PID] > INT_MAX ||
         reply->word[R_ERROR] > INT_MAX || reply->word[R_OUTCOME] > OUTCOME_UNKNOWN) {
