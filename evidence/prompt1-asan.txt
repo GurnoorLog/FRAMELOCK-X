@@ -1,0 +1,123 @@
+Windows 11 x64
+cmake version 4.4.2
+MSVC 19.50.35721.0, Visual Studio 18 2026, Windows SDK 10.0.26100.0
+> cmake --build build/prompt1-asan --clean-first --config Release
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule <repo>/CMakeLists.txt
+  se2.c
+  framelock_se2.vcxproj -> <repo>\build\prompt1-asan\Release\framelock_se2.lib
+  Building Custom Rule <repo>/CMakeLists.txt
+  verifier.c
+  framelock_verifier.vcxproj -> <repo>\build\prompt1-asan\Release\framelock_verifier.lib
+  Building Custom Rule <repo>/CMakeLists.txt
+  replay.c
+  framelock_replay.vcxproj -> <repo>\build\prompt1-asan\Release\framelock_replay.exe
+  Building Custom Rule <repo>/CMakeLists.txt
+  test_se2.c
+  se2_tests.vcxproj -> <repo>\build\prompt1-asan\Release\se2_tests.exe
+  Building Custom Rule <repo>/CMakeLists.txt
+  test_verifier.c
+  verifier_tests.vcxproj -> <repo>\build\prompt1-asan\Release\verifier_tests.exe
+  Building Custom Rule <repo>/CMakeLists.txt
+> ctest --test-dir build/prompt1-asan -C Release --output-on-failure
+Test project <repo>/build/prompt1-asan
+      Start  1: se2.identity
+ 1/12 Test  #1: se2.identity .....................   Passed    0.09 sec
+      Start  2: se2.translation
+ 2/12 Test  #2: se2.translation ..................   Passed    0.05 sec
+      Start  3: se2.rotation
+ 3/12 Test  #3: se2.rotation .....................   Passed    0.05 sec
+      Start  4: se2.composition
+ 4/12 Test  #4: se2.composition ..................   Passed    0.05 sec
+      Start  5: se2.inverse
+ 5/12 Test  #5: se2.inverse ......................   Passed    0.05 sec
+      Start  6: se2.angles
+ 6/12 Test  #6: se2.angles .......................   Passed    0.05 sec
+      Start  7: se2.nonfinite
+ 7/12 Test  #7: se2.nonfinite ....................   Passed    0.04 sec
+      Start  8: se2.overflow
+ 8/12 Test  #8: se2.overflow .....................   Passed    0.05 sec
+      Start  9: se2.null_output
+ 9/12 Test  #9: se2.null_output ..................   Passed    0.05 sec
+      Start 10: verifier.core
+10/12 Test #10: verifier.core ....................   Passed    0.09 sec
+      Start 11: replay.deterministic
+11/12 Test #11: replay.deterministic .............   Passed    0.20 sec
+      Start 12: replay.malformed
+12/12 Test #12: replay.malformed .................   Passed    0.16 sec
+
+100% tests passed out of 12
+
+Total Test time (real) =   1.05 sec
+> build/prompt1-asan/Release/verifier_tests.exe
+PASS identity_api
+PASS angle_distance
+PASS camera_conversion
+PASS agreement
+PASS noise_and_source_order
+PASS heading_wrap_set
+PASS heading_disagreement
+PASS registration_shift
+PASS encoder_outlier
+PASS reference_outlier
+PASS three_way
+PASS two_agreeing_edges
+PASS two_correlated_errors
+PASS common_mode_unobservable
+PASS missing
+PASS occlusion
+PASS invalid_flag
+PASS reference_fit
+PASS unexpected_fit
+PASS frozen_source
+PASS stale_recent_delivery
+PASS fresh_capture
+PASS future_capture
+PASS receipt_order
+PASS receipt_future
+PASS zero_capture
+PASS window
+PASS expiry_overflow
+PASS decision_overflow
+PASS clock_reversal
+PASS wrong_epoch
+PASS source_restart
+PASS duplicate_source
+PASS bad_source
+PASS bad_frame
+PASS bad_schema
+PASS nan_pose
+PASS infinite_pose
+PASS huge_pose
+PASS negative_sigma
+PASS infinite_sigma
+PASS position_sigma_ceiling
+PASS uncertainty_growth_ceiling
+PASS config_invalid
+PASS null_arguments
+PASS invalid_registration
+PASS duplicate_sequence
+PASS out_of_order_sequence
+PASS repeated_capture
+PASS stream_gap
+PASS init_holds
+PASS fault_latches
+PASS old_epoch_replay
+PASS uncertified_new_epoch
+PASS recovery_requires_multiple_and_explicit_finish
+PASS recovery_rejects_duplicates
+PASS recovery_expired
+PASS command_exact_once
+PASS command_payload_mismatch
+PASS command_out_of_order
+PASS command_expired
+PASS verification_expired
+PASS grant_capture_bound
+PASS command_old_epoch
+PASS command_speed
+PASS grant_invalidated_by_fault
+66/66 verifier cases passed

@@ -1,0 +1,104 @@
+Prompt 1 portable self-test, November 22, 2026
+Windows 11 host, installed QNX SDP 8.0, retained VirtualBox 7.2.22 guest
+
+> .\tools\build-qnx-verifier.cmd "$env:USERPROFILE\qnx800"
+cc: targets available in <profile>/qnx800/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+qcc -Vgcc_ntox86_64 -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore core/se2.c core/verifier.c tests/test_verifier.c -lm
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+cross_build_exit=0
+host_sha256=F32E9EC18FD34E9D32A073F172072D4F0E7D49F9F13A5A5AF6911B4FA69FE3C4
+
+Common transport options: -o ConnectTimeout=10 -o StrictHostKeyChecking=yes
+-o UserKnownHostsFile=build/recovery/qnx-known-hosts -o IdentityFile=none
+-o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive
+-o NumberOfPasswordPrompts=1 -c aes128-ctr -o MACs=hmac-sha2-256
+> scp [common options] -P 22280 .\build\prompt1-qnx\verifier_tests qnxuser@127.0.0.1:framelock_verifier_prompt1_f32e9ec1
+verifier_tests                                100%   83KB
+scp_exit=0
+> ssh [common options] -p 22280 qnxuser@127.0.0.1 [guest checksum and self-test]
+Guest commands ran uname -a, checked the OpenSSL SHA-256 against the Windows digest,
+set owner execute permission, and captured the executable's stdout/stderr and return code.
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+guest_sha256=SHA2-256(/data/home/qnxuser/framelock_verifier_prompt1_f32e9ec1)= f32e9ec18fd34e9d32a073f172072d4f0e7d49f9f13a5a5af6911b4fa69fe3c4
+guest_stdout:
+PASS identity_api
+PASS angle_distance
+PASS camera_conversion
+PASS agreement
+PASS noise_and_source_order
+PASS heading_wrap_set
+PASS heading_disagreement
+PASS registration_shift
+PASS encoder_outlier
+PASS reference_outlier
+PASS three_way
+PASS two_agreeing_edges
+PASS two_correlated_errors
+PASS common_mode_unobservable
+PASS missing
+PASS occlusion
+PASS invalid_flag
+PASS reference_fit
+PASS unexpected_fit
+PASS frozen_source
+PASS stale_recent_delivery
+PASS fresh_capture
+PASS future_capture
+PASS receipt_order
+PASS receipt_future
+PASS zero_capture
+PASS window
+PASS expiry_overflow
+PASS decision_overflow
+PASS clock_reversal
+PASS wrong_epoch
+PASS source_restart
+PASS duplicate_source
+PASS bad_source
+PASS bad_frame
+PASS bad_schema
+PASS nan_pose
+PASS infinite_pose
+PASS huge_pose
+PASS negative_sigma
+PASS infinite_sigma
+PASS position_sigma_ceiling
+PASS uncertainty_growth_ceiling
+PASS config_invalid
+PASS null_arguments
+PASS invalid_registration
+PASS duplicate_sequence
+PASS out_of_order_sequence
+PASS repeated_capture
+PASS stream_gap
+PASS init_holds
+PASS fault_latches
+PASS old_epoch_replay
+PASS uncertified_new_epoch
+PASS recovery_requires_multiple_and_explicit_finish
+PASS recovery_rejects_duplicates
+PASS recovery_expired
+PASS command_exact_once
+PASS command_payload_mismatch
+PASS command_out_of_order
+PASS command_expired
+PASS verification_expired
+PASS grant_capture_bound
+PASS command_old_epoch
+PASS command_speed
+PASS grant_invalidated_by_fault
+66/66 verifier cases passed
+guest_stderr:
+guest_stderr_bytes=0
+guest_exit=0
+ssh_exit=0
+
+The existing QNX guest remained running. The Prompt 0 smoke executable was preserved.

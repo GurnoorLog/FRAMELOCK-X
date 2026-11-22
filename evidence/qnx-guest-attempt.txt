@@ -1,0 +1,186 @@
+FRAMELOCK-X guest verification history
+Current result: PASS on November 22, 2026. See Prompt 0.1 recovery below.
+
+Original Prompt 0 attempt
+Environment: Windows 11 x86-64, Oracle VirtualBox 7.1.10r169112
+Initial result: BLOCKED before QNX userspace.
+Excerpts from the observed generator output, recovery commands, VirtualBox log,
+console and SSH probe. Local paths use <profile> in place of the user profile.
+
+> VBoxManage list vms
+The only registered VM before this attempt was a Kali Linux VM.
+> VBoxManage list runningvms
+No running VMs were reported.
+> VBoxManage list dhcpservers
+NetworkName:    HostInterfaceNetworking-VirtualBox Host-Only Ethernet Adapter
+Enabled:        Yes
+
+> mkqnximage --type=vbox --arch=x86_64 --hostname=framelock-qnx8 --build
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Create
+VBoxManage reported errors, see output/vbox-create.log for details.
+Target type: vbox
+Architecture: x86_64
+Generator exit: 0
+
+output/vbox-create.log:
+Virtual machine 'framelock-qnx8' is created and registered.
+VBoxManage.exe: error: Could not find file for the medium '<profile>\AppData\Local\FRAMELOCK-X\qnx8-vbox\output\disk-vbox.vmdk' (VERR_PATH_NOT_FOUND)
+
+A direct attachment retry failed for the VMDK and for a VDI converted from
+the raw QNX disk. After the VDI was copied to the standard VirtualBox VMs
+folder, direct IDE attachment succeeded.
+> VBoxManage storageattach framelock-qnx8 --storagectl IDE --port 0 --device 0 --type hdd --medium "<profile>\VirtualBox VMs\framelock-qnx8-bootstrap.vdi"
+> VBoxManage startvm framelock-qnx8 --type headless
+VBoxManage.exe: error: Failed to open/create the internal network 'HostInterfaceNetworking-VirtualBox Host-Only Ethernet Adapter' (VERR_INTNET_FLT_IF_NOT_FOUND).
+VBoxManage.exe: error: Failed to attach the network LUN (VERR_INTNET_FLT_IF_NOT_FOUND)
+
+> VBoxManage modifyvm framelock-qnx8 --nic1 nat --natpf1 "framelock-ssh,tcp,127.0.0.1,22280,,22"
+> VBoxManage startvm framelock-qnx8 --type headless
+Waiting for VM "framelock-qnx8" to power on...
+VM "framelock-qnx8" has been successfully started.
+
+> VBoxManage showvminfo framelock-qnx8 --machinereadable
+firmware="BIOS"
+VMState="running"
+nic1="nat"
+nictype1="virtio"
+Forwarding(0)="framelock-ssh,tcp,127.0.0.1,22280,,22"
+
+VBox.log excerpts:
+HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+NEM: WHvCapabilityCodeHypervisorPresent is TRUE, so this might work...
+XSAVE - XSAVE instruction                               = 0 (1)
+OSXSAVE - OSXSAVE instruction                           = 0 (1)
+AVX - AVX support                                       = 0 (1)
+AVX2 - Advanced Vector Extensions 2                     = 0 (1)
+VMMDev: Guest Log: BIOS: Booting from Hard Disk...
+
+> ssh -p 22280 -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=build/audit/qnx-known-hosts -o PreferredAuthentications=password -o NumberOfPasswordPrompts=1 qnxuser@127.0.0.1 'uname -srm; uname -m'
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 22280 timed out
+SSH exit: 1
+
+> VBoxManage controlvm framelock-qnx8 screenshotpng build\audit\qnx-console.png
+Observed guest console text:
+QNX v1.2d Boot Loader: qnx_sdp.ifs ...
+
+> VBoxManage controlvm framelock-qnx8 poweroff
+> VBoxManage showvminfo framelock-qnx8 --machinereadable
+VMState="poweroff"
+
+Guest OS version and architecture could not be queried. No binary was
+transferred and the FRAMELOCK-X program has no guest output or guest exit code.
+
+Prompt 0.1 recovery, November 22, 2026
+
+> VBoxManage --version
+7.2.22r175245
+> VBoxManage showvminfo framelock-qnx8 --machinereadable
+VMState="poweroff"
+firmware="BIOS"
+cpus=2
+memory=1024
+IDE-0-0="<profile>\VirtualBox VMs\framelock-qnx8-bootstrap.vdi"
+nic1="nat"
+nictype1="virtio"
+Forwarding(0)="framelock-ssh,tcp,127.0.0.1,22280,,22"
+
+Archived existing .vbox files, VBox logs, and showvminfo output under
+build/recovery/prior-20261122-011313 before boot. The original VDI stayed
+attached at its existing path. Its pre-boot SHA-256 was
+16C688D9D40D05216EC5480C7229CC528B8B443C9BD4A6DD3DA74A5C3FFD32D0.
+
+> VBoxManage startvm framelock-qnx8 --type headless
+Waiting for VM "framelock-qnx8" to power on...
+VM "framelock-qnx8" has been successfully started.
+Recorded start time: 2026-11-22 01:13:18 CET.
+
+VBox.log excerpts:
+VirtualBox VM 7.2.22 r175245 win.amd64 (Oct 19 2026 20:31:00) release log
+HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+NEM: WHvCapabilityCodeHypervisorPresent is TRUE, so this might work...
+Full Name:                       "Intel(R) Core(TM) i7-14700HX"
+XSAVE - XSAVE instruction                               = 1 (1)
+OSXSAVE - OSXSAVE instruction                           = 0 (1)
+AVX - AVX support                                       = 1 (1)
+AVX2 - Advanced Vector Extensions 2                     = 1 (1)
+XSAVE area cur/max size by XCR0, Guest: 0x340/0x340
+XSAVE area cur/max size by XCR0,  Host: 0x340/0x340
+VMMDev: Guest Log: BIOS: Booting from Hard Disk...
+The old Extension Pack reports VERR_VERSION_MISMATCH (expected 7.1 got 7.2).
+
+> VBoxManage controlvm framelock-qnx8 screenshotpng build\recovery\console-early.png
+Observed console excerpts after an eight-second wait:
+QNX v1.2d Boot Loader: qnx_sdp.ifs ...
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting devb
+
+> VBoxManage controlvm framelock-qnx8 screenshotpng build\recovery\console-late.png
+Observed console excerpts:
+---> Starting Networking
+---> Starting sshd
+Process count:26
+Startup complete
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+Initial SSH connection reached the OpenSSH 10.4 server but failed with
+"Corrupted MAC on input." An AES-GCM probe found that the server offered only
+aes128-ctr, aes192-ctr, and aes256-ctr. AES-CTR with hmac-sha2-256 negotiated
+successfully. The server offered publickey and keyboard-interactive.
+
+The successful SSH and SCP commands used the following common options:
+  -o ConnectTimeout=10 -o StrictHostKeyChecking=yes
+  -o UserKnownHostsFile=build/recovery/qnx-known-hosts -o IdentityFile=none
+  -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive
+  -o NumberOfPasswordPrompts=1 -c aes128-ctr -o MACs=hmac-sha2-256
+
+> ssh [common options] -p 22280 qnxuser@127.0.0.1 'uname -a; uname -m; ifconfig vtnet0'
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+x86pc
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+status: active
+SSH exit: 0
+
+> scp [common options] -P 22280 .\build\qnx\framelock_hello qnxuser@127.0.0.1:framelock_hello_prompt01
+framelock_hello                               100% 9240
+scp_exit=0
+
+> ssh [common options] -p 22280 qnxuser@127.0.0.1 [checksum and smoke command]
+The guest command ran uname -a, hashed the file and compared it with the
+Windows SHA-256, set owner execute permission, and ran the ELF with stdout
+and stderr redirected to separate temporary files. It printed both files,
+counted stderr bytes and exited with the program's exit status.
+
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+guest_sha256=SHA2-256(/data/home/qnxuser/framelock_hello_prompt01)= da8ff0b8fd0a751dc63c84479a98ca22081276853369428ea07fe9cc1c284e80
+guest_stdout:
+FRAMELOCK-X: QNX Neutrino x86-64 smoke test
+guest_stderr:
+guest_stderr_bytes=0
+guest_exit=0
+ssh_exit=0
+
+Regression commands and results:
+> ctest --test-dir build/host-gcc --output-on-failure
+100% tests passed out of 9
+> ctest --test-dir build/host-msvc -C Release --output-on-failure
+100% tests passed out of 9
+> ctest --test-dir build/host-msvc-asan -C Release --output-on-failure
+100% tests passed out of 9
+> .\tools\build-qnx.cmd "$env:USERPROFILE\qnx800"
+12.2.0,gcc_ntox86_64 (default)
+Class: ELF64
+Machine: Advanced Micro Devices X86-64
+[Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+Verified QNX Neutrino x86-64 ELF: build/qnx/framelock_hello
+Cross-build exit: 0
+Artifact SHA-256: DA8FF0B8FD0A751DC63C84479A98CA22081276853369428EA07FE9CC1C284E80
+
+Final checkpoint: PASS. The retained VM was left running.

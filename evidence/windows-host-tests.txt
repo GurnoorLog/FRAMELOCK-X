@@ -1,0 +1,237 @@
+
+MinGW GCC 16.2.0, Release
+> cmake -S . -B build/host-gcc -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build/host-gcc
+> cmake --build build/host-gcc 
+ninja: no work to do.
+> ctest --test-dir build/host-gcc  --output-on-failure
+Test project <repo>/build/host-gcc
+    Start 1: se2.identity
+1/9 Test #1: se2.identity .....................   Passed    0.02 sec
+    Start 2: se2.translation
+2/9 Test #2: se2.translation ..................   Passed    0.02 sec
+    Start 3: se2.rotation
+3/9 Test #3: se2.rotation .....................   Passed    0.02 sec
+    Start 4: se2.composition
+4/9 Test #4: se2.composition ..................   Passed    0.02 sec
+    Start 5: se2.inverse
+5/9 Test #5: se2.inverse ......................   Passed    0.02 sec
+    Start 6: se2.angles
+6/9 Test #6: se2.angles .......................   Passed    0.02 sec
+    Start 7: se2.nonfinite
+7/9 Test #7: se2.nonfinite ....................   Passed    0.02 sec
+    Start 8: se2.overflow
+8/9 Test #8: se2.overflow .....................   Passed    0.02 sec
+    Start 9: se2.null_output
+9/9 Test #9: se2.null_output ..................   Passed    0.02 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.20 sec
+
+MSVC 19.50.35721.0, Release
+> cmake -S . -B build/host-msvc -G Visual Studio 18 2026 -A x64
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- The C compiler identification is MSVC 19.50.35721.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (2.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: <repo>/build/host-msvc
+> cmake --build build/host-msvc --config Release
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule <repo>/CMakeLists.txt
+  framelock_se2.vcxproj -> <repo>\build\host-msvc\Release\framelock_se2.lib
+  Building Custom Rule <repo>/CMakeLists.txt
+  se2_tests.vcxproj -> <repo>\build\host-msvc\Release\se2_tests.exe
+  Building Custom Rule <repo>/CMakeLists.txt
+> ctest --test-dir build/host-msvc -C Release --output-on-failure
+Test project <repo>/build/host-msvc
+    Start 1: se2.identity
+1/9 Test #1: se2.identity .....................   Passed    0.02 sec
+    Start 2: se2.translation
+2/9 Test #2: se2.translation ..................   Passed    0.02 sec
+    Start 3: se2.rotation
+3/9 Test #3: se2.rotation .....................   Passed    0.02 sec
+    Start 4: se2.composition
+4/9 Test #4: se2.composition ..................   Passed    0.02 sec
+    Start 5: se2.inverse
+5/9 Test #5: se2.inverse ......................   Passed    0.02 sec
+    Start 6: se2.angles
+6/9 Test #6: se2.angles .......................   Passed    0.02 sec
+    Start 7: se2.nonfinite
+7/9 Test #7: se2.nonfinite ....................   Passed    0.02 sec
+    Start 8: se2.overflow
+8/9 Test #8: se2.overflow .....................   Passed    0.02 sec
+    Start 9: se2.null_output
+9/9 Test #9: se2.null_output ..................   Passed    0.02 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.21 sec
+
+MSVC 19.50.35721.0, AddressSanitizer, Release
+> cmake -S . -B build/host-msvc-asan -G Visual Studio 18 2026 -A x64 -DFRAMELOCK_MSVC_ASAN=ON
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- The C compiler identification is MSVC 19.50.35721.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (2.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: <repo>/build/host-msvc-asan
+> cmake --build build/host-msvc-asan --config Release
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule <repo>/CMakeLists.txt
+  framelock_se2.vcxproj -> <repo>\build\host-msvc-asan\Release\framelock_se2.lib
+  Building Custom Rule <repo>/CMakeLists.txt
+  se2_tests.vcxproj -> <repo>\build\host-msvc-asan\Release\se2_tests.exe
+  Building Custom Rule <repo>/CMakeLists.txt
+> ctest --test-dir build/host-msvc-asan -C Release --output-on-failure
+Test project <repo>/build/host-msvc-asan
+    Start 1: se2.identity
+1/9 Test #1: se2.identity .....................   Passed    0.04 sec
+    Start 2: se2.translation
+2/9 Test #2: se2.translation ..................   Passed    0.04 sec
+    Start 3: se2.rotation
+3/9 Test #3: se2.rotation .....................   Passed    0.04 sec
+    Start 4: se2.composition
+4/9 Test #4: se2.composition ..................   Passed    0.04 sec
+    Start 5: se2.inverse
+5/9 Test #5: se2.inverse ......................   Passed    0.04 sec
+    Start 6: se2.angles
+6/9 Test #6: se2.angles .......................   Passed    0.04 sec
+    Start 7: se2.nonfinite
+7/9 Test #7: se2.nonfinite ....................   Passed    0.04 sec
+    Start 8: se2.overflow
+8/9 Test #8: se2.overflow .....................   Passed    0.04 sec
+    Start 9: se2.null_output
+9/9 Test #9: se2.null_output ..................   Passed    0.04 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.42 sec
+
+> gcc -std=c11 -fsyntax-only qnx/hello.c
+qnx/hello.c:2:2: error: #error "FRAMELOCK-X smoke test requires QNX Neutrino x86-64"
+    2 | #error "FRAMELOCK-X smoke test requires QNX Neutrino x86-64"
+      |  ^~~~~
+Expected guard rejection exit: 1
+
+Clean rebuild validation
+> cmake --build build/host-gcc --clean-first
+[1/1] Cleaning all built files...
+Cleaning... 4 files.
+[1/4] Building C object CMakeFiles/framelock_se2.dir/core/se2.c.obj
+[2/4] Building C object CMakeFiles/se2_tests.dir/tests/test_se2.c.obj
+[3/4] Linking C static library libframelock_se2.a
+[4/4] Linking C executable se2_tests.exe
+> ctest --test-dir build/host-gcc  --output-on-failure
+Test project <repo>/build/host-gcc
+    Start 1: se2.identity
+1/9 Test #1: se2.identity .....................   Passed    0.08 sec
+    Start 2: se2.translation
+2/9 Test #2: se2.translation ..................   Passed    0.02 sec
+    Start 3: se2.rotation
+3/9 Test #3: se2.rotation .....................   Passed    0.02 sec
+    Start 4: se2.composition
+4/9 Test #4: se2.composition ..................   Passed    0.02 sec
+    Start 5: se2.inverse
+5/9 Test #5: se2.inverse ......................   Passed    0.02 sec
+    Start 6: se2.angles
+6/9 Test #6: se2.angles .......................   Passed    0.02 sec
+    Start 7: se2.nonfinite
+7/9 Test #7: se2.nonfinite ....................   Passed    0.02 sec
+    Start 8: se2.overflow
+8/9 Test #8: se2.overflow .....................   Passed    0.02 sec
+    Start 9: se2.null_output
+9/9 Test #9: se2.null_output ..................   Passed    0.02 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.27 sec
+> cmake --build build/host-msvc --clean-first --config Release
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule <repo>/CMakeLists.txt
+  se2.c
+  framelock_se2.vcxproj -> <repo>\build\host-msvc\Release\framelock_se2.lib
+  Building Custom Rule <repo>/CMakeLists.txt
+  test_se2.c
+  se2_tests.vcxproj -> <repo>\build\host-msvc\Release\se2_tests.exe
+> ctest --test-dir build/host-msvc -C Release --output-on-failure
+Test project <repo>/build/host-msvc
+    Start 1: se2.identity
+1/9 Test #1: se2.identity .....................   Passed    0.06 sec
+    Start 2: se2.translation
+2/9 Test #2: se2.translation ..................   Passed    0.02 sec
+    Start 3: se2.rotation
+3/9 Test #3: se2.rotation .....................   Passed    0.02 sec
+    Start 4: se2.composition
+4/9 Test #4: se2.composition ..................   Passed    0.02 sec
+    Start 5: se2.inverse
+5/9 Test #5: se2.inverse ......................   Passed    0.02 sec
+    Start 6: se2.angles
+6/9 Test #6: se2.angles .......................   Passed    0.02 sec
+    Start 7: se2.nonfinite
+7/9 Test #7: se2.nonfinite ....................   Passed    0.02 sec
+    Start 8: se2.overflow
+8/9 Test #8: se2.overflow .....................   Passed    0.02 sec
+    Start 9: se2.null_output
+9/9 Test #9: se2.null_output ..................   Passed    0.02 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.29 sec
+> cmake --build build/host-msvc-asan --clean-first --config Release
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+MSBuild version 18.0.5+e22287bf1 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule <repo>/CMakeLists.txt
+  se2.c
+  framelock_se2.vcxproj -> <repo>\build\host-msvc-asan\Release\framelock_se2.lib
+  Building Custom Rule <repo>/CMakeLists.txt
+  test_se2.c
+  se2_tests.vcxproj -> <repo>\build\host-msvc-asan\Release\se2_tests.exe
+> ctest --test-dir build/host-msvc-asan -C Release --output-on-failure
+Test project <repo>/build/host-msvc-asan
+    Start 1: se2.identity
+1/9 Test #1: se2.identity .....................   Passed    0.09 sec
+    Start 2: se2.translation
+2/9 Test #2: se2.translation ..................   Passed    0.04 sec
+    Start 3: se2.rotation
+3/9 Test #3: se2.rotation .....................   Passed    0.04 sec
+    Start 4: se2.composition
+4/9 Test #4: se2.composition ..................   Passed    0.04 sec
+    Start 5: se2.inverse
+5/9 Test #5: se2.inverse ......................   Passed    0.04 sec
+    Start 6: se2.angles
+6/9 Test #6: se2.angles .......................   Passed    0.04 sec
+    Start 7: se2.nonfinite
+7/9 Test #7: se2.nonfinite ....................   Passed    0.04 sec
+    Start 8: se2.overflow
+8/9 Test #8: se2.overflow .....................   Passed    0.04 sec
+    Start 9: se2.null_output
+9/9 Test #9: se2.null_output ..................   Passed    0.04 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.48 sec
+> dumpbin /imports build/host-msvc-asan/Release/se2_tests.exe
+    clang_rt.asan_dynamic-x86_64.dll

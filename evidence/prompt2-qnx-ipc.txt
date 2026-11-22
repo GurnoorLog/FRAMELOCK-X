@@ -1,0 +1,790 @@
+FRAMELOCK-X Prompt 2 native verification, November 22, 2026
+Windows 11 x86-64, VirtualBox 7.2.22r175245 with Windows Hypervisor Platform/NEM
+Retained QNX 8.0.0 x86-64 guest; commands use already pinned loopback SSH.
+
+> .\tools\build-qnx-ipc.cmd "$env:USERPROFILE\qnx800"
+cc: targets available in <SDK>/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore -c core\se2.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore -c core\verifier.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore -c qnx\ipc.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore qnx\framelock_safety.c se2.o verifier.o ipc.o -lm
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore qnx\framelock_sensor_sim.c se2.o verifier.o ipc.o -lm
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore qnx\framelock_motion_sim.c se2.o verifier.o ipc.o -lm
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -Icore qnx\framelock_ctl.c se2.o verifier.o ipc.o -lm
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+cross_build_exit=0
+
+> .\tools\deploy-qnx-ipc.ps1 -Guest "<guest-user>@127.0.0.1" -Transcript build/prompt2-qnx/guest-verified.txt
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+identity_exit=0
+scp_exit=0
+All seven SHA-256 values checked before execution
+$ sh ./qnx-e2e.sh
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ openssl dgst -sha256 <deployed files>
+SHA2-256(framelock_safety)= 94a3b746fe32e82c7726881a38e16f5b6cb49873c9ef7b9735a6fbe2992f2d85
+SHA2-256(framelock_sensor_sim)= a1f82353ef8ac223d5780bee117c16c1fdf58869955dd1f7bb2ff6bc243d6347
+SHA2-256(framelock_motion_sim)= cae51f19fe2729746c9cb08bdeabe9ab3b6238b752e4eb9c3d48abecaa1ff3eb
+SHA2-256(framelock_ctl)= e2013ca88ea6ca49b8fbd08d5e64b9b8e4847109dac544f6123641e6fc61116c
+SHA2-256(verifier_tests)= f32e9ec18fd34e9d32a073f172072d4f0e7d49f9f13a5a5af6911b4fa69fe3c4
+SHA2-256(framelock_hello)= da8ff0b8fd0a751dc63c84479a98ca22081276853369428ea07fe9cc1c284e80
+SHA2-256(qnx-e2e.sh)= d40d294cb4594c9772f097b0025daa834ed7af1a2a1d1643cd24de81266d2a94
+$ ./framelock_hello
+FRAMELOCK-X: QNX Neutrino x86-64 smoke test
+hello_exit=0
+$ ./verifier_tests
+PASS identity_api
+PASS angle_distance
+PASS camera_conversion
+PASS agreement
+PASS noise_and_source_order
+PASS heading_wrap_set
+PASS heading_disagreement
+PASS registration_shift
+PASS encoder_outlier
+PASS reference_outlier
+PASS three_way
+PASS two_agreeing_edges
+PASS two_correlated_errors
+PASS common_mode_unobservable
+PASS missing
+PASS occlusion
+PASS invalid_flag
+PASS reference_fit
+PASS unexpected_fit
+PASS frozen_source
+PASS stale_recent_delivery
+PASS fresh_capture
+PASS future_capture
+PASS receipt_order
+PASS receipt_future
+PASS zero_capture
+PASS window
+PASS expiry_overflow
+PASS decision_overflow
+PASS clock_reversal
+PASS wrong_epoch
+PASS source_restart
+PASS duplicate_source
+PASS bad_source
+PASS bad_frame
+PASS bad_schema
+PASS nan_pose
+PASS infinite_pose
+PASS huge_pose
+PASS negative_sigma
+PASS infinite_sigma
+PASS position_sigma_ceiling
+PASS uncertainty_growth_ceiling
+PASS config_invalid
+PASS null_arguments
+PASS invalid_registration
+PASS duplicate_sequence
+PASS out_of_order_sequence
+PASS repeated_capture
+PASS stream_gap
+PASS init_holds
+PASS fault_latches
+PASS old_epoch_replay
+PASS uncertified_new_epoch
+PASS recovery_requires_multiple_and_explicit_finish
+PASS recovery_rejects_duplicates
+PASS recovery_expired
+PASS command_exact_once
+PASS command_payload_mismatch
+PASS command_out_of_order
+PASS command_expired
+PASS verification_expired
+PASS grant_capture_bound
+PASS command_old_epoch
+PASS command_speed
+PASS grant_invalidated_by_fault
+66/66 verifier cases passed
+verifier_exit=0
+BEGIN_RUN repeat-a
+$ ../framelock_sensor_sim 731 0
+$ ../framelock_motion_sim 9109530
+$ ../framelock_safety 9109530 9121819
+PIDS sensor=9109530 motion=9121819 safety=9134108
+$ pidin -p 9109530 -F "%a %28n %J"
+     pid name                         STATE
+ 9109530 ../framelock_sensor_sim      RECEIVE
+$ pidin -p 9121819 -F "%a %28n %J"
+     pid name                         STATE
+ 9121819 ../framelock_motion_sim      RECEIVE
+$ pidin -p 9134108 -F "%a %28n %J"
+     pid name                         STATE
+ 9134108 ../framelock_safety          RECEIVE
+$ ../framelock_ctl sensor
+{"env":"qnx","event":"cli","action":"sensor","pid":9109530,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":0,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":0,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl safety
+{"env":"qnx","event":"cli","action":"safety","pid":9134108,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+{"env":"qnx","event":"mark","test":"T6"}
+$ ../framelock_ctl probe short
+{"env":"qnx","event":"probe","kind":"short","errno":71,"expected":71,"passed":true}
+$ ../framelock_ctl probe version
+{"env":"qnx","event":"probe","kind":"version","errno":71,"expected":71,"passed":true}
+$ ../framelock_ctl probe length
+{"env":"qnx","event":"probe","kind":"length","errno":71,"expected":71,"passed":true}
+$ ../framelock_ctl probe bypass
+{"env":"qnx","event":"probe","kind":"bypass","errno":1,"expected":1,"passed":true}
+$ ../framelock_ctl safety
+{"env":"qnx","event":"cli","action":"safety","pid":9134108,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":0,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+{"env":"qnx","event":"mark","test":"T1"}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":1,"command_epoch":2667954179072,"expiry_ns":2668554924961,"age_ns":0,"recovery":0,"error":0,"x_m":0.004000000000,"y_m":0.001000000000,"heading_rad":0.002000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":2,"command_epoch":2667954179072,"expiry_ns":2668597451090,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179072,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"mark","test":"T2"}
+$ ../framelock_ctl fault
+{"env":"qnx","event":"cli","action":"fault","pid":9109530,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":3,"command_epoch":2667954179072,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":4,"command_epoch":2667954179072,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179072,"instance":2667954179072,"session":10671816716291,"command":5,"command_epoch":2667954179072,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179072,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"mark","test":"T3"}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":6,"command_epoch":2667954179073,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":31398993,"recovery":1,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":7,"command_epoch":2667954179073,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":9109530,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":0,"command_epoch":0,"expiry_ns":2668966006952,"age_ns":1681487,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl old
+{"env":"qnx","event":"cli","action":"old","pid":9109530,"state":"VERIFIED","reason":"EPOCH","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":2,"command_epoch":2667954179072,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":8,"command_epoch":2667954179073,"expiry_ns":2669043276093,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179073,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"mark","test":"T4"}
+$ ../framelock_ctl ambiguous
+{"env":"qnx","event":"cli","action":"ambiguous","pid":9109530,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":9,"command_epoch":2667954179073,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179073,"instance":2667954179072,"session":10671816716295,"command":10,"command_epoch":2667954179073,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179073,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179074,"instance":2667954179072,"session":10671816716299,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179074,"instance":2667954179072,"session":10671816716299,"command":11,"command_epoch":2667954179074,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179074,"instance":2667954179072,"session":10671816716299,"command":12,"command_epoch":2667954179074,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":9109530,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2667954179074,"instance":2667954179072,"session":10671816716299,"command":0,"command_epoch":0,"expiry_ns":2669423031384,"age_ns":489798,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl missing
+{"env":"qnx","event":"cli","action":"missing","pid":9109530,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179074,"instance":2667954179072,"session":10671816716299,"command":13,"command_epoch":2667954179074,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl missing
+{"env":"qnx","event":"cli","action":"missing","pid":9109530,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2667954179074,"instance":2667954179072,"session":10671816716299,"command":14,"command_epoch":2667954179074,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179074,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":15,"command_epoch":2667954179075,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":16,"command_epoch":2667954179075,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":9109530,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":0,"command_epoch":0,"expiry_ns":2669720358318,"age_ns":273182,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+{"env":"qnx","event":"mark","test":"T7"}
+$ ../framelock_ctl duplicate
+{"env":"qnx","event":"cli","action":"duplicate","pid":9109530,"state":"VERIFIED","reason":"COMMAND_ORDER","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":17,"command_epoch":2667954179075,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl expired
+{"env":"qnx","event":"cli","action":"expired","pid":9109530,"state":"VERIFIED","reason":"EXPIRED","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":18,"command_epoch":2667954179075,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl nodata
+{"env":"qnx","event":"cli","action":"nodata","pid":9109530,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2667954179075,"instance":2667954179072,"session":10671816716303,"command":19,"command_epoch":2667954179075,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179075,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":20,"command_epoch":2667954179076,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":21,"command_epoch":2667954179076,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":9109530,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":0,"command_epoch":0,"expiry_ns":2671050945688,"age_ns":1277696,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":22,"command_epoch":2667954179076,"expiry_ns":2671077241678,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"mark","test":"T5"}
+$ kill -STOP 9134108
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":23,"command_epoch":2667954179076,"expiry_ns":0,"age_ns":0,"recovery":0,"error":260,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179076,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ kill -CONT 9134108
+$ kill -KILL 9134108
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":24,"command_epoch":2667954179076,"expiry_ns":0,"age_ns":0,"recovery":0,"error":3,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2667954179076,"instance":2667954179072,"session":10671816716307,"command":25,"command_epoch":2667954179076,"expiry_ns":0,"age_ns":0,"recovery":0,"error":3,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2667954179076,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"mark","test":"T8"}
+$ ../framelock_safety 9109530 9121819 # restart in same epoch directory
+RESTART_PID safety=10182684
+$ pidin -p 10182684 -F "%a %28n %J"
+     pid name                         STATE
+10182684 ../framelock_safety          RECEIVE
+$ ../framelock_ctl safety
+{"env":"qnx","event":"cli","action":"safety","pid":10182684,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2671460073472,"instance":2671460073472,"session":10685840293891,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl old
+{"env":"qnx","event":"cli","action":"old","pid":9109530,"state":"INIT","reason":"EPOCH","allow":0,"epoch":2671460073472,"instance":2671460073472,"session":10685840293891,"command":22,"command_epoch":2667954179076,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2671460073472,"instance":2671460073472,"session":10685840293891,"command":26,"command_epoch":2671460073472,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2671460073472,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2671460073473,"instance":2671460073472,"session":10685840293895,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2671460073473,"instance":2671460073472,"session":10685840293895,"command":27,"command_epoch":2671460073473,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2671460073473,"instance":2671460073472,"session":10685840293895,"command":28,"command_epoch":2671460073473,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":9109530,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2671460073473,"instance":2671460073472,"session":10685840293895,"command":0,"command_epoch":0,"expiry_ns":2672913832007,"age_ns":884657,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":9109530,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2671460073473,"instance":2671460073472,"session":10685840293895,"command":29,"command_epoch":2671460073473,"expiry_ns":2672960176503,"age_ns":0,"recovery":0,"error":0,"x_m":0.023969560303,"y_m":0.006119888801,"heading_rad":0.012000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":9121819,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2671460073473,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.023969560303,"y_m":0.006119888801,"heading_rad":0.012000000000}
+BEGIN_LOG safety
+{"env":"qnx","event":"start","role":"safety","pid":9134108,"chid":1}
+{"env":"qnx","event":"protocol_reject","pid":9134108,"client_pid":9285661,"bytes":4,"type":20992,"version":1,"reason":"BAD_WIRE"}
+{"env":"qnx","event":"protocol_reject","pid":9134108,"client_pid":9302045,"bytes":8,"type":20992,"version":2,"reason":"BAD_WIRE"}
+{"env":"qnx","event":"protocol_reject","pid":9134108,"client_pid":9318429,"bytes":8,"type":20992,"version":1,"reason":"BAD_WIRE"}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179072,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668534924961,"expiry_ns":2668554924961,"age_ns":950911,"recovery":0,"hypothesis":3,"ab_m":0.000824495,"ac_m":0.000427310,"bc_m":0.001173153,"ab_limit_m":0.035380364}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179072,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":1,"command_epoch":2667954179072,"command_session":10671816716291,"now_ns":2668535483255,"expiry_ns":2668554924961,"age_ns":1506119,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179072,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668577451090,"expiry_ns":2668597451090,"age_ns":88293,"recovery":0,"hypothesis":3,"ab_m":0.002879927,"ac_m":0.001459078,"bc_m":0.001864760,"ab_limit_m":0.035035317}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179072,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":2,"command_epoch":2667954179072,"command_session":10671816716291,"now_ns":2668578730801,"expiry_ns":2668597451090,"age_ns":1361213,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"OUTLIER_HYPOTHESIS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668692464251,"expiry_ns":0,"age_ns":115101454,"recovery":0,"hypothesis":1,"ab_m":0.198082177,"ac_m":0.003335870,"bc_m":0.199947524,"ab_limit_m":0.035034422}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"command":3,"command_epoch":2667954179072,"command_session":10671816716291,"now_ns":2668694191604,"expiry_ns":0,"age_ns":116828807,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"OUTLIER_HYPOTHESIS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668723701590,"expiry_ns":0,"age_ns":146338793,"recovery":0,"hypothesis":1,"ab_m":0.202842391,"ac_m":0.003067756,"bc_m":0.200189199,"ab_limit_m":0.035163217}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"command":4,"command_epoch":2667954179072,"command_session":10671816716291,"now_ns":2668725628442,"expiry_ns":0,"age_ns":148265645,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"OUTLIER_HYPOTHESIS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668749862943,"expiry_ns":0,"age_ns":172500146,"recovery":0,"hypothesis":1,"ab_m":0.199579919,"ac_m":0.001772338,"bc_m":0.199443695,"ab_limit_m":0.035290184}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"command":5,"command_epoch":2667954179072,"command_session":10671816716291,"now_ns":2668750363642,"expiry_ns":0,"age_ns":173000845,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668816981456,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668850033081,"expiry_ns":2668870033081,"age_ns":75369,"recovery":1,"hypothesis":3,"ab_m":0.001498471,"ac_m":0.002227598,"bc_m":0.002583769,"ab_limit_m":0.035030148}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":6,"command_epoch":2667954179073,"command_session":10671816716295,"now_ns":2668850668533,"expiry_ns":0,"age_ns":710821,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"finish","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668881356705,"expiry_ns":0,"age_ns":31398993,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668912522591,"expiry_ns":2668932522591,"age_ns":88404,"recovery":2,"hypothesis":3,"ab_m":0.002761540,"ac_m":0.003440301,"bc_m":0.002685587,"ab_limit_m":0.035035362}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":7,"command_epoch":2667954179073,"command_session":10671816716295,"now_ns":2668913138324,"expiry_ns":0,"age_ns":704137,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668946006952,"expiry_ns":2668966006952,"age_ns":275150,"recovery":2,"hypothesis":3,"ab_m":0.001847071,"ac_m":0.001182967,"bc_m":0.002558460,"ab_limit_m":0.035110060}
+{"env":"qnx","event":"finish","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2668947413289,"expiry_ns":2668966006952,"age_ns":1681487,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179073,"state":"VERIFIED","reason":"EPOCH","allow":0,"command":2,"command_epoch":2667954179072,"command_session":10671816716291,"now_ns":2668994635103,"expiry_ns":0,"age_ns":48903301,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669023276093,"expiry_ns":2669043276093,"age_ns":88316,"recovery":2,"hypothesis":3,"ab_m":0.003166877,"ac_m":0.002067682,"bc_m":0.002790230,"ab_limit_m":0.035035326}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179073,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":8,"command_epoch":2667954179073,"command_session":10671816716295,"now_ns":2669023579808,"expiry_ns":2669043276093,"age_ns":389261,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"HOLD_AMBIGUOUS","reason":"AMBIGUOUS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669136066971,"expiry_ns":0,"age_ns":112879194,"recovery":0,"hypothesis":3,"ab_m":0.197419347,"ac_m":0.203174890,"bc_m":0.284353479,"ab_limit_m":0.035242195}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179073,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"command":9,"command_epoch":2667954179073,"command_session":10671816716295,"now_ns":2669137677850,"expiry_ns":0,"age_ns":114490073,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179073,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669172920634,"expiry_ns":0,"age_ns":149732857,"recovery":0,"hypothesis":3,"ab_m":0.002470839,"ac_m":0.003227268,"bc_m":0.003753257,"ab_limit_m":0.035035153}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179073,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"command":10,"command_epoch":2667954179073,"command_session":10671816716295,"now_ns":2669173908383,"expiry_ns":0,"age_ns":150720606,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669277856822,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669324140536,"expiry_ns":2669344140536,"age_ns":493534,"recovery":1,"hypothesis":3,"ab_m":0.002706369,"ac_m":0.003189471,"bc_m":0.003522314,"ab_limit_m":0.035197414}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":11,"command_epoch":2667954179074,"command_session":10671816716299,"now_ns":2669324623061,"expiry_ns":0,"age_ns":976059,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669359732139,"expiry_ns":2669379732139,"age_ns":90955,"recovery":2,"hypothesis":3,"ab_m":0.002184712,"ac_m":0.002468343,"bc_m":0.000988352,"ab_limit_m":0.035036382}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":12,"command_epoch":2667954179074,"command_session":10671816716299,"now_ns":2669361690544,"expiry_ns":0,"age_ns":2049360,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669403031384,"expiry_ns":2669423031384,"age_ns":117096,"recovery":2,"hypothesis":3,"ab_m":0.001483617,"ac_m":0.001419499,"bc_m":0.001830261,"ab_limit_m":0.035046838}
+{"env":"qnx","event":"finish","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669403404086,"expiry_ns":2669423031384,"age_ns":489798,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"HOLD_STALE","reason":"MISSING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669435500153,"expiry_ns":0,"age_ns":32585865,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179074,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"command":13,"command_epoch":2667954179074,"command_session":10671816716299,"now_ns":2669435766599,"expiry_ns":0,"age_ns":32852311,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179074,"state":"HOLD_STALE","reason":"MISSING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669472035926,"expiry_ns":0,"age_ns":69121638,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179074,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"command":14,"command_epoch":2667954179074,"command_session":10671816716299,"now_ns":2669474058001,"expiry_ns":0,"age_ns":71143713,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669561608618,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669606572835,"expiry_ns":2669626572835,"age_ns":243789,"recovery":1,"hypothesis":3,"ab_m":0.001585286,"ac_m":0.000588489,"bc_m":0.001702743,"ab_limit_m":0.035097516}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":15,"command_epoch":2667954179075,"command_session":10671816716303,"now_ns":2669607448150,"expiry_ns":0,"age_ns":1119104,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669650583898,"expiry_ns":2669670583898,"age_ns":87902,"recovery":2,"hypothesis":3,"ab_m":0.001340345,"ac_m":0.001051874,"bc_m":0.000894966,"ab_limit_m":0.035035161}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":16,"command_epoch":2667954179075,"command_session":10671816716303,"now_ns":2669652820225,"expiry_ns":0,"age_ns":2324229,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669700358318,"expiry_ns":2669720358318,"age_ns":87544,"recovery":2,"hypothesis":3,"ab_m":0.002528839,"ac_m":0.004461500,"bc_m":0.001937425,"ab_limit_m":0.035035018}
+{"env":"qnx","event":"finish","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669700543956,"expiry_ns":2669720358318,"age_ns":273182,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669774363694,"expiry_ns":2669794363694,"age_ns":98683,"recovery":2,"hypothesis":3,"ab_m":0.003945154,"ac_m":0.004105022,"bc_m":0.000307756,"ab_limit_m":0.035039473}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179075,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":17,"command_epoch":2667954179075,"command_session":10671816716303,"now_ns":2669774781702,"expiry_ns":2669794363694,"age_ns":513461,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179075,"state":"VERIFIED","reason":"COMMAND_ORDER","allow":0,"command":17,"command_epoch":2667954179075,"command_session":10671816716303,"now_ns":2669776351381,"expiry_ns":0,"age_ns":2086370,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179075,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2669826535530,"expiry_ns":2669846535530,"age_ns":91788,"recovery":2,"hypothesis":3,"ab_m":0.000389810,"ac_m":0.002657664,"bc_m":0.002987941,"ab_limit_m":0.035036715}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179075,"state":"VERIFIED","reason":"EXPIRED","allow":0,"command":18,"command_epoch":2667954179075,"command_session":10671816716303,"now_ns":2669826820947,"expiry_ns":0,"age_ns":377205,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179075,"state":"HOLD_STALE","reason":"STALE","allow":0,"command":19,"command_epoch":2667954179075,"command_session":10671816716303,"now_ns":2670916880814,"expiry_ns":0,"age_ns":1090437072,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2670975581384,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2670987755657,"expiry_ns":2671007755657,"age_ns":118621,"recovery":1,"hypothesis":3,"ab_m":0.000307447,"ac_m":0.002095859,"bc_m":0.002399833,"ab_limit_m":0.035047448}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":20,"command_epoch":2667954179076,"command_session":10671816716307,"now_ns":2670988588222,"expiry_ns":0,"age_ns":951186,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2671008595525,"expiry_ns":2671028595525,"age_ns":91299,"recovery":2,"hypothesis":3,"ab_m":0.003228776,"ac_m":0.001653949,"bc_m":0.002444174,"ab_limit_m":0.035036520}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":21,"command_epoch":2667954179076,"command_session":10671816716307,"now_ns":2671009454346,"expiry_ns":0,"age_ns":950120,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2671030945688,"expiry_ns":2671050945688,"age_ns":289115,"recovery":2,"hypothesis":3,"ab_m":0.004195038,"ac_m":0.000382723,"bc_m":0.003892654,"ab_limit_m":0.035115646}
+{"env":"qnx","event":"finish","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179076,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2671031934269,"expiry_ns":2671050945688,"age_ns":1277696,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":9134108,"client_pid":9109530,"instance":2667954179072,"epoch":2667954179076,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2671057241678,"expiry_ns":2671077241678,"age_ns":258585,"recovery":2,"hypothesis":3,"ab_m":0.002211178,"ac_m":0.001287536,"bc_m":0.002720982,"ab_limit_m":0.035103434}
+{"env":"qnx","event":"authorization","pid":9134108,"client_pid":9121819,"instance":2667954179072,"epoch":2667954179076,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":22,"command_epoch":2667954179076,"command_session":10671816716307,"now_ns":2671057863918,"expiry_ns":2671077241678,"age_ns":877780,"recovery":2,"hypothesis":3}
+END_LOG safety
+BEGIN_LOG sensor
+{"env":"qnx","event":"start","role":"sensor","pid":9109530,"chid":1}
+{"env":"qnx","event":"seed","pid":9109530,"seed":731,"period_ms":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179072,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179072,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":1,"safety_pid":9134108,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_FAULT","observed_reason":"OUTLIER_HYPOTHESIS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_FAULT","observed_reason":"OUTLIER_HYPOTHESIS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179072,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_FAULT","observed_reason":"OUTLIER_HYPOTHESIS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":4,"safety_pid":9134108,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":5,"safety_pid":9134108,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179073,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":5,"safety_pid":9134108,"epoch":2667954179073,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":8,"safety_pid":0,"epoch":2667954179073,"state":"VERIFIED","reason":"EPOCH","observed_state":"INIT","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179073,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":2,"safety_pid":9134108,"epoch":2667954179073,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_AMBIGUOUS","observed_reason":"AMBIGUOUS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179073,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_AMBIGUOUS","observed_reason":"RECOVERY_REQUIRED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":4,"safety_pid":9134108,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179074,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":5,"safety_pid":9134108,"epoch":2667954179074,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":3,"safety_pid":9134108,"epoch":2667954179074,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_STALE","observed_reason":"MISSING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":3,"safety_pid":9134108,"epoch":2667954179074,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_STALE","observed_reason":"MISSING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":4,"safety_pid":9134108,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179075,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":5,"safety_pid":9134108,"epoch":2667954179075,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":6,"safety_pid":9134108,"epoch":2667954179075,"state":"VERIFIED","reason":"COMMAND_ORDER","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":7,"safety_pid":9134108,"epoch":2667954179075,"state":"VERIFIED","reason":"EXPIRED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":9,"safety_pid":0,"epoch":2667954179075,"state":"HOLD_STALE","reason":"STALE","observed_state":"INIT","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":4,"safety_pid":9134108,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179076,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":5,"safety_pid":9134108,"epoch":2667954179076,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":9134108,"epoch":2667954179076,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":0,"epoch":2667954179076,"state":"HOLD_STALE","reason":"STALE","observed_state":"HOLD_STALE","observed_reason":"STALE","allow":0,"observe_error":260,"error":260}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":0,"epoch":2667954179076,"state":"HOLD_STALE","reason":"STALE","observed_state":"HOLD_STALE","observed_reason":"STALE","allow":0,"observe_error":3,"error":3}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":0,"epoch":2667954179076,"state":"HOLD_STALE","reason":"STALE","observed_state":"HOLD_STALE","observed_reason":"STALE","allow":0,"observe_error":3,"error":3}
+{"env":"qnx","event":"sensor","pid":9109530,"action":8,"safety_pid":0,"epoch":2671460073472,"state":"INIT","reason":"EPOCH","observed_state":"INIT","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":10182684,"epoch":2671460073472,"state":"INIT","reason":"STARTUP","observed_state":"INIT","observed_reason":"STARTUP","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":4,"safety_pid":10182684,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":10182684,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":10182684,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":5,"safety_pid":10182684,"epoch":2671460073473,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":9109530,"action":0,"safety_pid":10182684,"epoch":2671460073473,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+END_LOG sensor
+BEGIN_LOG motion
+{"env":"qnx","event":"start","role":"motion","pid":9121819,"chid":1}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":1,"mode":0,"epoch":2667954179072,"instance":2667954179072,"command":1,"command_epoch":2667954179072,"command_session":10671816716291,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2668535538301,"expiry_ns":2668554924961,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.004000000000,"y_m":0.001000000000,"heading_rad":0.002000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":2,"mode":0,"epoch":2667954179072,"instance":2667954179072,"command":2,"command_epoch":2667954179072,"command_session":10671816716291,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2668578804413,"expiry_ns":2668597451090,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":3,"mode":0,"epoch":2667954179072,"instance":2667954179072,"command":3,"command_epoch":2667954179072,"command_session":10671816716291,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":4,"mode":0,"epoch":2667954179072,"instance":2667954179072,"command":4,"command_epoch":2667954179072,"command_session":10671816716291,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":5,"mode":0,"epoch":2667954179072,"instance":2667954179072,"command":5,"command_epoch":2667954179072,"command_session":10671816716291,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":6,"mode":0,"epoch":2667954179073,"instance":2667954179072,"command":6,"command_epoch":2667954179073,"command_session":10671816716295,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":7,"mode":0,"epoch":2667954179073,"instance":2667954179072,"command":7,"command_epoch":2667954179073,"command_session":10671816716295,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":8,"mode":3,"epoch":2667954179073,"instance":2667954179072,"command":2,"command_epoch":2667954179072,"command_session":10671816716291,"state":"VERIFIED","reason":"EPOCH","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":9,"mode":0,"epoch":2667954179073,"instance":2667954179072,"command":8,"command_epoch":2667954179073,"command_session":10671816716295,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2669023630508,"expiry_ns":2669043276093,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":10,"mode":0,"epoch":2667954179073,"instance":2667954179072,"command":9,"command_epoch":2667954179073,"command_session":10671816716295,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":11,"mode":0,"epoch":2667954179073,"instance":2667954179072,"command":10,"command_epoch":2667954179073,"command_session":10671816716295,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":12,"mode":0,"epoch":2667954179074,"instance":2667954179072,"command":11,"command_epoch":2667954179074,"command_session":10671816716299,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":13,"mode":0,"epoch":2667954179074,"instance":2667954179072,"command":12,"command_epoch":2667954179074,"command_session":10671816716299,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":14,"mode":0,"epoch":2667954179074,"instance":2667954179072,"command":13,"command_epoch":2667954179074,"command_session":10671816716299,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":15,"mode":0,"epoch":2667954179074,"instance":2667954179072,"command":14,"command_epoch":2667954179074,"command_session":10671816716299,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":16,"mode":0,"epoch":2667954179075,"instance":2667954179072,"command":15,"command_epoch":2667954179075,"command_session":10671816716303,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":17,"mode":0,"epoch":2667954179075,"instance":2667954179072,"command":16,"command_epoch":2667954179075,"command_session":10671816716303,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":18,"mode":0,"epoch":2667954179075,"instance":2667954179072,"command":17,"command_epoch":2667954179075,"command_session":10671816716303,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2669774860866,"expiry_ns":2669794363694,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":19,"mode":1,"epoch":2667954179075,"instance":2667954179072,"command":17,"command_epoch":2667954179075,"command_session":10671816716303,"state":"VERIFIED","reason":"COMMAND_ORDER","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":20,"mode":2,"epoch":2667954179075,"instance":2667954179072,"command":18,"command_epoch":2667954179075,"command_session":10671816716303,"state":"VERIFIED","reason":"EXPIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":21,"mode":0,"epoch":2667954179075,"instance":2667954179072,"command":19,"command_epoch":2667954179075,"command_session":10671816716303,"state":"HOLD_STALE","reason":"STALE","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":22,"mode":0,"epoch":2667954179076,"instance":2667954179072,"command":20,"command_epoch":2667954179076,"command_session":10671816716307,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":23,"mode":0,"epoch":2667954179076,"instance":2667954179072,"command":21,"command_epoch":2667954179076,"command_session":10671816716307,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":24,"mode":0,"epoch":2667954179076,"instance":2667954179072,"command":22,"command_epoch":2667954179076,"command_session":10671816716307,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2671058548394,"expiry_ns":2671077241678,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":9134108,"tick":25,"mode":2,"epoch":2667954179076,"instance":2667954179072,"command":23,"command_epoch":2667954179076,"command_session":10671816716307,"state":"HOLD_STALE","reason":"STALE","error":260,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":0,"tick":26,"mode":2,"epoch":2667954179076,"instance":2667954179072,"command":24,"command_epoch":2667954179076,"command_session":10671816716307,"state":"HOLD_STALE","reason":"STALE","error":3,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":0,"tick":27,"mode":2,"epoch":2667954179076,"instance":2667954179072,"command":25,"command_epoch":2667954179076,"command_session":10671816716307,"state":"HOLD_STALE","reason":"STALE","error":3,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":10182684,"tick":28,"mode":3,"epoch":2671460073472,"instance":2671460073472,"command":22,"command_epoch":2667954179076,"command_session":10671816716307,"state":"INIT","reason":"EPOCH","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":10182684,"tick":29,"mode":0,"epoch":2671460073472,"instance":2671460073472,"command":26,"command_epoch":2671460073472,"command_session":10685840293891,"state":"INIT","reason":"STARTUP","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":10182684,"tick":30,"mode":0,"epoch":2671460073473,"instance":2671460073472,"command":27,"command_epoch":2671460073473,"command_session":10685840293895,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":10182684,"tick":31,"mode":0,"epoch":2671460073473,"instance":2671460073472,"command":28,"command_epoch":2671460073473,"command_session":10685840293895,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":9121819,"client_pid":9109530,"safety_pid":10182684,"tick":32,"mode":0,"epoch":2671460073473,"instance":2671460073472,"command":29,"command_epoch":2671460073473,"command_session":10685840293895,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2672940918780,"expiry_ns":2672960176503,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.023969560303,"y_m":0.006119888801,"heading_rad":0.012000000000}
+END_LOG motion
+BEGIN_LOG restart
+{"env":"qnx","event":"start","role":"safety","pid":10182684,"chid":1}
+{"env":"qnx","event":"authorization","pid":10182684,"client_pid":9121819,"instance":2671460073472,"epoch":2671460073472,"state":"INIT","reason":"EPOCH","allow":0,"command":22,"command_epoch":2667954179076,"command_session":10671816716307,"now_ns":2672661520515,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073472,"state":"INIT","reason":"STARTUP","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672719334352,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":10182684,"client_pid":9121819,"instance":2671460073472,"epoch":2671460073472,"state":"INIT","reason":"STARTUP","allow":0,"command":26,"command_epoch":2671460073472,"command_session":10685840293891,"now_ns":2672721529527,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672786945604,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672826070335,"expiry_ns":2672846070335,"age_ns":87730,"recovery":1,"hypothesis":3,"ab_m":0.000900560,"ac_m":0.000246806,"bc_m":0.001126055,"ab_limit_m":0.035035092}
+{"env":"qnx","event":"authorization","pid":10182684,"client_pid":9121819,"instance":2671460073472,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":27,"command_epoch":2671460073473,"command_session":10685840293895,"now_ns":2672826362359,"expiry_ns":0,"age_ns":379754,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672855049541,"expiry_ns":2672875049541,"age_ns":237121,"recovery":2,"hypothesis":3,"ab_m":0.002212292,"ac_m":0.002489136,"bc_m":0.003145873,"ab_limit_m":0.035094848}
+{"env":"qnx","event":"authorization","pid":10182684,"client_pid":9121819,"instance":2671460073472,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":28,"command_epoch":2671460073473,"command_session":10685840293895,"now_ns":2672855801541,"expiry_ns":0,"age_ns":989121,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073473,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672893832007,"expiry_ns":2672913832007,"age_ns":366605,"recovery":2,"hypothesis":3,"ab_m":0.001845192,"ac_m":0.002764298,"bc_m":0.003652670,"ab_limit_m":0.035146642}
+{"env":"qnx","event":"finish","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073473,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672894350059,"expiry_ns":2672913832007,"age_ns":884657,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10182684,"client_pid":9109530,"instance":2671460073472,"epoch":2671460073473,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2672940176503,"expiry_ns":2672960176503,"age_ns":338448,"recovery":2,"hypothesis":3,"ab_m":0.000660308,"ac_m":0.000819797,"bc_m":0.001273852,"ab_limit_m":0.035135379}
+{"env":"qnx","event":"authorization","pid":10182684,"client_pid":9121819,"instance":2671460073472,"epoch":2671460073473,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":29,"command_epoch":2671460073473,"command_session":10685840293895,"now_ns":2672940828330,"expiry_ns":2672960176503,"age_ns":986886,"recovery":2,"hypothesis":3}
+END_LOG restart
+END_RUN repeat-a
+BEGIN_RUN repeat-b
+$ ../framelock_sensor_sim 731 0
+$ ../framelock_motion_sim 10547226
+$ ../framelock_safety 10547226 10559515
+PIDS sensor=10547226 motion=10559515 safety=10571804
+$ pidin -p 10547226 -F "%a %28n %J"
+     pid name                         STATE
+10547226 ../framelock_sensor_sim      RECEIVE
+$ pidin -p 10559515 -F "%a %28n %J"
+     pid name                         STATE
+10559515 ../framelock_motion_sim      RECEIVE
+$ pidin -p 10571804 -F "%a %28n %J"
+     pid name                         STATE
+10571804 ../framelock_safety          RECEIVE
+$ ../framelock_ctl sensor
+{"env":"qnx","event":"cli","action":"sensor","pid":10547226,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":0,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":0,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl safety
+{"env":"qnx","event":"cli","action":"safety","pid":10571804,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+{"env":"qnx","event":"mark","test":"T6"}
+$ ../framelock_ctl probe short
+{"env":"qnx","event":"probe","kind":"short","errno":71,"expected":71,"passed":true}
+$ ../framelock_ctl probe version
+{"env":"qnx","event":"probe","kind":"version","errno":71,"expected":71,"passed":true}
+$ ../framelock_ctl probe length
+{"env":"qnx","event":"probe","kind":"length","errno":71,"expected":71,"passed":true}
+$ ../framelock_ctl probe bypass
+{"env":"qnx","event":"probe","kind":"bypass","errno":1,"expected":1,"passed":true}
+$ ../framelock_ctl safety
+{"env":"qnx","event":"cli","action":"safety","pid":10571804,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":0,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+{"env":"qnx","event":"mark","test":"T1"}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":1,"command_epoch":2673401291776,"expiry_ns":2673974073878,"age_ns":0,"recovery":0,"error":0,"x_m":0.004000000000,"y_m":0.001000000000,"heading_rad":0.002000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":2,"command_epoch":2673401291776,"expiry_ns":2674012698241,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291776,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"mark","test":"T2"}
+$ ../framelock_ctl fault
+{"env":"qnx","event":"cli","action":"fault","pid":10547226,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":3,"command_epoch":2673401291776,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":4,"command_epoch":2673401291776,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291776,"instance":2673401291776,"session":10693605167107,"command":5,"command_epoch":2673401291776,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291776,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"mark","test":"T3"}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":6,"command_epoch":2673401291777,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":28553153,"recovery":1,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":7,"command_epoch":2673401291777,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":10547226,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":0,"command_epoch":0,"expiry_ns":2674521408082,"age_ns":284639,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl old
+{"env":"qnx","event":"cli","action":"old","pid":10547226,"state":"VERIFIED","reason":"EPOCH","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":2,"command_epoch":2673401291776,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":8,"command_epoch":2673401291777,"expiry_ns":2674590649100,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291777,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"mark","test":"T4"}
+$ ../framelock_ctl ambiguous
+{"env":"qnx","event":"cli","action":"ambiguous","pid":10547226,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":9,"command_epoch":2673401291777,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291777,"instance":2673401291776,"session":10693605167111,"command":10,"command_epoch":2673401291777,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291777,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291778,"instance":2673401291776,"session":10693605167115,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291778,"instance":2673401291776,"session":10693605167115,"command":11,"command_epoch":2673401291778,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291778,"instance":2673401291776,"session":10693605167115,"command":12,"command_epoch":2673401291778,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":10547226,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2673401291778,"instance":2673401291776,"session":10693605167115,"command":0,"command_epoch":0,"expiry_ns":2674933661774,"age_ns":1159403,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl missing
+{"env":"qnx","event":"cli","action":"missing","pid":10547226,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291778,"instance":2673401291776,"session":10693605167115,"command":13,"command_epoch":2673401291778,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl missing
+{"env":"qnx","event":"cli","action":"missing","pid":10547226,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"epoch":2673401291778,"instance":2673401291776,"session":10693605167115,"command":14,"command_epoch":2673401291778,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291778,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":15,"command_epoch":2673401291779,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":16,"command_epoch":2673401291779,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":10547226,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":0,"command_epoch":0,"expiry_ns":2675232428450,"age_ns":679030,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+{"env":"qnx","event":"mark","test":"T7"}
+$ ../framelock_ctl duplicate
+{"env":"qnx","event":"cli","action":"duplicate","pid":10547226,"state":"VERIFIED","reason":"COMMAND_ORDER","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":17,"command_epoch":2673401291779,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl expired
+{"env":"qnx","event":"cli","action":"expired","pid":10547226,"state":"VERIFIED","reason":"EXPIRED","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":18,"command_epoch":2673401291779,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl nodata
+{"env":"qnx","event":"cli","action":"nodata","pid":10547226,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2673401291779,"instance":2673401291776,"session":10693605167119,"command":19,"command_epoch":2673401291779,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291779,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":20,"command_epoch":2673401291780,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":21,"command_epoch":2673401291780,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":10547226,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":0,"command_epoch":0,"expiry_ns":2676614150167,"age_ns":1599857,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":22,"command_epoch":2673401291780,"expiry_ns":2676652209720,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"mark","test":"T5"}
+$ kill -STOP 10571804
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":23,"command_epoch":2673401291780,"expiry_ns":0,"age_ns":0,"recovery":0,"error":260,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291780,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ kill -CONT 10571804
+$ kill -KILL 10571804
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":24,"command_epoch":2673401291780,"expiry_ns":0,"age_ns":0,"recovery":0,"error":3,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2673401291780,"instance":2673401291776,"session":10693605167123,"command":25,"command_epoch":2673401291780,"expiry_ns":0,"age_ns":0,"recovery":0,"error":3,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2673401291780,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"mark","test":"T8"}
+$ ../framelock_safety 10547226 10559515 # restart in same epoch directory
+RESTART_PID safety=11620380
+$ pidin -p 11620380 -F "%a %28n %J"
+     pid name                         STATE
+11620380 ../framelock_safety          RECEIVE
+$ ../framelock_ctl safety
+{"env":"qnx","event":"cli","action":"safety","pid":11620380,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2677043441664,"instance":2677043441664,"session":10708173766659,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl old
+{"env":"qnx","event":"cli","action":"old","pid":10547226,"state":"INIT","reason":"EPOCH","allow":0,"epoch":2677043441664,"instance":2677043441664,"session":10708173766659,"command":22,"command_epoch":2673401291780,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"INIT","reason":"STARTUP","allow":0,"epoch":2677043441664,"instance":2677043441664,"session":10708173766659,"command":26,"command_epoch":2677043441664,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2677043441664,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl begin
+{"env":"qnx","event":"cli","action":"begin","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2677043441665,"instance":2677043441664,"session":10708173766663,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2677043441665,"instance":2677043441664,"session":10708173766663,"command":27,"command_epoch":2677043441665,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"epoch":2677043441665,"instance":2677043441664,"session":10708173766663,"command":28,"command_epoch":2677043441665,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+$ ../framelock_ctl finish
+{"env":"qnx","event":"cli","action":"finish","pid":10547226,"state":"VERIFIED","reason":"RECOVERED","allow":0,"epoch":2677043441665,"instance":2677043441664,"session":10708173766663,"command":0,"command_epoch":0,"expiry_ns":2678469006697,"age_ns":698018,"recovery":2,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+$ ../framelock_ctl healthy
+{"env":"qnx","event":"cli","action":"healthy","pid":10547226,"state":"VERIFIED","reason":"CONSUMED","allow":1,"epoch":2677043441665,"instance":2677043441664,"session":10708173766663,"command":29,"command_epoch":2677043441665,"expiry_ns":2678508343831,"age_ns":0,"recovery":0,"error":0,"x_m":0.023969560303,"y_m":0.006119888801,"heading_rad":0.012000000000}
+$ ../framelock_ctl pose
+{"env":"qnx","event":"cli","action":"pose","pid":10559515,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2677043441665,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.023969560303,"y_m":0.006119888801,"heading_rad":0.012000000000}
+BEGIN_LOG safety
+{"env":"qnx","event":"start","role":"safety","pid":10571804,"chid":1}
+{"env":"qnx","event":"protocol_reject","pid":10571804,"client_pid":10723357,"bytes":4,"type":20992,"version":1,"reason":"BAD_WIRE"}
+{"env":"qnx","event":"protocol_reject","pid":10571804,"client_pid":10739741,"bytes":8,"type":20992,"version":2,"reason":"BAD_WIRE"}
+{"env":"qnx","event":"protocol_reject","pid":10571804,"client_pid":10756125,"bytes":8,"type":20992,"version":1,"reason":"BAD_WIRE"}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291776,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2673954073878,"expiry_ns":2673974073878,"age_ns":168889,"recovery":0,"hypothesis":3,"ab_m":0.000824495,"ac_m":0.000427310,"bc_m":0.001173153,"ab_limit_m":0.035067556}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291776,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":1,"command_epoch":2673401291776,"command_session":10693605167107,"now_ns":2673955413671,"expiry_ns":2673974073878,"age_ns":1505563,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291776,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2673992698241,"expiry_ns":2674012698241,"age_ns":116751,"recovery":0,"hypothesis":3,"ab_m":0.002879927,"ac_m":0.001459078,"bc_m":0.001864760,"ab_limit_m":0.035046700}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291776,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":2,"command_epoch":2673401291776,"command_session":10693605167107,"now_ns":2673993018928,"expiry_ns":2674012698241,"age_ns":434197,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"OUTLIER_HYPOTHESIS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674111826682,"expiry_ns":0,"age_ns":119245192,"recovery":0,"hypothesis":1,"ab_m":0.198082177,"ac_m":0.003335870,"bc_m":0.199947524,"ab_limit_m":0.035039100}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"command":3,"command_epoch":2673401291776,"command_session":10693605167107,"now_ns":2674114436345,"expiry_ns":0,"age_ns":121854855,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"OUTLIER_HYPOTHESIS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674153624251,"expiry_ns":0,"age_ns":161042761,"recovery":0,"hypothesis":1,"ab_m":0.202842391,"ac_m":0.003067756,"bc_m":0.200189199,"ab_limit_m":0.035591485}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"command":4,"command_epoch":2673401291776,"command_session":10693605167107,"now_ns":2674154097885,"expiry_ns":0,"age_ns":161516395,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"OUTLIER_HYPOTHESIS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674210128015,"expiry_ns":0,"age_ns":217546525,"recovery":0,"hypothesis":1,"ab_m":0.199579919,"ac_m":0.001772338,"bc_m":0.199443695,"ab_limit_m":0.035053817}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","allow":0,"command":5,"command_epoch":2673401291776,"command_session":10693605167107,"now_ns":2674212396590,"expiry_ns":0,"age_ns":219815100,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674346938553,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674383598758,"expiry_ns":2674403598758,"age_ns":87557,"recovery":1,"hypothesis":3,"ab_m":0.001498471,"ac_m":0.002227598,"bc_m":0.002583769,"ab_limit_m":0.035035023}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":6,"command_epoch":2673401291777,"command_session":10693605167111,"now_ns":2674384111869,"expiry_ns":0,"age_ns":600668,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"finish","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674412064354,"expiry_ns":0,"age_ns":28553153,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674450909518,"expiry_ns":2674470909518,"age_ns":372326,"recovery":2,"hypothesis":3,"ab_m":0.002761540,"ac_m":0.003440301,"bc_m":0.002685587,"ab_limit_m":0.035148930}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":7,"command_epoch":2673401291777,"command_session":10693605167111,"now_ns":2674452249352,"expiry_ns":0,"age_ns":1712160,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674501408082,"expiry_ns":2674521408082,"age_ns":88037,"recovery":2,"hypothesis":3,"ab_m":0.001847071,"ac_m":0.001182967,"bc_m":0.002558460,"ab_limit_m":0.035035215}
+{"env":"qnx","event":"finish","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674501604684,"expiry_ns":2674521408082,"age_ns":284639,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291777,"state":"VERIFIED","reason":"EPOCH","allow":0,"command":2,"command_epoch":2673401291776,"command_session":10693605167107,"now_ns":2674533301149,"expiry_ns":0,"age_ns":31981104,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674570649100,"expiry_ns":2674590649100,"age_ns":87889,"recovery":2,"hypothesis":3,"ab_m":0.003166877,"ac_m":0.002067682,"bc_m":0.002790230,"ab_limit_m":0.035035156}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291777,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":8,"command_epoch":2673401291777,"command_session":10693605167111,"now_ns":2674570938821,"expiry_ns":2674590649100,"age_ns":374770,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"HOLD_AMBIGUOUS","reason":"AMBIGUOUS","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674656128691,"expiry_ns":0,"age_ns":85567480,"recovery":0,"hypothesis":3,"ab_m":0.197419347,"ac_m":0.203174890,"bc_m":0.284353479,"ab_limit_m":0.035151728}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291777,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"command":9,"command_epoch":2673401291777,"command_session":10693605167111,"now_ns":2674656867344,"expiry_ns":0,"age_ns":86306133,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291777,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674694903570,"expiry_ns":0,"age_ns":124342359,"recovery":0,"hypothesis":3,"ab_m":0.002470839,"ac_m":0.003227268,"bc_m":0.003753257,"ab_limit_m":0.035542788}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291777,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","allow":0,"command":10,"command_epoch":2673401291777,"command_session":10693605167111,"now_ns":2674697031248,"expiry_ns":0,"age_ns":126470037,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674781464222,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674812345544,"expiry_ns":2674832345544,"age_ns":116868,"recovery":1,"hypothesis":3,"ab_m":0.002706369,"ac_m":0.003189471,"bc_m":0.003522314,"ab_limit_m":0.035046747}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":11,"command_epoch":2673401291778,"command_session":10693605167115,"now_ns":2674813068152,"expiry_ns":0,"age_ns":839476,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674869341379,"expiry_ns":2674889341379,"age_ns":110085,"recovery":2,"hypothesis":3,"ab_m":0.002184712,"ac_m":0.002468343,"bc_m":0.000988352,"ab_limit_m":0.035044034}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":12,"command_epoch":2673401291778,"command_session":10693605167115,"now_ns":2674870016537,"expiry_ns":0,"age_ns":785243,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674913661774,"expiry_ns":2674933661774,"age_ns":110784,"recovery":2,"hypothesis":3,"ab_m":0.001483617,"ac_m":0.001419499,"bc_m":0.001830261,"ab_limit_m":0.035044314}
+{"env":"qnx","event":"finish","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674914710393,"expiry_ns":2674933661774,"age_ns":1159403,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"HOLD_STALE","reason":"MISSING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2674958385784,"expiry_ns":0,"age_ns":44834794,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291778,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"command":13,"command_epoch":2673401291778,"command_session":10693605167115,"now_ns":2674958920287,"expiry_ns":0,"age_ns":45369297,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291778,"state":"HOLD_STALE","reason":"MISSING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675004671163,"expiry_ns":0,"age_ns":91120173,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291778,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","allow":0,"command":14,"command_epoch":2673401291778,"command_session":10693605167115,"now_ns":2675006639975,"expiry_ns":0,"age_ns":93088985,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675096751023,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675124393552,"expiry_ns":2675144393552,"age_ns":91010,"recovery":1,"hypothesis":3,"ab_m":0.001585286,"ac_m":0.000588489,"bc_m":0.001702743,"ab_limit_m":0.035036404}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":15,"command_epoch":2673401291779,"command_session":10693605167119,"now_ns":2675124699080,"expiry_ns":0,"age_ns":396538,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675173143246,"expiry_ns":2675193143246,"age_ns":96621,"recovery":2,"hypothesis":3,"ab_m":0.001340345,"ac_m":0.001051874,"bc_m":0.000894966,"ab_limit_m":0.035038648}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":16,"command_epoch":2673401291779,"command_session":10693605167119,"now_ns":2675173440063,"expiry_ns":0,"age_ns":393438,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675212428450,"expiry_ns":2675232428450,"age_ns":301117,"recovery":2,"hypothesis":3,"ab_m":0.002528839,"ac_m":0.004461500,"bc_m":0.001937425,"ab_limit_m":0.035120447}
+{"env":"qnx","event":"finish","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675212806363,"expiry_ns":2675232428450,"age_ns":679030,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675279852337,"expiry_ns":2675299852337,"age_ns":275842,"recovery":2,"hypothesis":3,"ab_m":0.003945154,"ac_m":0.004105022,"bc_m":0.000307756,"ab_limit_m":0.035110337}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291779,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":17,"command_epoch":2673401291779,"command_session":10693605167119,"now_ns":2675281360617,"expiry_ns":2675299852337,"age_ns":1780651,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291779,"state":"VERIFIED","reason":"COMMAND_ORDER","allow":0,"command":17,"command_epoch":2673401291779,"command_session":10693605167119,"now_ns":2675282010519,"expiry_ns":0,"age_ns":2434024,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291779,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2675326473189,"expiry_ns":2675346473189,"age_ns":93793,"recovery":2,"hypothesis":3,"ab_m":0.000389810,"ac_m":0.002657664,"bc_m":0.002987941,"ab_limit_m":0.035037517}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291779,"state":"VERIFIED","reason":"EXPIRED","allow":0,"command":18,"command_epoch":2673401291779,"command_session":10693605167119,"now_ns":2675326816452,"expiry_ns":0,"age_ns":437056,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291779,"state":"HOLD_STALE","reason":"STALE","allow":0,"command":19,"command_epoch":2673401291779,"command_session":10693605167119,"now_ns":2676391238959,"expiry_ns":0,"age_ns":1064859563,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2676471846598,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2676506226192,"expiry_ns":2676526226192,"age_ns":88299,"recovery":1,"hypothesis":3,"ab_m":0.000307447,"ac_m":0.002095859,"bc_m":0.002399833,"ab_limit_m":0.035035320}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":20,"command_epoch":2673401291780,"command_session":10693605167123,"now_ns":2676506719019,"expiry_ns":0,"age_ns":581126,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2676535505017,"expiry_ns":2676555505017,"age_ns":89954,"recovery":2,"hypothesis":3,"ab_m":0.003228776,"ac_m":0.001653949,"bc_m":0.002444174,"ab_limit_m":0.035035982}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":21,"command_epoch":2673401291780,"command_session":10693605167123,"now_ns":2676535796318,"expiry_ns":0,"age_ns":381255,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2676594150167,"expiry_ns":2676614150167,"age_ns":418803,"recovery":2,"hypothesis":3,"ab_m":0.004195038,"ac_m":0.000382723,"bc_m":0.003892654,"ab_limit_m":0.035167521}
+{"env":"qnx","event":"finish","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291780,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2676595331221,"expiry_ns":2676614150167,"age_ns":1599857,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":10571804,"client_pid":10547226,"instance":2673401291776,"epoch":2673401291780,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2676632209720,"expiry_ns":2676652209720,"age_ns":2001682,"recovery":2,"hypothesis":3,"ab_m":0.002211178,"ac_m":0.001287536,"bc_m":0.002720982,"ab_limit_m":0.035800673}
+{"env":"qnx","event":"authorization","pid":10571804,"client_pid":10559515,"instance":2673401291776,"epoch":2673401291780,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":22,"command_epoch":2673401291780,"command_session":10693605167123,"now_ns":2676632887975,"expiry_ns":2676652209720,"age_ns":2676567,"recovery":2,"hypothesis":3}
+END_LOG safety
+BEGIN_LOG sensor
+{"env":"qnx","event":"start","role":"sensor","pid":10547226,"chid":1}
+{"env":"qnx","event":"seed","pid":10547226,"seed":731,"period_ms":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291776,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291776,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":1,"safety_pid":10571804,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_FAULT","observed_reason":"OUTLIER_HYPOTHESIS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_FAULT","observed_reason":"OUTLIER_HYPOTHESIS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291776,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_FAULT","observed_reason":"OUTLIER_HYPOTHESIS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":4,"safety_pid":10571804,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":5,"safety_pid":10571804,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291777,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":5,"safety_pid":10571804,"epoch":2673401291777,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":8,"safety_pid":0,"epoch":2673401291777,"state":"VERIFIED","reason":"EPOCH","observed_state":"INIT","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291777,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":2,"safety_pid":10571804,"epoch":2673401291777,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_AMBIGUOUS","observed_reason":"AMBIGUOUS","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291777,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_AMBIGUOUS","observed_reason":"RECOVERY_REQUIRED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":4,"safety_pid":10571804,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291778,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":5,"safety_pid":10571804,"epoch":2673401291778,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":3,"safety_pid":10571804,"epoch":2673401291778,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_STALE","observed_reason":"MISSING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":3,"safety_pid":10571804,"epoch":2673401291778,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","observed_state":"HOLD_STALE","observed_reason":"MISSING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":4,"safety_pid":10571804,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291779,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":5,"safety_pid":10571804,"epoch":2673401291779,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":6,"safety_pid":10571804,"epoch":2673401291779,"state":"VERIFIED","reason":"COMMAND_ORDER","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":7,"safety_pid":10571804,"epoch":2673401291779,"state":"VERIFIED","reason":"EXPIRED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":9,"safety_pid":0,"epoch":2673401291779,"state":"HOLD_STALE","reason":"STALE","observed_state":"INIT","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":4,"safety_pid":10571804,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291780,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":5,"safety_pid":10571804,"epoch":2673401291780,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":10571804,"epoch":2673401291780,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":0,"epoch":2673401291780,"state":"HOLD_STALE","reason":"STALE","observed_state":"HOLD_STALE","observed_reason":"STALE","allow":0,"observe_error":260,"error":260}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":0,"epoch":2673401291780,"state":"HOLD_STALE","reason":"STALE","observed_state":"HOLD_STALE","observed_reason":"STALE","allow":0,"observe_error":3,"error":3}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":0,"epoch":2673401291780,"state":"HOLD_STALE","reason":"STALE","observed_state":"HOLD_STALE","observed_reason":"STALE","allow":0,"observe_error":3,"error":3}
+{"env":"qnx","event":"sensor","pid":10547226,"action":8,"safety_pid":0,"epoch":2677043441664,"state":"INIT","reason":"EPOCH","observed_state":"INIT","observed_reason":"AGREEMENT","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":11620380,"epoch":2677043441664,"state":"INIT","reason":"STARTUP","observed_state":"INIT","observed_reason":"STARTUP","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":4,"safety_pid":11620380,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":11620380,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":11620380,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","observed_state":"REVALIDATING","observed_reason":"RECOVERY_PENDING","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":5,"safety_pid":11620380,"epoch":2677043441665,"state":"VERIFIED","reason":"RECOVERED","observed_state":"VERIFIED","observed_reason":"RECOVERED","allow":0,"observe_error":0,"error":0}
+{"env":"qnx","event":"sensor","pid":10547226,"action":0,"safety_pid":11620380,"epoch":2677043441665,"state":"VERIFIED","reason":"CONSUMED","observed_state":"VERIFIED","observed_reason":"AGREEMENT","allow":1,"observe_error":0,"error":0}
+END_LOG sensor
+BEGIN_LOG motion
+{"env":"qnx","event":"start","role":"motion","pid":10559515,"chid":1}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":1,"mode":0,"epoch":2673401291776,"instance":2673401291776,"command":1,"command_epoch":2673401291776,"command_session":10693605167107,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2673955470947,"expiry_ns":2673974073878,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.004000000000,"y_m":0.001000000000,"heading_rad":0.002000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":2,"mode":0,"epoch":2673401291776,"instance":2673401291776,"command":2,"command_epoch":2673401291776,"command_session":10693605167107,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2673993070609,"expiry_ns":2674012698241,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":3,"mode":0,"epoch":2673401291776,"instance":2673401291776,"command":3,"command_epoch":2673401291776,"command_session":10693605167107,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":4,"mode":0,"epoch":2673401291776,"instance":2673401291776,"command":4,"command_epoch":2673401291776,"command_session":10693605167107,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":5,"mode":0,"epoch":2673401291776,"instance":2673401291776,"command":5,"command_epoch":2673401291776,"command_session":10693605167107,"state":"HOLD_FAULT","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":6,"mode":0,"epoch":2673401291777,"instance":2673401291776,"command":6,"command_epoch":2673401291777,"command_session":10693605167111,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":7,"mode":0,"epoch":2673401291777,"instance":2673401291776,"command":7,"command_epoch":2673401291777,"command_session":10693605167111,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":8,"mode":3,"epoch":2673401291777,"instance":2673401291776,"command":2,"command_epoch":2673401291776,"command_session":10693605167107,"state":"VERIFIED","reason":"EPOCH","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.007997992001,"y_m":0.002007997995,"heading_rad":0.004000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":9,"mode":0,"epoch":2673401291777,"instance":2673401291776,"command":8,"command_epoch":2673401291777,"command_session":10693605167111,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2674570989458,"expiry_ns":2674590649100,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":10,"mode":0,"epoch":2673401291777,"instance":2673401291776,"command":9,"command_epoch":2673401291777,"command_session":10693605167111,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":11,"mode":0,"epoch":2673401291777,"instance":2673401291776,"command":10,"command_epoch":2673401291777,"command_session":10693605167111,"state":"HOLD_AMBIGUOUS","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":12,"mode":0,"epoch":2673401291778,"instance":2673401291776,"command":11,"command_epoch":2673401291778,"command_session":10693605167115,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":13,"mode":0,"epoch":2673401291778,"instance":2673401291776,"command":12,"command_epoch":2673401291778,"command_session":10693605167115,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":14,"mode":0,"epoch":2673401291778,"instance":2673401291776,"command":13,"command_epoch":2673401291778,"command_session":10693605167115,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":15,"mode":0,"epoch":2673401291778,"instance":2673401291776,"command":14,"command_epoch":2673401291778,"command_session":10693605167115,"state":"HOLD_STALE","reason":"RECOVERY_REQUIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":16,"mode":0,"epoch":2673401291779,"instance":2673401291776,"command":15,"command_epoch":2673401291779,"command_session":10693605167119,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":17,"mode":0,"epoch":2673401291779,"instance":2673401291776,"command":16,"command_epoch":2673401291779,"command_session":10693605167119,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.011993960012,"y_m":0.003023989952,"heading_rad":0.006000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":18,"mode":0,"epoch":2673401291779,"instance":2673401291776,"command":17,"command_epoch":2673401291779,"command_session":10693605167119,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2675281594058,"expiry_ns":2675299852337,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":19,"mode":1,"epoch":2673401291779,"instance":2673401291776,"command":17,"command_epoch":2673401291779,"command_session":10693605167119,"state":"VERIFIED","reason":"COMMAND_ORDER","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":20,"mode":2,"epoch":2673401291779,"instance":2673401291776,"command":18,"command_epoch":2673401291779,"command_session":10693605167119,"state":"VERIFIED","reason":"EXPIRED","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":21,"mode":0,"epoch":2673401291779,"instance":2673401291776,"command":19,"command_epoch":2673401291779,"command_session":10693605167119,"state":"HOLD_STALE","reason":"STALE","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":22,"mode":0,"epoch":2673401291780,"instance":2673401291776,"command":20,"command_epoch":2673401291780,"command_session":10693605167123,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":23,"mode":0,"epoch":2673401291780,"instance":2673401291776,"command":21,"command_epoch":2673401291780,"command_session":10693605167123,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.015987888048,"y_m":0.004047971808,"heading_rad":0.008000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":24,"mode":0,"epoch":2673401291780,"instance":2673401291776,"command":22,"command_epoch":2673401291780,"command_session":10693605167123,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2676632943600,"expiry_ns":2676652209720,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":10571804,"tick":25,"mode":2,"epoch":2673401291780,"instance":2673401291776,"command":23,"command_epoch":2673401291780,"command_session":10693605167123,"state":"HOLD_STALE","reason":"STALE","error":260,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":0,"tick":26,"mode":2,"epoch":2673401291780,"instance":2673401291776,"command":24,"command_epoch":2673401291780,"command_session":10693605167123,"state":"HOLD_STALE","reason":"STALE","error":3,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":0,"tick":27,"mode":2,"epoch":2673401291780,"instance":2673401291776,"command":25,"command_epoch":2673401291780,"command_session":10693605167123,"state":"HOLD_STALE","reason":"STALE","error":3,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":11620380,"tick":28,"mode":3,"epoch":2677043441664,"instance":2677043441664,"command":22,"command_epoch":2673401291780,"command_session":10693605167123,"state":"INIT","reason":"EPOCH","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":11620380,"tick":29,"mode":0,"epoch":2677043441664,"instance":2677043441664,"command":26,"command_epoch":2677043441664,"command_session":10708173766659,"state":"INIT","reason":"STARTUP","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":11620380,"tick":30,"mode":0,"epoch":2677043441665,"instance":2677043441664,"command":27,"command_epoch":2677043441665,"command_session":10708173766663,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":11620380,"tick":31,"mode":0,"epoch":2677043441665,"instance":2677043441664,"command":28,"command_epoch":2677043441665,"command_session":10708173766663,"state":"REVALIDATING","reason":"RECOVERY_PENDING","error":0,"applied":0,"check_ns":0,"expiry_ns":0,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.019979760134,"y_m":0.005079939467,"heading_rad":0.010000000000}
+{"env":"qnx","event":"motion","pid":10559515,"client_pid":10547226,"safety_pid":11620380,"tick":32,"mode":0,"epoch":2677043441665,"instance":2677043441664,"command":29,"command_epoch":2677043441665,"command_session":10708173766663,"state":"VERIFIED","reason":"CONSUMED","error":0,"applied":1,"check_ns":2678488736569,"expiry_ns":2678508343831,"dx_m":0.004000,"dy_m":0.001000,"dtheta_rad":0.002000,"x_m":0.023969560303,"y_m":0.006119888801,"heading_rad":0.012000000000}
+END_LOG motion
+BEGIN_LOG restart
+{"env":"qnx","event":"start","role":"safety","pid":11620380,"chid":1}
+{"env":"qnx","event":"authorization","pid":11620380,"client_pid":10559515,"instance":2677043441664,"epoch":2677043441664,"state":"INIT","reason":"EPOCH","allow":0,"command":22,"command_epoch":2673401291780,"command_session":10693605167123,"now_ns":2678232394232,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441664,"state":"INIT","reason":"STARTUP","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678266252966,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"authorization","pid":11620380,"client_pid":10559515,"instance":2677043441664,"epoch":2677043441664,"state":"INIT","reason":"STARTUP","allow":0,"command":26,"command_epoch":2677043441664,"command_session":10708173766659,"now_ns":2678266503784,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"begin","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678339805525,"expiry_ns":0,"age_ns":0,"recovery":0,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678382747017,"expiry_ns":2678402747017,"age_ns":251459,"recovery":1,"hypothesis":3,"ab_m":0.000900560,"ac_m":0.000246806,"bc_m":0.001126055,"ab_limit_m":0.035100584}
+{"env":"qnx","event":"authorization","pid":11620380,"client_pid":10559515,"instance":2677043441664,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":27,"command_epoch":2677043441665,"command_session":10708173766663,"now_ns":2678383497865,"expiry_ns":0,"age_ns":1002307,"recovery":1,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678418447153,"expiry_ns":2678438447153,"age_ns":96702,"recovery":2,"hypothesis":3,"ab_m":0.002212292,"ac_m":0.002489136,"bc_m":0.003145873,"ab_limit_m":0.035038681}
+{"env":"qnx","event":"authorization","pid":11620380,"client_pid":10559515,"instance":2677043441664,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":28,"command_epoch":2677043441665,"command_session":10708173766663,"now_ns":2678419732785,"expiry_ns":0,"age_ns":1382334,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441665,"state":"REVALIDATING","reason":"RECOVERY_PENDING","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678449006697,"expiry_ns":2678469006697,"age_ns":483499,"recovery":2,"hypothesis":3,"ab_m":0.001845192,"ac_m":0.002764298,"bc_m":0.003652670,"ab_limit_m":0.035193400}
+{"env":"qnx","event":"finish","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441665,"state":"VERIFIED","reason":"RECOVERED","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678449221216,"expiry_ns":2678469006697,"age_ns":698018,"recovery":2,"hypothesis":3}
+{"env":"qnx","event":"observations","pid":11620380,"client_pid":10547226,"instance":2677043441664,"epoch":2677043441665,"state":"VERIFIED","reason":"AGREEMENT","allow":0,"command":0,"command_epoch":0,"command_session":0,"now_ns":2678488343831,"expiry_ns":2678508343831,"age_ns":104284,"recovery":2,"hypothesis":3,"ab_m":0.000660308,"ac_m":0.000819797,"bc_m":0.001273852,"ab_limit_m":0.035041714}
+{"env":"qnx","event":"authorization","pid":11620380,"client_pid":10559515,"instance":2677043441664,"epoch":2677043441665,"state":"VERIFIED","reason":"CONSUMED","allow":1,"command":29,"command_epoch":2677043441665,"command_session":10708173766663,"now_ns":2678488667089,"expiry_ns":2678508343831,"age_ns":424233,"recovery":2,"hypothesis":3}
+END_LOG restart
+END_RUN repeat-b
+guest_harness_exit=0
+ssh_exit=0
+
+> python tests/check_qnx_e2e.py build/prompt2-qnx/guest-verified.txt --jsonl evidence/prompt2-e2e.jsonl
+T1 PASS (0.0, 0.0, 0.0) -> (0.007997992001, 0.002007997995, 0.004)
+T2 PASS (0.007997992001, 0.002007997995, 0.004) -> (0.007997992001, 0.002007997995, 0.004)
+T3 PASS (0.007997992001, 0.002007997995, 0.004) -> (0.011993960012, 0.003023989952, 0.006)
+T4 PASS (0.011993960012, 0.003023989952, 0.006) -> (0.011993960012, 0.003023989952, 0.006)
+T5 PASS (0.019979760134, 0.005079939467, 0.01) -> (0.019979760134, 0.005079939467, 0.01)
+T6 PASS (0.0, 0.0, 0.0) -> (0.0, 0.0, 0.0)
+T7 PASS (0.015987888048, 0.004047971808, 0.008) -> (0.015987888048, 0.004047971808, 0.008)
+T8 PASS (0.019979760134, 0.005079939467, 0.01) -> (0.023969560303, 0.006119888801, 0.012)
+T9 PASS 32 identical logical ticks, 70 identical safety decisions, final pose (0.023969560303, 0.006119888801, 0.012)
+checker_exit=0
+
+Earlier harness run: a checksum-loop typo stopped before service startup. After correcting
+that, a complete native run held safely but failed the test matrix at recovery completion.
+The second T3 finish hit FL_STALE when invoked as a separate CLI call after the 20 ms
+decision deadline. A fresh observation set inside explicit completion fixed the integration
+without extending the deadline. The complete earlier guest run is retained locally in
+build/prompt2-qnx/guest.txt. One observed denial from that run follows.
+{"env":"qnx","event":"cli","action":"finish","pid":2355226,"state":"HOLD_STALE","reason":"STALE","allow":0,"epoch":2373456836609,"instance":2373456836608,"session":9493827346439,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":45381980,"recovery":0,"error":0,"x_m":0.000000000000,"y_m":0.000000000000,"heading_rad":0.000000000000}
+
+Supplemental periodic-mode guest smoke, before the final bracketed commit guard.
+Separate private run, launch-owned PIDs stopped after two read-only pose queries.
+$ ../framelock_sensor_sim 731 50 &
+$ ../framelock_motion_sim 8618008 &
+$ ../framelock_safety 8618008 8630297 &
+$ pidin -p 8618008 -F "%a %28n %J"
+     pid name                         STATE
+ 8618008 ../framelock_sensor_sim      RECEIVE
+$ pidin -p 8630297 -F "%a %28n %J"
+     pid name                         STATE
+ 8630297 ../framelock_motion_sim      RECEIVE
+$ pidin -p 8642586 -F "%a %28n %J"
+     pid name                         STATE
+ 8642586 ../framelock_safety          RECEIVE
+{"env":"qnx","event":"cli","action":"pose","pid":8630297,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2571220217856,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.075641168139,"y_m":0.020363626343,"heading_rad":0.038000000000}
+{"env":"qnx","event":"cli","action":"pose","pid":8630297,"state":"INIT","reason":"AGREEMENT","allow":0,"epoch":2571220217856,"instance":0,"session":0,"command":0,"command_epoch":0,"expiry_ns":0,"age_ns":0,"recovery":0,"error":0,"x_m":0.146538977828,"y_m":0.042293231419,"heading_rad":0.074000000000}
+periodic_probe_exit=0

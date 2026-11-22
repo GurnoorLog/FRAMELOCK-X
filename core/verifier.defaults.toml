@@ -1,0 +1,18 @@
+# Flat verifier configuration. The CLI requires each key exactly once.
+schema_version = 1
+recovery_sets = 2
+capture_ttl_ms = 150
+capture_window_ms = 40
+max_position_sigma_m = 0.015
+max_heading_sigma_rad = 0.03
+sigma_multiplier = 3.0
+max_speed_m_s = 0.2
+max_turn_rad_s = 0.5
+position_margin_m = 0.005
+heading_margin_rad = 0.01
+max_position_radius_m = 0.075
+max_heading_radius_rad = 0.165
+max_reference_fit_residual_m = 0.02
+max_decision_age_ms = 20
+max_coordinate_m = 100
+max_input_heading_rad = 12.566370614359172

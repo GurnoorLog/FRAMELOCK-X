@@ -1,0 +1,25 @@
+name: Portable C11 tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            sanitizers: 'OFF'
+          - os: ubuntu-24.04
+            sanitizers: 'ON'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build/host -DCMAKE_BUILD_TYPE=Debug -DFRAMELOCK_SANITIZERS=${{ matrix.sanitizers }}
+      - run: cmake --build build/host --config Debug
+      - run: ctest --test-dir build/host -C Debug --output-on-failure
