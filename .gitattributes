@@ -1,0 +1,5 @@
+# These inputs and reference outputs are verified byte for byte.
+/core/verifier.defaults.toml -text
+/sim/campaign.py -text
+/evidence/prompt3/** -text
+/dashboard/demo.jsonl -text

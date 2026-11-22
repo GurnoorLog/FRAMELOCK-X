@@ -1,0 +1,29 @@
+Test project build/prompt5/gcc
+      Start  1: se2.identity
+ 1/12 Test  #1: se2.identity .....................   Passed    0.07 sec
+      Start  2: se2.translation
+ 2/12 Test  #2: se2.translation ..................   Passed    0.01 sec
+      Start  3: se2.rotation
+ 3/12 Test  #3: se2.rotation .....................   Passed    0.01 sec
+      Start  4: se2.composition
+ 4/12 Test  #4: se2.composition ..................   Passed    0.01 sec
+      Start  5: se2.inverse
+ 5/12 Test  #5: se2.inverse ......................   Passed    0.02 sec
+      Start  6: se2.angles
+ 6/12 Test  #6: se2.angles .......................   Passed    0.01 sec
+      Start  7: se2.nonfinite
+ 7/12 Test  #7: se2.nonfinite ....................   Passed    0.01 sec
+      Start  8: se2.overflow
+ 8/12 Test  #8: se2.overflow .....................   Passed    0.01 sec
+      Start  9: se2.null_output
+ 9/12 Test  #9: se2.null_output ..................   Passed    0.01 sec
+      Start 10: verifier.core
+10/12 Test #10: verifier.core ....................   Passed    0.08 sec
+      Start 11: replay.deterministic
+11/12 Test #11: replay.deterministic .............   Passed    0.13 sec
+      Start 12: replay.malformed
+12/12 Test #12: replay.malformed .................   Passed    0.07 sec
+
+100% tests passed out of 12
+
+Total Test time (real) =   0.52 sec

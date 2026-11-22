@@ -1,60 +1,47 @@
 # FRAMELOCK-X
 
-FRAMELOCK-X checks independent spatial measurements, registration, capture freshness and uncertainty before a QNX process authorizes a **simulated** robot motion. The prototype is for the QNX Global Hackathon Robotics & Medical category. It has no physical robot or medical use.
+A QNX 8.0 robotics research prototype for the QNX Global Hackathon 2026 Robotics & Medical category. FRAMELOCK-X connects spatial integrity checks to authoritative simulated motion transactions and explicit recovery. It uses three separate native QNX processes and an optional Windows workbench.
 
-The repository includes the checked C11 SE(2) library, portable three-source verifier, deterministic replay CLI, and native QNX safety, sensor and motion processes. See the [verification status](docs/STATUS.md) for the checks run on Windows and QNX.
+## Quick start
 
-## Run the native QNX demonstration
-
-With the installed QNX SDP and the reachable QNX 8.0 x86-64 VM, build the native services and run the two-repeat guest fixture. The [setup guide](docs/QNX_SETUP.md#reproduce-the-native-ipc-tests) gives the exact PowerShell commands and SSH prerequisites. The fixture demonstrates motion, optical fault inhibition, explicit recovery, native protocol rejection, and safety process failure. The [numerical checker](tests/check_qnx_e2e.py) uses the recorded guest decisions and pose updates.
-
-## Windows host tests
-
-Use CMake 3.20+ and Visual Studio with the C++ desktop build tools and Windows SDK installed. Run these commands from the repository root in PowerShell.
+Use Python 3.11 or later. From a clone or extracted source release, start the workbench and open [localhost:8765](http://127.0.0.1:8765/).
 
 ```powershell
-cmake -S . -B build/host -A x64
-cmake --build build/host --config Release
-ctest --test-dir build/host -C Release --output-on-failure
+python dashboard/gateway.py
 ```
 
-With MinGW GCC and Ninja on PATH, use a separate build directory.
+Replay opens a measured QNX recording even when the guest is offline. The [judge quick start](docs/QUICKSTART.md) covers the Windows C11 build, licensed QNX setup, deployment, live workbench, tests and experiment reproduction.
 
-```powershell
-cmake -S . -B build/host-gcc -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release
-cmake --build build/host-gcc
-ctest --test-dir build/host-gcc --output-on-failure
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser["Spatial workspace"] -->|"localhost scenario requests"| Gateway["Windows Python gateway"]
+  Gateway -->|"pinned SSH and SHA-256-verified deployment"| CLI["QNX command-line client"]
+  subgraph VM["Isolated QNX 8.0 simulator"]
+    CLI --> Sensor["Sensor simulator"]
+    Sensor -->|"sample and registration"| Safety["Safety verifier and pose owner"]
+    Sensor -->|"propose a step"| Motion["Motion client"]
+    Motion -->|"exact transaction"| Safety
+    Safety -->|"atomic publish"| Pose["Committed simulated pose"]
+  end
 ```
 
-For MSVC AddressSanitizer, use an x64 Developer PowerShell with the MSVC ASan component installed and its runtime DLLs discoverable on PATH. Use `-DFRAMELOCK_MSVC_ASAN=ON` in a separate build directory and build the Release configuration. For GCC/Clang with both sanitizer runtimes available, `-DFRAMELOCK_SANITIZERS=ON` enables ASan and UBSan.
+- Three-source registration, age, uncertainty and pairwise spatial checks gate a step. Disagreement is reported as ambiguous when there is no basis for attributing it to one source.
+- Safety owns the committed pose. Native IPC replies confirm completed steps. If a reply is lost, the client requires the authority's snapshot before it can reconcile the outcome.
+- Recovery requires a new epoch and sessions, qualifying captures and explicit finish. The workbench presents committed, proposed and rejected poses, synchronized events, and comparison tables from frozen data.
 
-## Replay a portable fixture
+The [architecture](docs/ARCHITECTURE.md), [IPC design](docs/IPC_DESIGN.md), and [portable algorithm](docs/ALGORITHM.md) describe the implementation and its assumptions.
 
-From PowerShell after the MSVC build, run the recorded agreement, optical shift, recovery and ambiguity sequence.
+## Evidence and limits
 
-```powershell
-.\build\host\Release\framelock_replay.exe core/verifier.defaults.toml tests/fixtures/recovery.flx
-```
+The current verifier rerun on the original frozen input set reported 1,016/1,056 correct classifications, 10/270 invalid commits and 337/786 valid commands held. Geometry B scored 1,039/1,056, 9/270 and 8/786 on those same inputs. Geometry B automatically resumes after its gate clears. FRAMELOCK-X requires explicit recovery, completing 3/3 recoveries with no premature resumes under the scripted policy. All methods missed the nine common-mode fault ticks.
 
-For the Ninja build use `build\host-gcc\framelock_replay.exe`. The versioned JSON Lines contain source ages, residuals, hypotheses, state, and per-command authorization. See the [algorithm and formats](docs/ALGORITHM.md).
+Relative agreement cannot reveal a shared shift or establish which source failed. The VM tests cover simulated process failures, deadlines and recovery under observed scheduling. They do not establish physical hard real-time behavior, power-loss durability, physical-robot safety or medical certification.
 
-## QNX smoke test
+- [Evidence index](docs/EVIDENCE_INDEX.md)
+- [Final release audit](docs/FINAL_RELEASE_AUDIT.md)
+- [Devpost description draft](docs/DEVPOST_DRAFT.md)
+- [Three-minute demo storyboard](docs/DEMO_STORYBOARD.md)
 
-Provide your actual QNX SDP 8.0 installation directory. The example below uses the profile-relative path found on the development host.
-
-```powershell
-.\tools\build-qnx.cmd "$env:USERPROFILE\qnx800"
-```
-
-The script calls `qnxsdp-env.bat`, selects `gcc_ntox86_64`, and verifies the emitted ELF with the SDK's `ntox86_64-readelf`. A successful build produces `build/qnx/framelock_hello`. The [QNX setup guide](docs/QNX_SETUP.md) covers the Windows VirtualBox target and guest execution.
-
-To build the verifier self-test with the same QNX toolchain, run `.\tools\build-qnx-verifier.cmd "$env:USERPROFILE\qnx800"`. It writes `build/prompt1-qnx/verifier_tests`. Use the verified [QNX transfer procedure](docs/QNX_SETUP.md#transfer-and-run) with that executable. The [guest test transcript](evidence/prompt1-qnx.txt) records the executed case names and exit status.
-
-## Design
-
-- [Project specification](docs/PROJECT_SPEC.md) covers measurement models, observability and candidate thresholds.
-- [Architecture](docs/ARCHITECTURE.md) defines message semantics, native IPC and motion authorization.
-- [Test plan](docs/TEST_PLAN.md) defines test expectations and experimental baselines.
-- [Engineering decisions](docs/DECISIONS.md) records tools, assumptions and tradeoffs.
-
-FRAMELOCK-X source, tests and documentation use the [MIT license](LICENSE).
+Project source, documentation and included synthetic-simulator evidence are distributed under the [MIT License](LICENSE). Install the QNX SDK and obtain the guest system through the official QNX channels under the appropriate entitlement. The release package contains no QNX SDK or guest image.

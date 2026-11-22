@@ -210,11 +210,16 @@ def totals(rows):
 
 
 def windows_capture(args):
+    git_context = {"git_revision": None, "git_status": []}
+    if Path(".git").exists():
+        git_context = {
+            "git_revision": subprocess.run(["git","rev-parse","--verify","HEAD"], capture_output=True,
+                                           text=True).stdout.strip() or None,
+            "git_status": subprocess.check_output(["git","status","--short","--branch"],text=True).splitlines(),
+        }
     return {"cmake":subprocess.check_output(["cmake","--version"],text=True).splitlines()[0],
             "python":subprocess.check_output(["python","--version"],text=True).strip(),
-            "git_revision":subprocess.run(["git","rev-parse","--verify","HEAD"],capture_output=True,
-                                          text=True).stdout.strip() or None,
-            "git_status":subprocess.check_output(["git","status","--short","--branch"],text=True).splitlines(),
+            **git_context,
             "compiler":args.compiler, "cli_sha256":digest(args.cli)}
 
 

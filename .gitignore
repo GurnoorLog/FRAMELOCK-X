@@ -55,3 +55,7 @@ license-env.bat
 *.pfx
 id_rsa*
 id_ed25519*
+authorized_keys
+known_hosts*
+*.jks
+*.p7b

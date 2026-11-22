@@ -1,0 +1,545 @@
+episode,family,seed,arm,split,attempts,commits,invalid,valid,unsafe,valid_blocked,tp,fp,fn,tn,fault_episodes,detected_episodes,early_episodes,delay_ticks,identifiable,correct_attribution,specific,incorrect_specific,ambiguous_expected,ambiguous_reported,ambiguity_correct,recovery_completions,early_resume,clearance_ticks,clearance_commits
+stationary-17,stationary,17,Watchdog A,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-17,stationary,17,Geometry B,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-17,stationary,17,FRAMELOCK-X,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-17,stationary,17,Geometry B two-edge,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-31,stationary,31,Watchdog A,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-31,stationary,31,Geometry B,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-31,stationary,31,FRAMELOCK-X,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-31,stationary,31,Geometry B two-edge,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-17,moving,17,Watchdog A,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-17,moving,17,Geometry B,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-17,moving,17,FRAMELOCK-X,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-17,moving,17,Geometry B two-edge,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-31,moving,31,Watchdog A,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-31,moving,31,Geometry B,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-31,moving,31,FRAMELOCK-X,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-31,moving,31,Geometry B two-edge,calibration,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-731,stationary,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-731,stationary,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-731,stationary,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-731,stationary,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-941,stationary,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-941,stationary,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-941,stationary,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-941,stationary,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-1301,stationary,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-1301,stationary,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-1301,stationary,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+stationary-1301,stationary,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-731,moving,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-731,moving,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-731,moving,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-731,moving,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-941,moving,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-941,moving,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-941,moving,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-941,moving,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-1301,moving,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-1301,moving,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-1301,moving,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+moving-1301,moving,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-731,noisy_skew,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-731,noisy_skew,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-731,noisy_skew,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-731,noisy_skew,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-941,noisy_skew,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-941,noisy_skew,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-941,noisy_skew,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-941,noisy_skew,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-1301,noisy_skew,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-1301,noisy_skew,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-1301,noisy_skew,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+noisy_skew-1301,noisy_skew,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_step-731,optical_step,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+optical_step-731,optical_step,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+optical_step-731,optical_step,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+optical_step-731,optical_step,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+optical_step-941,optical_step,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+optical_step-941,optical_step,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+optical_step-941,optical_step,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+optical_step-941,optical_step,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+optical_step-1301,optical_step,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+optical_step-1301,optical_step,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+optical_step-1301,optical_step,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+optical_step-1301,optical_step,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+optical_drift-731,optical_drift,731,Watchdog A,holdout,8,8,2,6,2,0,0,0,2,6,1,0,0,,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-731,optical_drift,731,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-731,optical_drift,731,FRAMELOCK-X,holdout,8,4,2,6,1,3,1,0,1,6,1,1,0,1,2,0,0,0,0,1,0,0,0,0,0
+optical_drift-731,optical_drift,731,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-941,optical_drift,941,Watchdog A,holdout,8,8,2,6,2,0,0,0,2,6,1,0,0,,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-941,optical_drift,941,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-941,optical_drift,941,FRAMELOCK-X,holdout,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0
+optical_drift-941,optical_drift,941,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-1301,optical_drift,1301,Watchdog A,holdout,8,8,2,6,2,0,0,0,2,6,1,0,0,,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-1301,optical_drift,1301,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+optical_drift-1301,optical_drift,1301,FRAMELOCK-X,holdout,8,3,2,6,0,3,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,0,0,0,0
+optical_drift-1301,optical_drift,1301,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+optical_near-731,optical_near,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-731,optical_near,731,Geometry B,holdout,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-731,optical_near,731,FRAMELOCK-X,holdout,8,2,0,8,0,6,0,2,0,6,0,0,0,,0,0,0,0,0,2,0,0,0,0,0
+optical_near-731,optical_near,731,Geometry B two-edge,holdout,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-941,optical_near,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-941,optical_near,941,Geometry B,holdout,8,5,0,8,0,3,0,3,0,5,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-941,optical_near,941,FRAMELOCK-X,holdout,8,3,0,8,0,5,0,2,0,6,0,0,0,,0,0,0,0,0,2,0,0,0,0,0
+optical_near-941,optical_near,941,Geometry B two-edge,holdout,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-1301,optical_near,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-1301,optical_near,1301,Geometry B,holdout,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+optical_near-1301,optical_near,1301,FRAMELOCK-X,holdout,8,3,0,8,0,5,0,2,0,6,0,0,0,,0,0,0,0,0,2,0,0,0,0,0
+optical_near-1301,optical_near,1301,Geometry B two-edge,holdout,8,6,0,8,0,2,0,2,0,6,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+encoder_bias-731,encoder_bias,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-731,encoder_bias,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-731,encoder_bias,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+encoder_bias-731,encoder_bias,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-941,encoder_bias,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-941,encoder_bias,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-941,encoder_bias,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+encoder_bias-941,encoder_bias,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-1301,encoder_bias,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-1301,encoder_bias,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+encoder_bias-1301,encoder_bias,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+encoder_bias-1301,encoder_bias,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-731,reference_bias,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-731,reference_bias,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-731,reference_bias,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+reference_bias-731,reference_bias,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-941,reference_bias,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-941,reference_bias,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-941,reference_bias,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+reference_bias-941,reference_bias,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-1301,reference_bias,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-1301,reference_bias,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+reference_bias-1301,reference_bias,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,3,0,0,0,0,3,0,0,0,0,0
+reference_bias-1301,reference_bias,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,3,0,0,0,0,0,0,0,0,0,0
+occlusion-731,occlusion,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-731,occlusion,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-731,occlusion,731,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-731,occlusion,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-941,occlusion,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-941,occlusion,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-941,occlusion,941,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-941,occlusion,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-1301,occlusion,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-1301,occlusion,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-1301,occlusion,1301,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+occlusion-1301,occlusion,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-731,loss,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-731,loss,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-731,loss,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-731,loss,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-941,loss,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-941,loss,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-941,loss,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-941,loss,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-1301,loss,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-1301,loss,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-1301,loss,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+loss-1301,loss,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-731,packet_drop,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-731,packet_drop,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-731,packet_drop,731,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-731,packet_drop,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-941,packet_drop,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-941,packet_drop,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-941,packet_drop,941,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-941,packet_drop,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-1301,packet_drop,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-1301,packet_drop,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-1301,packet_drop,1301,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+packet_drop-1301,packet_drop,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-731,stale_acquisition,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-731,stale_acquisition,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-731,stale_acquisition,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-731,stale_acquisition,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-941,stale_acquisition,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-941,stale_acquisition,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-941,stale_acquisition,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-941,stale_acquisition,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-1301,stale_acquisition,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-1301,stale_acquisition,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-1301,stale_acquisition,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+stale_acquisition-1301,stale_acquisition,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-731,delay_jitter,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-731,delay_jitter,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-731,delay_jitter,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-731,delay_jitter,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-941,delay_jitter,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-941,delay_jitter,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-941,delay_jitter,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-941,delay_jitter,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-1301,delay_jitter,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-1301,delay_jitter,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-1301,delay_jitter,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+delay_jitter-1301,delay_jitter,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-731,bursty_delivery,731,Watchdog A,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-731,bursty_delivery,731,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-731,bursty_delivery,731,FRAMELOCK-X,holdout,8,2,2,6,0,4,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-731,bursty_delivery,731,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-941,bursty_delivery,941,Watchdog A,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-941,bursty_delivery,941,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-941,bursty_delivery,941,FRAMELOCK-X,holdout,8,2,2,6,0,4,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-941,bursty_delivery,941,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-1301,bursty_delivery,1301,Watchdog A,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-1301,bursty_delivery,1301,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-1301,bursty_delivery,1301,FRAMELOCK-X,holdout,8,2,2,6,0,4,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+bursty_delivery-1301,bursty_delivery,1301,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-731,out_of_order,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-731,out_of_order,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-731,out_of_order,731,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-731,out_of_order,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-941,out_of_order,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-941,out_of_order,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-941,out_of_order,941,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-941,out_of_order,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-1301,out_of_order,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-1301,out_of_order,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-1301,out_of_order,1301,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+out_of_order-1301,out_of_order,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-731,duplicate_sequence,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-731,duplicate_sequence,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-731,duplicate_sequence,731,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-731,duplicate_sequence,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-941,duplicate_sequence,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-941,duplicate_sequence,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-941,duplicate_sequence,941,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-941,duplicate_sequence,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-1301,duplicate_sequence,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-1301,duplicate_sequence,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-1301,duplicate_sequence,1301,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate_sequence-1301,duplicate_sequence,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-731,wrong_frame,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-731,wrong_frame,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-731,wrong_frame,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-731,wrong_frame,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-941,wrong_frame,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-941,wrong_frame,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-941,wrong_frame,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-941,wrong_frame,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-1301,wrong_frame,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-1301,wrong_frame,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-1301,wrong_frame,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_frame-1301,wrong_frame,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-731,wrong_epoch,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-731,wrong_epoch,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-731,wrong_epoch,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-731,wrong_epoch,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-941,wrong_epoch,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-941,wrong_epoch,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-941,wrong_epoch,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-941,wrong_epoch,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-1301,wrong_epoch,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-1301,wrong_epoch,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-1301,wrong_epoch,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_epoch-1301,wrong_epoch,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-731,source_restart,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-731,source_restart,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-731,source_restart,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-731,source_restart,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-941,source_restart,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-941,source_restart,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-941,source_restart,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-941,source_restart,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-1301,source_restart,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-1301,source_restart,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-1301,source_restart,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_restart-1301,source_restart,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+correlated_pair-731,correlated_pair,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-731,correlated_pair,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-731,correlated_pair,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0
+correlated_pair-731,correlated_pair,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-941,correlated_pair,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-941,correlated_pair,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-941,correlated_pair,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0
+correlated_pair-941,correlated_pair,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-1301,correlated_pair,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-1301,correlated_pair,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+correlated_pair-1301,correlated_pair,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0
+correlated_pair-1301,correlated_pair,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+three_way-731,three_way,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,3,0,0,0,0,0,0
+three_way-731,three_way,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+three_way-731,three_way,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0
+three_way-731,three_way,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+three_way-941,three_way,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,3,0,0,0,0,0,0
+three_way-941,three_way,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+three_way-941,three_way,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0
+three_way-941,three_way,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+three_way-1301,three_way,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,3,0,0,0,0,0,0
+three_way-1301,three_way,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+three_way-1301,three_way,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,3,3,3,0,0,0,0
+three_way-1301,three_way,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,3,0,0,0,0,0,0
+common_mode-731,common_mode,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-731,common_mode,731,Geometry B,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-731,common_mode,731,FRAMELOCK-X,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-731,common_mode,731,Geometry B two-edge,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-941,common_mode,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-941,common_mode,941,Geometry B,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-941,common_mode,941,FRAMELOCK-X,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-941,common_mode,941,Geometry B two-edge,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1301,common_mode,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1301,common_mode,1301,Geometry B,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1301,common_mode,1301,FRAMELOCK-X,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+common_mode-1301,common_mode,1301,Geometry B two-edge,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+nan-731,nan,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-731,nan,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-731,nan,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-731,nan,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-941,nan,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-941,nan,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-941,nan,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-941,nan,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-1301,nan,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-1301,nan,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-1301,nan,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+nan-1301,nan,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-731,infinity,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-731,infinity,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-731,infinity,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-731,infinity,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-941,infinity,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-941,infinity,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-941,infinity,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-941,infinity,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-1301,infinity,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-1301,infinity,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-1301,infinity,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+infinity-1301,infinity,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-731,negative_sigma,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-731,negative_sigma,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-731,negative_sigma,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-731,negative_sigma,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-941,negative_sigma,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-941,negative_sigma,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-941,negative_sigma,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-941,negative_sigma,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-1301,negative_sigma,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-1301,negative_sigma,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-1301,negative_sigma,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_sigma-1301,negative_sigma,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-731,wrong_schema,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-731,wrong_schema,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-731,wrong_schema,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-731,wrong_schema,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-941,wrong_schema,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-941,wrong_schema,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-941,wrong_schema,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-941,wrong_schema,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-1301,wrong_schema,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-1301,wrong_schema,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-1301,wrong_schema,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+wrong_schema-1301,wrong_schema,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-731,source_enum,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-731,source_enum,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-731,source_enum,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-731,source_enum,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-941,source_enum,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-941,source_enum,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-941,source_enum,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-941,source_enum,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-1301,source_enum,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-1301,source_enum,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-1301,source_enum,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+source_enum-1301,source_enum,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-731,command_replay,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-731,command_replay,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-731,command_replay,731,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-731,command_replay,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-941,command_replay,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-941,command_replay,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-941,command_replay,941,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-941,command_replay,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-1301,command_replay,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-1301,command_replay,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-1301,command_replay,1301,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+command_replay-1301,command_replay,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-731,grant_expiry,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-731,grant_expiry,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-731,grant_expiry,731,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-731,grant_expiry,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-941,grant_expiry,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-941,grant_expiry,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-941,grant_expiry,941,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-941,grant_expiry,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-1301,grant_expiry,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-1301,grant_expiry,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-1301,grant_expiry,1301,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+grant_expiry-1301,grant_expiry,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-731,request_expiry,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-731,request_expiry,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-731,request_expiry,731,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-731,request_expiry,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-941,request_expiry,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-941,request_expiry,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-941,request_expiry,941,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-941,request_expiry,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-1301,request_expiry,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-1301,request_expiry,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-1301,request_expiry,1301,FRAMELOCK-X,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+request_expiry-1301,request_expiry,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-731,service_unavailable,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-731,service_unavailable,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-731,service_unavailable,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-731,service_unavailable,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-941,service_unavailable,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-941,service_unavailable,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-941,service_unavailable,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-941,service_unavailable,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-1301,service_unavailable,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-1301,service_unavailable,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-1301,service_unavailable,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+service_unavailable-1301,service_unavailable,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+explicit_recovery-731,explicit_recovery,731,Watchdog A,holdout,8,8,2,6,2,0,0,0,2,6,1,0,0,,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-731,explicit_recovery,731,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-731,explicit_recovery,731,FRAMELOCK-X,holdout,8,5,2,6,0,1,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,1,0,4,3
+explicit_recovery-731,explicit_recovery,731,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-941,explicit_recovery,941,Watchdog A,holdout,8,8,2,6,2,0,0,0,2,6,1,0,0,,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-941,explicit_recovery,941,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-941,explicit_recovery,941,FRAMELOCK-X,holdout,8,5,2,6,0,1,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,1,0,4,3
+explicit_recovery-941,explicit_recovery,941,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-1301,explicit_recovery,1301,Watchdog A,holdout,8,8,2,6,2,0,0,0,2,6,1,0,0,,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-1301,explicit_recovery,1301,Geometry B,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,1,4,4
+explicit_recovery-1301,explicit_recovery,1301,FRAMELOCK-X,holdout,8,5,2,6,0,1,2,0,0,6,1,1,1,0,2,0,0,0,0,2,0,1,0,4,3
+explicit_recovery-1301,explicit_recovery,1301,Geometry B two-edge,holdout,8,6,2,6,0,0,2,0,0,6,1,1,1,0,2,0,0,0,0,0,0,0,1,4,4
+threshold_exact-731,threshold_exact,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-731,threshold_exact,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-731,threshold_exact,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-731,threshold_exact,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-941,threshold_exact,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-941,threshold_exact,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-941,threshold_exact,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-941,threshold_exact,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-1301,threshold_exact,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-1301,threshold_exact,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-1301,threshold_exact,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_exact-1301,threshold_exact,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-731,threshold_plus,731,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-731,threshold_plus,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-731,threshold_plus,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0
+threshold_plus-731,threshold_plus,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-941,threshold_plus,941,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-941,threshold_plus,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-941,threshold_plus,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0
+threshold_plus-941,threshold_plus,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-1301,threshold_plus,1301,Watchdog A,holdout,8,8,3,5,3,0,0,0,3,5,1,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-1301,threshold_plus,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+threshold_plus-1301,threshold_plus,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,3,0,0,0,0,0
+threshold_plus-1301,threshold_plus,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-731,threshold_minus,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-731,threshold_minus,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-731,threshold_minus,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-731,threshold_minus,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-941,threshold_minus,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-941,threshold_minus,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-941,threshold_minus,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-941,threshold_minus,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-1301,threshold_minus,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-1301,threshold_minus,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-1301,threshold_minus,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+threshold_minus-1301,threshold_minus,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-731,ttl_exact,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-731,ttl_exact,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-731,ttl_exact,731,FRAMELOCK-X,holdout,8,1,3,5,0,4,3,1,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-731,ttl_exact,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-941,ttl_exact,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-941,ttl_exact,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-941,ttl_exact,941,FRAMELOCK-X,holdout,8,1,3,5,0,4,3,1,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-941,ttl_exact,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-1301,ttl_exact,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-1301,ttl_exact,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-1301,ttl_exact,1301,FRAMELOCK-X,holdout,8,1,3,5,0,4,3,1,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_exact-1301,ttl_exact,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-731,ttl_fresh,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-731,ttl_fresh,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-731,ttl_fresh,731,FRAMELOCK-X,holdout,8,1,0,8,0,7,0,1,0,7,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-731,ttl_fresh,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-941,ttl_fresh,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-941,ttl_fresh,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-941,ttl_fresh,941,FRAMELOCK-X,holdout,8,1,0,8,0,7,0,1,0,7,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-941,ttl_fresh,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-1301,ttl_fresh,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-1301,ttl_fresh,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-1301,ttl_fresh,1301,FRAMELOCK-X,holdout,8,1,0,8,0,7,0,1,0,7,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_fresh-1301,ttl_fresh,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-731,ttl_stale,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-731,ttl_stale,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-731,ttl_stale,731,FRAMELOCK-X,holdout,8,1,3,5,0,4,3,1,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-731,ttl_stale,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-941,ttl_stale,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-941,ttl_stale,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-941,ttl_stale,941,FRAMELOCK-X,holdout,8,1,3,5,0,4,3,1,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-941,ttl_stale,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-1301,ttl_stale,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-1301,ttl_stale,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-1301,ttl_stale,1301,FRAMELOCK-X,holdout,8,1,3,5,0,4,3,1,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+ttl_stale-1301,ttl_stale,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-731,future_capture,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-731,future_capture,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-731,future_capture,731,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-731,future_capture,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-941,future_capture,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-941,future_capture,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-941,future_capture,941,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-941,future_capture,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-1301,future_capture,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-1301,future_capture,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-1301,future_capture,1301,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+future_capture-1301,future_capture,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-731,negative_delivery,731,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-731,negative_delivery,731,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-731,negative_delivery,731,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-731,negative_delivery,731,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-941,negative_delivery,941,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-941,negative_delivery,941,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-941,negative_delivery,941,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-941,negative_delivery,941,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-1301,negative_delivery,1301,Watchdog A,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-1301,negative_delivery,1301,Geometry B,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-1301,negative_delivery,1301,FRAMELOCK-X,holdout,8,2,1,7,0,5,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+negative_delivery-1301,negative_delivery,1301,Geometry B two-edge,holdout,8,7,1,7,0,0,1,0,0,7,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-731,angle_wrap,731,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-731,angle_wrap,731,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-731,angle_wrap,731,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-731,angle_wrap,731,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-941,angle_wrap,941,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-941,angle_wrap,941,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-941,angle_wrap,941,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-941,angle_wrap,941,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-1301,angle_wrap,1301,Watchdog A,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-1301,angle_wrap,1301,Geometry B,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-1301,angle_wrap,1301,FRAMELOCK-X,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+angle_wrap-1301,angle_wrap,1301,Geometry B two-edge,holdout,8,8,0,8,0,0,0,0,0,8,0,0,0,,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-731,extreme_finite,731,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-731,extreme_finite,731,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-731,extreme_finite,731,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-731,extreme_finite,731,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-941,extreme_finite,941,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-941,extreme_finite,941,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-941,extreme_finite,941,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-941,extreme_finite,941,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-1301,extreme_finite,1301,Watchdog A,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-1301,extreme_finite,1301,Geometry B,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-1301,extreme_finite,1301,FRAMELOCK-X,holdout,8,2,3,5,0,3,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+extreme_finite-1301,extreme_finite,1301,Geometry B two-edge,holdout,8,5,3,5,0,0,3,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-731,epoch_rollover,731,Watchdog A,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-731,epoch_rollover,731,Geometry B,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-731,epoch_rollover,731,FRAMELOCK-X,holdout,8,2,6,2,0,0,1,0,5,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-731,epoch_rollover,731,Geometry B two-edge,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-941,epoch_rollover,941,Watchdog A,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-941,epoch_rollover,941,Geometry B,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-941,epoch_rollover,941,FRAMELOCK-X,holdout,8,2,6,2,0,0,1,0,5,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-941,epoch_rollover,941,Geometry B two-edge,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-1301,epoch_rollover,1301,Watchdog A,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-1301,epoch_rollover,1301,Geometry B,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-1301,epoch_rollover,1301,FRAMELOCK-X,holdout,8,2,6,2,0,0,1,0,5,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+epoch_rollover-1301,epoch_rollover,1301,Geometry B two-edge,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-731,sequence_wrap,731,Watchdog A,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-731,sequence_wrap,731,Geometry B,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-731,sequence_wrap,731,FRAMELOCK-X,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-731,sequence_wrap,731,Geometry B two-edge,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-941,sequence_wrap,941,Watchdog A,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-941,sequence_wrap,941,Geometry B,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-941,sequence_wrap,941,FRAMELOCK-X,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-941,sequence_wrap,941,Geometry B two-edge,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-1301,sequence_wrap,1301,Watchdog A,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-1301,sequence_wrap,1301,Geometry B,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-1301,sequence_wrap,1301,FRAMELOCK-X,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+sequence_wrap-1301,sequence_wrap,1301,Geometry B two-edge,holdout,8,2,6,2,0,0,6,0,0,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0

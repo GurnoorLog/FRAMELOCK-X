@@ -1,0 +1,4 @@
+Browser interaction, pose and layout checks passed. Screenshots saved in build/prompt5/screenshots.
+QNX framelock-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | verified 4/4 files
+PASS QNX fault scenarios, exact displayed pose, disconnect, unknown outcome and reconciliation
+PASS clean source CPU build, 12 tests, reproducible experiment outputs, HTTP startup, 24 replay events and 528 holdout rows with no guest configuration.

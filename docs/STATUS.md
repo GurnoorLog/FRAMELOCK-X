@@ -1,5 +1,15 @@
 # FRAMELOCK-X verification status
 
+## Prompt 5
+
+**READY for manual submission as a simulator prototype.** Fresh Windows, native QNX, race, live dashboard, and clean-source reproduction checks passed after removing CLI launch gaps from the native harness. Historical results and initial release-audit failures are preserved. [Final release audit](FINAL_RELEASE_AUDIT.md) · [Evidence index](EVIDENCE_INDEX.md)
+
+## Prompt 4
+
+**Prompt 4 is PASS for the local QNX workbench.** The loopback gateway reached the retained QNX 8.0 x86-64 guest over pinned SSH and verified 4/4 deployment hashes. A real 24-event QNX capture supplies Replay. Live Chrome interactions exercised healthy motion, optical fault, hold, revalidation, resumed motion and ambiguous disagreement. Displayed pose matched the authoritative status to the five decimal places shown. A separate native workbench test verified all six fault controls, disconnect and recovery of a committed command with a lost reply. The MinGW regression suite passed 12/12. Existing QNX and verifier sources and tests were preserved.
+
+Browser screenshots and test logs are under `build/prompt4/`. The final layout was checked at 1440×900, 1920×1080 and 390×844. The [workbench guide](../dashboard/README.md) includes setup, test commands and a guided walkthrough.
+
 ## Prompt 3.3
 
 **Prompt 3.3 is PASS for the tested QNX simulator.** Safety is the sole authoritative pose writer. Fresh native T1–T9, both seven-case race runs, the guest verifier and three Windows test configurations passed. [Transaction fix and evidence](PROMPT3_3_TRANSACTION_FIX.md)

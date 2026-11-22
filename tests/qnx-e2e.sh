@@ -58,10 +58,11 @@ run() (
         done
     }
     recover() {
-        ctl begin
-        ctl healthy
-        ctl healthy
-        ctl finish
+        if [ "$#" -eq 0 ]; then
+            ctl begin healthy healthy finish
+        else
+            ctl begin healthy healthy finish "$@"
+        fi
     }
     printf 'BEGIN_RUN %s\n' "$1"
     printf '$ ../framelock_sensor_sim 731 0\n'
@@ -94,34 +95,17 @@ run() (
     ctl pose
 
     mark T1
-    ctl healthy
-    ctl healthy
-    ctl pose
+    ctl healthy healthy pose
 
     mark T2
-    ctl fault
-    ctl healthy
-    ctl healthy
-    ctl pose
+    ctl fault healthy healthy pose
 
     mark T3
-    ctl begin
-    ctl healthy
-    ctl finish
-    ctl healthy
-    ctl finish
-    ctl old
-    ctl healthy
-    ctl pose
+    ctl begin healthy finish healthy finish old healthy pose
 
     mark T4
-    ctl ambiguous
-    ctl healthy
-    ctl pose
-    recover
-    ctl missing
-    ctl missing
-    ctl pose
+    ctl ambiguous healthy pose
+    recover missing missing pose
     recover
 
     mark T7
@@ -130,8 +114,7 @@ run() (
     sleep 1
     ctl nodata
     ctl pose
-    recover
-    ctl healthy
+    recover healthy
 
     mark T5
     printf '$ kill -STOP %s\n' "$safety"
@@ -160,9 +143,7 @@ run() (
     ctl old
     ctl healthy
     ctl pose
-    recover
-    ctl healthy
-    ctl pose
+    recover healthy pose
 )
 
 run repeat-a

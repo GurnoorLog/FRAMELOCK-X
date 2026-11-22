@@ -1,0 +1,7 @@
+pre-request PASS (pre-exit commit 0, client outcome 1)
+crash-reply PASS (pre-exit commit 0, client outcome 2)
+stall-reply PASS (pre-exit commit 0, client outcome 2)
+post-grant PASS (pre-exit commit 1, client outcome 0)
+commit-no-reply PASS (pre-exit commit 1, client outcome 2)
+stale-acquisition PASS (pre-exit commit 0, client outcome 0)
+malformed-float PASS (pre-exit commit 0, client outcome 0)

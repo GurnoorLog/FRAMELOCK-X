@@ -103,11 +103,7 @@ trial() (
         ../framelock_ctl healthy
         printf 'POSE restart\n'
         ../framelock_ctl pose
-        ../framelock_ctl begin
-        ../framelock_ctl healthy
-        ../framelock_ctl healthy
-        ../framelock_ctl finish
-        ../framelock_ctl healthy
+        ../framelock_ctl begin healthy healthy finish healthy
         printf 'POSE recovered\n'
         ../framelock_ctl pose
         ;;

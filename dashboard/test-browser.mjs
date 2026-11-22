@@ -1,0 +1,150 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+
+const output = resolve(process.env.WORKBENCH_SCREENSHOTS || "build/prompt4/screenshots");
+const url = process.env.WORKBENCH_URL || "http://127.0.0.1:8765/";
+const chrome = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const port = 9229;
+await mkdir(output, { recursive: true });
+const browser = spawn(chrome, [
+  "--headless=new", "--disable-gpu", "--no-first-run", "--disable-background-networking",
+  "--remote-debugging-port=" + port, "--user-data-dir=" + resolve("build/prompt4/chrome-test"), "about:blank",
+], { stdio: "ignore", windowsHide: true });
+const delay = ms => new Promise(done => setTimeout(done, ms));
+async function until(check, description) {
+  for (let i=0;i<100;i++) {
+    if (await check()) return;
+    await delay(150);
+  }
+  throw Error("Timed out waiting for " + description);
+}
+let socket;
+try {
+  let target;
+  await until(async () => {
+    try {
+      const data = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+      target = data.find(item => item.type === "page");
+      return target;
+    } catch { return false; }
+  }, "browser debugger");
+  socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((accept,reject) => {
+    socket.addEventListener("open",accept,{once:true});
+    socket.addEventListener("error",reject,{once:true});
+  });
+  let id = 0;
+  const requests = new Map();
+  const pageErrors = [];
+  socket.onmessage = ({data}) => {
+    const message = JSON.parse(data);
+    if (message.method === "Runtime.exceptionThrown") pageErrors.push(message.params.exceptionDetails);
+    if (!message.id || !requests.has(message.id)) return;
+    const {resolve,reject} = requests.get(message.id);
+    requests.delete(message.id);
+    if (message.error) reject(Error(message.error.message));
+    else resolve(message.result);
+  };
+  function send(method,params={}) {
+    const key = ++id;
+    socket.send(JSON.stringify({id:key,method,params}));
+    return new Promise((resolve,reject)=>requests.set(key,{resolve,reject}));
+  }
+  async function evalPage(expression) {
+    const reply = await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
+    if (reply.exceptionDetails) throw Error(reply.exceptionDetails.exception?.description || reply.exceptionDetails.text);
+    return reply.result.value;
+  }
+  const click = selector => evalPage("document.querySelector(" + JSON.stringify(selector) + ").click()");
+  const text = selector => evalPage("document.querySelector(" + JSON.stringify(selector) + ")?.textContent");
+  async function screenshot(name,width,height,mobile=false) {
+    await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});
+    await delay(250);
+    const image = await send("Page.captureScreenshot",{format:"png"});
+    await writeFile(join(output,name+".png"),Buffer.from(image.data,"base64"));
+    assert.equal(await evalPage("document.documentElement.scrollWidth <= window.innerWidth"),true,"No horizontal overflow at "+width);
+  }
+  await send("Runtime.enable");
+  await send("Page.enable");
+  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await send("Page.navigate",{url});
+  await until(async()=> (await text("#source-label"))?.includes("Replay from QNX") &&
+    (await text("#inspection"))?.includes("unique faulty source"), "native replay at optical disagreement");
+  assert.equal(await text("#view-title"), "Spatial Workspace");
+  assert.equal(await evalPage("Boolean(document.querySelector('#map [data-proposal=rejected]'))"),true);
+  await until(async()=> (await text("#connection"))?.includes("QNX connected"), "live guest heartbeat");
+  await screenshot("workspace-1440",1440,900);
+  assert.equal(await evalPage("document.querySelector('footer').getBoundingClientRect().bottom <= innerHeight"),true);
+  assert.equal(await evalPage("document.querySelector('#inspection').scrollHeight <= document.querySelector('#inspection').clientHeight"),true,"Inspector fits 1440×900");
+  await screenshot("workspace-1920",1920,1080);
+  await screenshot("workspace-390",390,844,true);
+  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  assert.equal(await evalPage("[...document.querySelectorAll('[data-action]')].every(b=>b.disabled)"),true,"Replay cannot send scenarios");
+  const original=await text("#event-number");
+  await click("#next");
+  assert.notEqual(await text("#event-number"),original);
+  await click("#previous");
+  assert.equal(await text("#event-number"),original);
+  await evalPage("document.querySelector('#seek').value=0; document.querySelector('#seek').dispatchEvent(new Event('input'))");
+  assert.match(await text("#event-number"),/^1 \/ /);
+  assert.equal(await evalPage(`(async()=>{
+    const first=JSON.parse((await (await fetch('/api/recording')).text()).split(String.fromCharCode(10))[0]).result;
+    return [...document.querySelectorAll('.measurements strong')].every((cell,i)=>
+      cell.textContent===first[['x_m','y_m','heading_rad'][i]].toFixed(5));
+  })()`),true,"Seeking updates the inspection to the recorded pose");
+  await click("#focus-event");
+  assert.match(await text("#map-scale"),/EVENT FIT/);
+  await click("#reset-view");
+  assert.doesNotMatch(await text("#map-scale"),/EVENT FIT/);
+  await click("#play");
+  await until(async()=> !(await text("#event-number")).startsWith("1 /"),"playback advancing");
+  await click("#play");
+  await click("#zoom-in");
+  assert.match(await text("#map-scale"),/1\.3×/);
+  await click("#reset-view");
+  await click('[data-view="2"]');
+  assert.match(await text("#secondary"),/Prompt 3 v1/);
+  assert.match(await text("#secondary"),/Geometry B/);
+  await evalPage("document.querySelector('#family').value='common_mode'; document.querySelector('#family').dispatchEvent(new Event('change',{bubbles:true}))");
+  assert.match(await text("#secondary"),/9\/9/);
+  await screenshot("experiments-1440",1440,900);
+  await click('[data-view="3"]');
+  assert.match(await text("#secondary"),/Optical registration shift/);
+  await click('[data-view="4"]');
+  assert.match(await text("#secondary"),/workbench|capture|qnx/i);
+  await click('[data-view="0"]');
+  await click('[data-mode="offline"]');
+  assert.match(await text("#inspection"),/Unknown/);
+  assert.match(await text("#connection"),/QNX connected/);
+
+  if (process.argv.includes("--live")) {
+    await click('[data-mode="live"]');
+    const scenario = async (action, predicate) => {
+      const selector = '[data-action="'+action+'"]';
+      await until(()=>evalPage("!document.querySelector("+JSON.stringify(selector)+").disabled"),action+" enabled");
+      await evalPage("document.querySelector('#scenario-menu').open=true");
+      await click(selector);
+      await until(async()=>predicate(await text("#inspection")),action+" decision rendered");
+    };
+    await scenario("healthy",value=>value.includes("committed the exact proposal"));
+    await scenario("fault",value=>value.includes("unique faulty source"));
+    await scenario("begin",value=>value.includes("Revalidating"));
+    await scenario("finish",value=>value.includes("completed revalidation"));
+    await scenario("healthy",value=>value.includes("committed the exact proposal"));
+    const agreement = await evalPage(`(async()=>{
+      const data=await (await fetch('/api/live')).json();
+      const rendered=[...document.querySelectorAll('.measurements strong')].map(e=>e.textContent);
+      return data.connected && ['x_m','y_m','heading_rad'].every((key,i)=>data.status[key].toFixed(5)===rendered[i]);
+    })()`);
+    assert.equal(agreement,true,"Rendered pose matches authoritative guest status");
+    await screenshot("live-1440",1440,900);
+    await scenario("ambiguous",value=>value.includes("unique faulty source"));
+  }
+  assert.deepEqual(pageErrors,[]);
+  console.log("Browser interaction, pose and layout checks passed. Screenshots in " + output);
+} finally {
+  socket?.close();
+  browser.kill();
+}

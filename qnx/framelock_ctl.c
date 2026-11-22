@@ -29,22 +29,20 @@ static int probe(const char *kind)
     return error == expected ? 0 : 2;
 }
 
-int main(int argc, char **argv)
+static int invoke(const char *action)
 {
     const char *role = NULL;
     wire request = ipc_packet(W_STATUS, 0);
-    if (argc == 3 && strcmp(argv[1], "probe") == 0) return probe(argv[2]);
-    if (argc == 2 && strcmp(argv[1], "safety") == 0) role = "safety";
-    if (argc == 2 && strcmp(argv[1], "sensor") == 0) role = "sensor";
-    if (argc == 2 && strcmp(argv[1], "pose") == 0) {
+    if (strcmp(action, "safety") == 0) role = "safety";
+    else if (strcmp(action, "sensor") == 0) role = "sensor";
+    else if (strcmp(action, "pose") == 0) {
         role = "motion";
         request = ipc_packet(W_POSE, 0);
-    }
-    if (argc == 2) {
+    } else {
         static const char *const verbs[] = {"healthy", "fault", "ambiguous", "missing",
             "begin", "finish", "duplicate", "expired", "old", "nodata"};
         for (size_t i = 0; i < sizeof verbs / sizeof verbs[0]; ++i) {
-            if (strcmp(argv[1], verbs[i]) == 0) {
+            if (strcmp(action, verbs[i]) == 0) {
                 role = "sensor";
                 request = ipc_packet(W_CONTROL, 1);
                 request.word[0] = i;
@@ -53,8 +51,7 @@ int main(int argc, char **argv)
         }
     }
     if (role == NULL) {
-        fputs("Usage: framelock_ctl safety|sensor|pose|healthy|fault|ambiguous|missing|begin|"
-              "finish|duplicate|expired|old|nodata|probe short|version|length|bypass\n", stderr);
+        fprintf(stderr, "Unknown action: %s\n", action);
         return 2;
     }
     wire reply;
@@ -68,12 +65,26 @@ int main(int argc, char **argv)
            ",\"age_ns\":%" PRIu64 ",\"recovery\":%" PRIu64 ",\"error\":%" PRIu64
            ",\"outcome\":%" PRIu64 ",\"last_epoch\":%" PRIu64 ",\"last_session\":%" PRIu64
            ",\"last_command\":%" PRIu64 ",\"x_m\":%.12f,\"y_m\":%.12f,\"heading_rad\":%.12f}\n",
-           argv[1], reply.word[R_PID], fl_state_name((fl_state)reply.word[R_STATE]),
+           action, reply.word[R_PID], fl_state_name((fl_state)reply.word[R_STATE]),
            fl_reason_name((fl_reason)reply.word[R_REASON]), reply.word[R_ALLOW], reply.word[R_EPOCH],
            reply.word[R_INSTANCE], reply.word[R_SESSION], reply.word[R_COMMAND + A_ID],
            reply.word[R_COMMAND + A_EPOCH], reply.word[R_EXPIRY], reply.word[R_AGE],
            reply.word[R_RECOVERY], reply.word[R_ERROR], reply.word[R_OUTCOME],
            reply.word[R_LAST_EPOCH], reply.word[R_LAST_SESSION], reply.word[R_LAST_ID], pose.translation.x_m, pose.translation.y_m,
            pose.heading_rad);
+    return 0;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc == 3 && strcmp(argv[1], "probe") == 0) return probe(argv[2]);
+    if (argc < 2) {
+        fputs("Usage: framelock_ctl ACTION [ACTION ...] | probe TYPE\n", stderr);
+        return 2;
+    }
+    for (int i = 1; i < argc; ++i) {
+        const int result = invoke(argv[i]);
+        if (result != 0) return result;
+    }
     return 0;
 }

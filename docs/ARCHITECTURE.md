@@ -14,35 +14,32 @@ flowchart LR
 
 Windows builds and deploys the QNX executables over SSH/SCP. Native service messages stay inside QNX. The sensor waits for each step before sampling the next committed pose. Safety has no outbound calls to either simulator. Further details and the message schema are in [IPC_DESIGN.md](IPC_DESIGN.md).
 
-## Planned system expansion
+## Local workbench
 
 ```mermaid
 flowchart LR
-  subgraph Guest["QNX 8.0 virtual target"]
-    Sim["framelock_sensor_sim<br/>A, B, C capture and faults"]
-    Safety["framelock_safety<br/>native channel, verifier and authoritative pose"]
-    Motion["framelock_motion_sim<br/>proposal and display"]
-    Gateway["framelock_gateway<br/>telemetry and scenario requests"]
-    Sim -->|"MsgSend observations"| Safety
-    Motion -->|"MsgSend exact motion proposal"| Safety
-    Sim -->|"authoritative pose query"| Safety
-    Gateway -->|"bounded scenario requests"| Sim
-    Gateway -->|"status and revalidation requests"| Safety
-  end
   subgraph Host["Windows host"]
-    UI["Dashboard or QNX CLI observer"]
-    Eval["Replay and evaluation"]
+    Browser["Browser · Live / Replay / Offline"]
+    Gateway["Loopback Python gateway"]
+    Replay["Native JSONL recording and frozen comparison"]
+    Browser <-->|HTTP status and allowlisted scenarios| Gateway
+    Gateway --> Replay
   end
-  UI <-->|"telemetry and requests"| Gateway
-  Safety -->|"decision event log"| Eval
-  Sim -->|"separate experiment truth log"| Eval
+  subgraph Guest["Isolated QNX 8.0 guest"]
+    CLI["QNX command client"]
+    Sensor["Sensor and captured observations"]
+    Motion["Motion proposal client"]
+    Safety["Safety and authoritative pose"]
+    CLI --> Sensor
+    CLI --> Safety
+    Sensor --> Motion
+    Sensor --> Safety
+    Motion --> Safety
+  end
+  Gateway -->|Pinned SSH| CLI
 ```
 
-Solid requests inside the guest are client-to-server. The safety server owns its QNX channel via `ChannelCreate`; clients attach via `ConnectAttach`. The server uses `MsgReceive` and replies via `MsgReply`. The motion service submits proposals over synchronous IPC. Safety commits the virtual pose and then replies with the completed transaction.
-
-Use bounded send and reply waits via QNX `TimerTimeout` and monotonic timestamps. Validate actual packet length, layout, versions, enum ranges and sender association before parsing. Dispatch pulses independently of normal messages, and give each valid receive ID a bounded reply or error path. Keep safety evaluation deterministic and free of synchronous outbound calls. Bound telemetry queues, keep exporting and scenario control off the evaluation path, and discard or coalesce telemetry under load. Track drops and timeouts. Document observed priorities and privileges in the guest integration stage.
-
-Loss of contact stops new submissions. A transaction reply failure leaves the outcome unknown until an authoritative status read reconciles it. The bridge can request scenarios and revalidation. It has no motion authorization role, and the safety loop continues when the host disconnects. The fallback uses a QNX terminal and JSONL evidence. Host telemetry labels connection and replay state explicitly.
+The gateway invokes only supported simulator actions. The adapter refreshes observations while idle without submitting motion. A lost transaction reply remains unresolved until a successful authoritative status read. The portable replay uses its own virtual clock. Captured guest recordings use the guest monotonic clock.
 
 ## Preliminary wire semantics
 
