@@ -1,5 +1,7 @@
 # FRAMELOCK-X native viewer integration
 
+This report records the embedded viewer at `2fd34df`. The current default workbench and its setup are described in [Full native Rerun workbench](FULL_NATIVE_VIEWER_REPORT.md).
+
 **PASS** on `codex/real-viewer-integration`. Tested against the QNX 8.0 x86-64 simulator and the pinned Rerun 0.44.0 viewer. Main remains at `07fd70d`, the witness control branch remains at `529a317`, and the release source ZIP retained SHA-256 `D245A03C5103AB930303F8AC4E444AE3D33A6E72717F260C9937FC5E2ABBCC7F`.
 
 ## Build and run

@@ -238,15 +238,21 @@ try {
       await screenshot("witness-live-1440",1440,900);
       if (process.argv.includes("--recovery")) {
         const recovery = key => '[data-recovery-action="'+key+'"]';
+        const clickRecovery = key => until(()=>evalPage(`(() => {
+          const button=document.querySelector(${JSON.stringify(recovery(key))});
+          if (!button || button.disabled) return false;
+          button.click();
+          return true;
+        })()`),key+" ready");
         await until(()=>evalPage("!!document.querySelector("+JSON.stringify(recovery("recovery-begin"))+")"),"guided begin");
         const heldPose = await evalPage("document.querySelector('.measurements').textContent");
         const heldEpoch = await evalPage("document.querySelector('[data-recovery-action=recovery-begin]').dataset.epoch");
-        await click(recovery("recovery-begin"));
+        await clickRecovery("recovery-begin");
         await until(()=>evalPage("!!document.querySelector('[data-recovery-action=recovery-collect]')"),"new QNX epoch");
         const newEpoch = await evalPage("document.querySelector('[data-recovery-action=recovery-collect]').dataset.epoch");
         assert.equal(Number(newEpoch),Number(heldEpoch)+1);
         assert.match(await text("#recovery-inspection"),/Awaiting set/);
-        await click(recovery("recovery-collect"));
+        await clickRecovery("recovery-collect");
         await until(async()=> (await text("#recovery-inspection"))?.match(/Qualified/g)?.length===2,"two qualifying sets");
         assert.match(await text("#recovery-inspection"),/Not requested/);
         assert.equal(await evalPage("document.querySelector('.measurements').textContent"),heldPose);
@@ -261,11 +267,11 @@ try {
           return data.status.state==="REVALIDATING" && data.frames.at(-1).result.reason==="EPOCH";
         })()`);
         assert.equal(staleFinish,true,"Superseded approval cannot finish a newer epoch");
-        await click(recovery("recovery-finish"));
+        await clickRecovery("recovery-finish");
         await until(async()=> (await text("#recovery-inspection"))?.includes("Accepted by QNX"),"native finish acknowledged");
         assert.equal(await evalPage("document.querySelector('.measurements').textContent"),heldPose);
         await screenshot("recovery-finished-1440",1440,900);
-        await click(recovery("healthy"));
+        await clickRecovery("healthy");
         await until(async()=>await evalPage("document.querySelector('.measurements').textContent")!==heldPose,"separate motion committed");
         const finishIndex = await evalPage(`(async()=>{
           const body=await (await fetch("/api/live")).json();

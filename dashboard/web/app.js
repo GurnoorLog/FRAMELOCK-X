@@ -112,7 +112,7 @@ async function updateLive(action, epoch) {
   }
   if (action) notice("Running " + actions.get(action) + " on QNX…");
   renderChrome();
-  if (action && state.view === 0) renderInspection();
+  if (state.view === 0) renderInspection();
   try {
     const data = await request(action ? "/api/action/" + action : "/api/live", action ? {
       method:"POST", headers:{"X-Workbench-Token":state.token,
