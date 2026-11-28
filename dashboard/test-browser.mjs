@@ -6,11 +6,13 @@ import { join, resolve } from "node:path";
 const output = resolve(process.env.WORKBENCH_SCREENSHOTS || "build/prompt4/screenshots");
 const url = process.env.WORKBENCH_URL || "http://127.0.0.1:8765/";
 const chrome = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const port = 9229;
+const rerun = process.argv.includes("--rerun");
+const port = rerun ? 9231 : 9229;
 await mkdir(output, { recursive: true });
 const browser = spawn(chrome, [
-  "--headless=new", "--disable-gpu", "--no-first-run", "--disable-background-networking",
-  "--remote-debugging-port=" + port, "--user-data-dir=" + resolve("build/prompt4/chrome-test"), "about:blank",
+  "--headless=new", "--no-first-run", "--disable-background-networking",
+  ...(rerun ? ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--disable-gpu"]),
+  "--remote-debugging-port=" + port, "--user-data-dir=" + resolve(rerun ? "build/real-viewer/chrome" : "build/prompt4/chrome-test"), "about:blank",
 ], { stdio: "ignore", windowsHide: true });
 const delay = ms => new Promise(done => setTimeout(done, ms));
 async function until(check, description) {
@@ -38,19 +40,30 @@ try {
   let id = 0;
   const requests = new Map();
   const pageErrors = [];
+  const browserLog = [];
   socket.onmessage = ({data}) => {
     const message = JSON.parse(data);
     if (message.method === "Runtime.exceptionThrown") pageErrors.push(message.params.exceptionDetails);
+    if (message.method === "Log.entryAdded" && message.params.entry.level === "error") {
+      browserLog.push(`${message.params.entry.url}: ${message.params.entry.text}`);
+    }
     if (!message.id || !requests.has(message.id)) return;
-    const {resolve,reject} = requests.get(message.id);
+    const {resolve,reject,timer} = requests.get(message.id);
     requests.delete(message.id);
+    clearTimeout(timer);
     if (message.error) reject(Error(message.error.message));
     else resolve(message.result);
   };
   function send(method,params={}) {
     const key = ++id;
     socket.send(JSON.stringify({id:key,method,params}));
-    return new Promise((resolve,reject)=>requests.set(key,{resolve,reject}));
+    return new Promise((resolve,reject)=>{
+      const timer = setTimeout(()=>{
+        requests.delete(key);
+        reject(Error("Browser command timed out: "+method));
+      },15000);
+      requests.set(key,{resolve,reject,timer});
+    });
   }
   async function evalPage(expression) {
     const reply = await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
@@ -58,18 +71,39 @@ try {
     return reply.result.value;
   }
   const click = selector => evalPage("document.querySelector(" + JSON.stringify(selector) + ").click()");
+  async function canvasClick(selector,fractionX,bottomOffset) {
+    const rect = await evalPage(`document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect().toJSON()`);
+    const point = {x:rect.left+rect.width*fractionX,y:rect.bottom-bottomOffset};
+    await send("Input.dispatchMouseEvent",{...point,type:"mouseMoved"});
+    await send("Input.dispatchMouseEvent",{...point,type:"mousePressed",button:"left",buttons:1,clickCount:1});
+    await delay(150);
+    await send("Input.dispatchMouseEvent",{...point,type:"mouseReleased",button:"left",clickCount:1});
+  }
   const text = selector => evalPage("document.querySelector(" + JSON.stringify(selector) + ")?.textContent");
-  async function screenshot(name,width,height,mobile=false) {
+  async function screenshot(name,width,height,mobile=false,selector) {
     await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});
     await delay(250);
-    const image = await send("Page.captureScreenshot",{format:"png"});
+    const rect = selector ? await evalPage(`document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect().toJSON()`) : null;
+    const clip = rect ? {x:rect.x,y:rect.y,width:rect.width,height:rect.height,scale:1} : undefined;
+    const image = await send("Page.captureScreenshot",{format:"png",clip});
     await writeFile(join(output,name+".png"),Buffer.from(image.data,"base64"));
     assert.equal(await evalPage("document.documentElement.scrollWidth <= window.innerWidth"),true,"No horizontal overflow at "+width);
   }
   await send("Runtime.enable");
+  if (rerun) await send("Log.enable");
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url});
+  if (rerun) {
+    const { testRerun } = await import("./test-rerun.mjs");
+    try {
+      await testRerun({evalPage,click,text,until,screenshot,canvasClick});
+    } catch (error) {
+      console.error("Rerun status:",await text(".native-status"),await text("#native-event"),
+        await text("#notice"),browserLog,pageErrors);
+      throw error;
+    }
+  } else {
   await until(async()=> (await text("#source-label"))?.includes("Replay from QNX") &&
     (await text("#inspection"))?.includes("unique faulty source"), "native replay at optical disagreement");
   assert.equal(await text("#view-title"), "Spatial Workspace");
@@ -80,13 +114,21 @@ try {
   assert.equal(await evalPage("document.querySelector('#inspection').scrollHeight <= document.querySelector('#inspection').clientHeight"),true,"Inspector fits 1440×900");
   await screenshot("workspace-1920",1920,1080);
   await screenshot("workspace-390",390,844,true);
+  await screenshot("workspace-320",320,720,true);
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   assert.equal(await evalPage("[...document.querySelectorAll('[data-action]')].every(b=>b.disabled)"),true,"Replay cannot send scenarios");
   const original=await text("#event-number");
+  const originalCursor=await evalPage("document.querySelector('.timeline-cursor').getAttribute('d')");
+  assert.match(await text("#timeline-event"),/Optical registration shift/);
+  await click('[data-inspector="inputs"] summary');
+  await until(()=>evalPage('!document.querySelector(\'[data-inspector="inputs"]\').open'),"inspector section collapsed");
   await click("#next");
   assert.notEqual(await text("#event-number"),original);
+  assert.equal(await evalPage('document.querySelector(\'[data-inspector="inputs"]\').open'),false,"Section preference survives seeking");
+  await click('[data-inspector="inputs"] summary');
   await click("#previous");
   assert.equal(await text("#event-number"),original);
+  assert.equal(await evalPage("document.querySelector('.timeline-cursor').getAttribute('d')"),originalCursor);
   await evalPage("document.querySelector('#seek').value=0; document.querySelector('#seek').dispatchEvent(new Event('input'))");
   assert.match(await text("#event-number"),/^1 \/ /);
   assert.equal(await evalPage(`(async()=>{
@@ -104,6 +146,9 @@ try {
   await click("#zoom-in");
   assert.match(await text("#map-scale"),/1\.3×/);
   await click("#reset-view");
+  await click('[data-view="1"]');
+  assert.match(await text("#view-title"),/Signals/);
+  await screenshot("signals-1440",1440,900);
   await click('[data-view="2"]');
   assert.match(await text("#secondary"),/Prompt 3 v1/);
   assert.match(await text("#secondary"),/Geometry B/);
@@ -112,11 +157,15 @@ try {
   await screenshot("experiments-1440",1440,900);
   await click('[data-view="3"]');
   assert.match(await text("#secondary"),/Optical registration shift/);
+  await screenshot("events-1440",1440,900);
   await click('[data-view="4"]');
   assert.match(await text("#secondary"),/workbench|capture|qnx/i);
   await click('[data-view="0"]');
   await click('[data-mode="offline"]');
   assert.match(await text("#inspection"),/Unknown/);
+  assert.match(await text("#source-label"),/Offline/);
+  assert.equal(await evalPage("document.querySelector('#seek').disabled"),true);
+  await screenshot("offline-1440",1440,900);
   assert.match(await text("#connection"),/QNX connected/);
 
   if (process.argv.includes("--witness")) {
@@ -252,6 +301,7 @@ try {
       if (process.argv.includes("--recovery")) assert.match(await text("#recovery-inspection"),/Authority unavailable/);
       assert.equal(await evalPage("document.querySelector('[data-action=healthy]').disabled"),true);
     }
+  }
   }
   assert.deepEqual(pageErrors,[]);
   console.log("Browser interaction, pose and layout checks passed. Screenshots in " + output);

@@ -13,9 +13,11 @@ import shlex
 import subprocess
 from threading import Lock
 import tomllib
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "dashboard/web"
+VIEWER = ROOT / "build/real-viewer/web"
 CONFIG = tomllib.loads((ROOT / "core/verifier.defaults.toml").read_text())
 FILES = ("workbench_sensor", "framelock_motion_sim", "framelock_safety", "framelock_ctl")
 ACTIONS = {
@@ -215,10 +217,18 @@ class Workbench:
     def __init__(self, guest):
         self.guest = guest
         self.frames = deque(maxlen=400)
+        self.frame_sequence = 0
+        self.first_capture_ns = None
         self.lock = Lock()
         self.token = secrets.token_urlsafe(24)
         self.registration = None
         self.reconcile_pending = False
+
+    def append_frame(self, frame):
+        self.frames.append(frame)
+        self.frame_sequence += 1
+        if self.first_capture_ns is None and type(frame.get("time_ns")) is int:
+            self.first_capture_ns = frame["time_ns"]
 
     def live(self, action=None, epoch=None):
         with self.lock:
@@ -232,11 +242,13 @@ class Workbench:
                     submitted = True
                     frame = make_frame(self.guest.action(action, epoch), action, self.registration or [0, 0, 0], previous)
                     self.registration = frame["registration"]
-                    self.frames.append(frame)
+                    self.append_frame(frame)
                     if frame["result"].get("outcome") == 2:
                         self.reconcile_pending = True
                         return self.snapshot(False, None, "Transaction outcome unresolved. Read the authority to reconcile.")
                 status = self.guest.status()
+                if self.reconcile_pending and status.get("outcome")==0:
+                    self.append_frame(make_frame([status], "reconcile", self.registration or [0,0,0], None))
                 message = ("Authoritative pose and last committed identity refreshed."
                            if self.reconcile_pending else "")
                 self.reconcile_pending = False
@@ -250,22 +262,34 @@ class Workbench:
     def snapshot(self, connected, status, message):
         return {"connected": connected, "status": status, "message": message,
                 "session": self.guest.session.read_text(encoding="ascii").strip().split("/")[-1]
-                if self.guest.session.is_file() else None, "frames": list(self.frames)}
+                if self.guest.session.is_file() else None, "frames": list(self.frames),
+                "frame_sequence": self.frame_sequence}
 
 
-def serve(app, port):
+def serve(app, port, native_viewer=False):
+    if native_viewer:
+        from rerun_adapter import encode, parse_recording
+        if not (VIEWER/"viewer.js").is_file():
+            raise RuntimeError("Run npm ci and npm run build in dashboard/viewer first.")
+        live_id = uuid4()
+
     class Handler(BaseHTTPRequestHandler):
         def valid_host(self):
             return self.headers.get("Host") == f"127.0.0.1:{port}"
 
-        def send(self, value, mime="application/json"):
+        def send(self, value, mime="application/json", headers=None):
             body = value if isinstance(value, bytes) else json.dumps(value, allow_nan=False).encode()
             self.send_response(200)
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'")
+            policy = "default-src 'self'; style-src 'self' 'unsafe-inline'"
+            if native_viewer:
+                policy += "; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; worker-src 'self' blob:"
+            self.send_header("Content-Security-Policy", policy)
+            for key,value in (headers or {}).items():
+                self.send_header(key,str(value))
             self.end_headers()
             self.wfile.write(body)
 
@@ -280,7 +304,37 @@ def serve(app, port):
                     name, mime = assets[self.path]
                     self.send((WEB / name).read_bytes(), mime)
                 elif self.path == "/api/config":
-                    self.send({"token": app.token})
+                    self.send({"token": app.token, "rerun": native_viewer})
+                elif native_viewer and self.path.startswith("/viewer-assets/"):
+                    name = self.path.removeprefix("/viewer-assets/")
+                    if not re.fullmatch(r"(?:assets/)?[\w.-]+\.(?:js|wasm|css)",name) or ".." in name:
+                        return self.send_error(404)
+                    mime = {".js":"text/javascript; charset=utf-8",".wasm":"application/wasm",".css":"text/css"}
+                    path = VIEWER/name
+                    self.send(path.read_bytes(),mime[path.suffix]) if path.is_file() else self.send_error(404)
+                elif native_viewer and (match:=re.fullmatch(r"/api/rerun/live\.rrd\?after=(-1|[0-9]{1,16})",self.path)):
+                    if self.headers.get("X-Workbench-Token") != app.token:
+                        return self.send_error(403)
+                    after = int(match[1])
+                    with app.lock:
+                        sequence = app.frame_sequence
+                        first = sequence-len(app.frames)
+                        start = max(first,after)
+                        frames = list(app.frames)[start-first:]
+                        zero = app.first_capture_ns
+                    recording = encode(frames,start,zero,live_id,include_blueprint=after == -1) if frames else b""
+                    self.send(recording,"application/octet-stream",{"X-Frame-Sequence":sequence})
+                elif native_viewer and self.path == "/viewer-notices":
+                    self.send((ROOT/"dashboard/viewer/THIRD_PARTY_NOTICES.md").read_bytes(),"text/plain; charset=utf-8")
+                elif native_viewer and self.path == "/viewer-source/dependency-licenses.md":
+                    self.send((VIEWER/"dependency-licenses.md").read_bytes(),"text/plain; charset=utf-8")
+                elif native_viewer and self.path in ("/viewer-source/LICENSE-APACHE","/viewer-source/LICENSE-MIT"):
+                    name = self.path.rsplit("/",1)[1]
+                    self.send((ROOT/"dashboard/viewer/upstream/rerun"/name).read_bytes(),"text/plain; charset=utf-8")
+                elif native_viewer and self.path in ("/viewer-source/Stack.tsx","/viewer-source/EmptyState.tsx",
+                                                       "/viewer-source/ToolbarIconButton.tsx","/viewer-source/LICENSE"):
+                    name = self.path.rsplit("/",1)[1]
+                    self.send((ROOT/"dashboard/viewer/upstream/foxglove"/name).read_bytes(),"text/plain; charset=utf-8")
                 elif self.path == "/api/live":
                     self.send(app.live())
                 elif self.path == "/api/experiments":
@@ -301,6 +355,16 @@ def serve(app, port):
         def do_POST(self):
             if not self.valid_host() or self.headers.get("X-Workbench-Token") != app.token:
                 return self.send_error(403)
+            if native_viewer and self.path == "/api/rerun/replay.rrd":
+                length = self.headers.get("Content-Length","")
+                if not re.fullmatch(r"[0-9]{1,8}",length) or not 0 < int(length) <= 40_000_000:
+                    return self.send_error(413)
+                try:
+                    rows = parse_recording(self.rfile.read(int(length)).decode("utf-8-sig"))
+                    self.send(encode(rows),"application/octet-stream")
+                except (TypeError,AttributeError,ValueError,OverflowError):
+                    self.send_error(400)
+                return
             action = self.path.removeprefix("/api/action/")
             if action not in ACTIONS or not self.path.startswith("/api/action/"):
                 return self.send_error(404)
@@ -327,6 +391,7 @@ def main():
     parser.add_argument("--prepare", type=Path, help="Upload and launch a fresh guest session, then exit")
     parser.add_argument("--witness", choices=("1","degenerate"), help="Require witness in a new guest session")
     parser.add_argument("--stop-session", action="store_true", help="Stop the processes owned by this session")
+    parser.add_argument("--rerun", action="store_true", help="Enable the optional packaged native viewer")
     args = parser.parse_args()
     guest = Guest(args.key, args.ssh_port, args.session)
     if args.prepare:
@@ -334,7 +399,7 @@ def main():
     elif args.stop_session:
         guest.call('for f in safety.pid motion.pid sensor.pid; do kill "$(cat "$f")" 2>/dev/null || :; done')
     else:
-        serve(Workbench(guest), args.port)
+        serve(Workbench(guest), args.port,args.rerun)
 
 
 if __name__ == "__main__":

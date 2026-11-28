@@ -14,19 +14,25 @@ function icon(name) {
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + icons[name] + '"/></svg>';
 }
 const views = [["Spatial Workspace","map"],["Signals","wave"],["Experiments","flask"],["Event Log","list"],["Evidence","inspect"]];
-const controls = [
-  ["healthy","Healthy step"],["fault","Optical registration shift"],["stale","Stale capture"],["missing","Reference tracking loss"],
-  ["encoder","Encoder discrepancy"],["reference","Reference discrepancy"],["ambiguous","Ambiguous multi-fault"],
-  ["expired","Expired proposal"],["begin","Begin revalidation"],["finish","Finish revalidation"],["restart","Restart safety service"],
-  ["shared","Shared primary offset"],["witness-bad","Witness range bias"],["witness-correlated","Witness and encoder offset"],
-  ["witness-stale","Stale witness"],["witness-lost","Missing witness"],["witness-cal","Witness calibration mismatch"],
-];
-const actions = new Map(controls);
+const railLabels = ["Spatial","Signals","Experiments","Event Log","Evidence"];
+const scenarioGroups = {
+  "Motion and faults":[
+    ["healthy","Healthy step"],["fault","Optical registration shift"],["stale","Stale capture"],["missing","Reference tracking loss"],
+    ["encoder","Encoder discrepancy"],["reference","Reference discrepancy"],["ambiguous","Ambiguous multi-fault"],["expired","Expired proposal"],
+  ],
+  "Revalidation":[["begin","Begin revalidation"],["finish","Finish revalidation"],["restart","Restart safety service"]],
+  "Independent witness":[
+    ["shared","Shared primary offset"],["witness-bad","Witness range bias"],["witness-correlated","Witness and encoder offset"],
+    ["witness-stale","Stale witness"],["witness-lost","Missing witness"],["witness-cal","Witness calibration mismatch"],
+  ],
+};
+const actions = new Map(Object.values(scenarioGroups).flat());
 const recoveryActions = {
   "recovery-begin":"Begin revalidation", "recovery-collect":"Collect qualifying sets",
   "recovery-finish":"Request finish",
 };
 for (const [key,label] of Object.entries(recoveryActions)) actions.set(key,label);
+actions.set("reconcile","Read authoritative status");
 const palette = {pose:"#63d1bb",encoder:"#7caddf",optical:"#ba9cdd",reference:"#e3b26f",planned:"#bec9d7"};
 const layers = Object.keys(palette);
 const layerLabels = {pose:"Committed pose", encoder:"Encoder", optical:"Optical", reference:"Reference", planned:"Proposed pose"};
@@ -51,9 +57,11 @@ const state = {
   view:0, mode:"replay", index:0, replay:[], replayName:"Native scenario sequence", live:[],
   online:false, status:null, session:null, busy:false, token:null, liveMessage:"",
   timer:null, zoom:1, offset:[0,0], focus:false, surveyFit:"", rangeCircles:false, conditioning:false,
-  hidden:new Set(), experimentRows:[], witnessRows:[],
+  hidden:new Set(), inspectorOpen:new Map(), experimentRows:[], witnessRows:[],
   witnessReplay:[], experimentVersion:"archived", family:"All families", eventFilter:"All events",
 };
+let nativeViewer;
+let showNativeViewer = false;
 const escape = value => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const format = (value, digits=3) => Number.isFinite(value) ? value.toFixed(digits) : "—";
 const isPose = pose => Array.isArray(pose) && pose.length === 3 &&
@@ -66,10 +74,12 @@ const poseKnown = result => result && !result.outcome && isPose(eventPose(result
 
 document.querySelectorAll("[data-icon]").forEach(element => { element.innerHTML = icon(element.dataset.icon); });
 $("navigation").innerHTML = views.map(([name,symbol],i) =>
-  '<button data-view="' + i + '">' + icon(symbol) + escape(name) + '</button>').join("");
+  '<button data-view="' + i + '" aria-label="'+name+'" title="'+name+'">' +
+    icon(symbol) + '<span>'+railLabels[i]+'</span></button>').join("");
 $("navigation").querySelectorAll("svg").forEach(svg => svg.setAttribute("data-nav-icon",""));
-$("scenario-actions").innerHTML = controls.map(([key,name]) =>
-  '<button data-action="' + key + '">' + escape(name) + '</button>').join("");
+$("scenario-actions").innerHTML = Object.entries(scenarioGroups).map(([group,items]) =>
+  '<div class="scenario-category">'+group+'</div>'+items.map(([key,name]) =>
+    '<button data-action="' + key + '">' + escape(name) + '</button>').join("")).join("");
 
 function parseRecording(text) {
   const data = text.trim().split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
@@ -115,6 +125,7 @@ async function updateLive(action, epoch) {
     state.session = data.session;
     state.liveMessage = data.message;
     state.live = data.frames;
+    state.frameSequence = data.frame_sequence ?? 0;
     if (state.mode === "live") state.index = Math.max(0, state.live.length-1);
   } catch (error) {
     if (action && error.status === 403) {
@@ -148,9 +159,10 @@ function setMode(mode) {
 function renderChrome() {
   const mode = state.mode;
   const current = frame();
+  document.body.dataset.mode = mode;
   $("connection").classList.toggle("online", state.online);
   $("connection").innerHTML = "<i></i> QNX " + (state.online ? "connected" : "disconnected");
-  $("source-label").className = "source-label " + (mode === "live" && state.online ? "live" : mode);
+  $("source-label").className = "source-label " + (mode === "live" && !state.online ? "unavailable" : mode);
   $("source-label").innerHTML = "<i></i> " + ({live:state.online ? "Live QNX" : "Live · unavailable", replay:"Replay from QNX", offline:"Offline · no telemetry"}[mode]);
   $("session-name").textContent = mode === "live" ? state.session || "No active guest session" :
     mode === "replay" ? state.replayName : "Offline";
@@ -160,11 +172,11 @@ function renderChrome() {
     (state.online ? "Safety now: " + (state.status?.state || "—").replaceAll("_"," ") :
       current?.result?.outcome === 2 ? "Transaction outcome unknown" : "Live source unavailable") :
     mode === "replay" ? "Recorded data · " + label(current) : "No telemetry loaded";
+  $("native-event").textContent = mode === "replay" && current ? `Event ${state.index+1} / ${frames().length}` : "";
   $("modes").querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.mode === mode));
   $("navigation").querySelectorAll("button").forEach((button,i) =>
     button.setAttribute("aria-current",i === state.view ? "page" : "false"));
   $("view-title").textContent = views[state.view][0];
-  $("crumb-view").textContent = state.view === 0 ? "Workspace" : views[state.view][0];
   $("scenario-actions").querySelectorAll("button").forEach(button => {
     button.disabled = mode !== "live" || (!state.online && !(button.dataset.action === "restart" && state.session)) || !state.token || state.busy;
   });
@@ -187,6 +199,12 @@ function residual(entry, key) {
   return Number.isFinite(value) ? value * 1000 : null;
 }
 
+function inspectorGroup(id, title, body, hint) {
+  return '<details class="inspector-group" data-inspector="'+id+'" '+((state.inspectorOpen.get(id) ?? !hint) ? "open" : "")+
+    '><summary><span>'+title+'</span>'+(hint ? '<span class="inspector-hint">'+escape(hint)+'</span>' : "")+
+    icon("chevron")+'</summary><div class="inspector-content">'+body+'</div></details>';
+}
+
 function renderInspection() {
   const current = state.mode === "live" && !state.online ? null : frame();
   const liveResult = displayResult();
@@ -206,6 +224,9 @@ function renderInspection() {
   const actual = state.mode === "live" ? (state.online && poseKnown(liveResult) ? eventPose(liveResult) : null) :
     poseKnown(result) ? eventPose(result) : null;
   const identifiers = liveResult || result;
+  const tone = state.mode === "offline" ? "offline" : verdict === "Verified" ? "verified" :
+    verdict === "Unknown" ? "unknown" : verdict === "Revalidating" ? "revalidating" :
+    verdict === "Hold" ? "hold" : "idle";
   const obs = current?.observations || [];
   const pairRows = [["Encoder / optical","ab_m"],["Encoder / reference","ac_m"],["Optical / reference","bc_m"]].map(([name,key]) => {
     const value = residual(current,key);
@@ -215,24 +236,31 @@ function renderInspection() {
     return "<tr><td>" + name + '</td><td class="reading' + (limit !== null && value > limit ? " warn" : "") + '">' +
       (value === null ? "—" : format(value,2)) + '</td><td class="reading">' + format(limit,2) + (Number.isFinite(derived) ? '<sup title="Calculated from captured uncertainties and verifier configuration">∗</sup>' : "") + "</td></tr>";
   }).join("");
+  const outcome = !result ? "—" : result.outcome === 2 ? "Unknown reply" : result.outcome === 1 ?
+    "Unavailable" : result.command ? (result.allow ? "Committed" : "Held") : "—";
+  const activeGroup = document.activeElement?.closest("summary")?.parentElement?.dataset.inspector;
   $("inspection").innerHTML =
-    '<span class="decision-badge ' + (verdict === "Verified" ? "verified" : verdict === "Unknown" ? "unknown" : "") + '"><i></i>' + verdict +
+    '<section class="verdict"><h3 class="subhead">Decision status</h3><span class="decision-badge '+tone+'"><i></i>'+
+    (tone === "offline" ? "Offline · Unknown" : verdict) +
     '</span>' + (assessment === "AMBIGUOUS" ? '<span class="decision-code">AMBIGUOUS</span>' : "") +
-    '<p class="reason">' + escape(reason) + '</p><div class="subhead">Authoritative committed pose</div><div class="measurements">' +
+    '<p class="reason">' + escape(reason) + '</p></section><section class="pose-section"><h3 class="subhead">Authoritative committed pose</h3><div class="measurements">' +
     ["X · m","Y · m","Heading · rad"].map((name,i)=>'<div><span>'+name+"</span><strong>"+format(actual?.[i],5)+"</strong></div>").join("") +
-    '</div>' + renderRecovery(state.mode === "live" && !state.online ? null : liveResult) +
+    '</div></section>' + renderRecovery(state.mode === "live" && !state.online ? null : liveResult) +
     renderWitness(current?.decision?.witness, assessment) +
-    '<div class="separator"><div class="subhead">Observation inputs</div><table><tbody>' +
+    inspectorGroup("inputs","Observation inputs",'<table><tbody>' +
     ["Encoder","Optical","Reference"].map((name,i) => {
       const sample = obs.find(source => source.source === i);
       const validity = !current ? "—" : !sample ? (obs.length ? "Missing" : "—") :
         !sample.valid || !isPose(sample.pose) ? "Invalid" : sample.age_ms >= 150 ? "Stale" : "Present";
       return "<tr><td>" + name + '</td><td class="' + (validity === "Present" ? "good" : validity === "—" ? "" : "warn") + '">' +
         validity + '</td><td class="reading">' + (Number.isFinite(sample?.age_ms) ? format(sample.age_ms,2)+" ms" : "—") + "</td></tr>";
-    }).join("") + '</tbody></table></div><div class="separator"><div class="subhead">Spatial residuals</div><table><thead><tr><th>Pair</th><th>mm</th><th>Limit · mm</th></tr></thead><tbody>' +
-    pairRows + '</tbody></table></div><div class="separator">' +
-    [["Epoch",identifiers?.epoch],["Session",identifiers?.session],["Last commit",identifiers?.last_command || "—"]]
-      .map(([name,value]) => '<div class="meta-row"><span>'+name+'</span><span class="reading">'+escape(value)+'</span></div>').join("") + "</div>";
+    }).join("") + '</tbody></table>') +
+    inspectorGroup("residuals","Spatial residuals",'<table><thead><tr><th>Pair</th><th>mm</th><th>Limit · mm</th></tr></thead><tbody>' +
+      pairRows + '</tbody></table>') +
+    inspectorGroup("motion","Motion authorization",
+      [["Epoch",identifiers?.epoch],["Session",identifiers?.session],["Last commit",identifiers?.last_command || "—"]]
+        .map(([name,value]) => '<div class="meta-row"><span>'+name+'</span><span class="reading">'+escape(value)+'</span></div>').join(""),outcome);
+  if (activeGroup) $("inspection").querySelector('[data-inspector="'+activeGroup+'"] summary')?.focus({preventScroll:true});
 }
 
 function renderRecovery(authority) {
@@ -277,7 +305,7 @@ function renderRecovery(authority) {
   }
   const authorization = !authority || !state.online && live ? "Unavailable" :
     authority.state === "VERIFIED" ? "Verified · new proposal checked by QNX" : "Held · " + authority.reason;
-  return '<section class="separator" id="recovery-inspection"><div class="subhead">Explicit revalidation</div>'+
+  return '<section class="separator" id="recovery-inspection"><h3 class="subhead">Explicit revalidation</h3>'+
     [["Authority reason",authority?.reason ?? "—"],["Registration epoch",authority?.epoch ?? "—"],
       ["Witness evidence",witness ? (live ? "Last capture · " : "Recorded · ") + witness.reason : "—"],
       ["First set",progress(1)],["Second set",progress(2)],["Finish",finishStatus],
@@ -300,17 +328,18 @@ function renderWitness(witness, assessment) {
     ["Max residual / bound",Number.isFinite(maximum) ? format(1000*maximum,2)+" / "+format(1000*witness.limit_m,2)+" mm" : "—"],
     ["Transaction input",assessment?.startsWith("WITNESS_") ? "Required check blocked" : "Required position check"],
   ];
-  const residuals = Number.isFinite(maximum) ? '<details class="witness-ranges"><summary>Landmark residuals</summary>'+
+  const residuals = Number.isFinite(maximum) ? '<details class="witness-ranges" data-inspector="landmark-ranges" '+
+    (state.inspectorOpen.get("landmark-ranges") ? "open" : "")+'><summary>Landmark residuals'+icon("chevron")+'</summary>'+
     '<table><thead><tr><th>Landmark</th><th>Expected · mm</th><th>Measured · mm</th><th>Residual · mm</th></tr></thead><tbody>'+
     witness.expected_m.map((value,i)=>{
       const measured = witness.measured_m[i];
       return "<tr><td>"+(i+1)+"</td><td>"+format(1000*value,1)+"</td><td>"+
         format(1000*measured,1)+"</td><td>"+format(1000*(measured-value),1)+"</td></tr>";
     }).join("")+"</tbody></table></details>" : "";
-  return '<div class="separator" id="witness-inspection"><div class="subhead">Independent witness</div>'+
+  return '<section class="separator" id="witness-inspection"><h3 class="subhead">Independent witness</h3>'+
     items.map(([name,value])=>'<div class="meta-row"><span>'+escape(name)+'</span><span class="reading">'+escape(value)+'</span></div>').join("")+
     residuals+
-    '<p class="witness-note">Survey ranges constrain position. Heading is unobservable to this witness.</p></div>';
+    '<p class="witness-note">Survey ranges constrain position. Heading is unobservable to this witness.</p></section>';
 }
 
 function mapData() {
@@ -328,6 +357,12 @@ function mapData() {
 
 function mapTick(value) {
   return (Math.abs(value) < 1e-8 ? 0 : value).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+}
+
+function mapAnnotation(x, y, text, color) {
+  return '<g class="map-annotation" transform="translate('+x+' '+y+')" style="--mark:'+color+'">'+
+    '<rect width="'+(text.length*6.1+12)+'" height="19" rx="3"/>'+
+    '<text x="6" y="13">'+text+'</text></g>';
 }
 
 function conditioningCells(anchors, X, Y) {
@@ -355,6 +390,7 @@ function renderMap() {
   const svg = $("map");
   const width = Math.max(320, svg.clientWidth);
   const height = Math.max(280, svg.clientHeight);
+  const rulerWidth = 41;
   svg.setAttribute("viewBox", "0 0 " + width + " " + height);
   const {current,currentPose,history,sources} = mapData();
   const survey = current?.decision?.witness;
@@ -379,28 +415,43 @@ function renderMap() {
   const worldCenter = [0,1].map(i=>(max[i]+min[i])/2);
   const X = x=>center[0]+(x-worldCenter[0])*unit;
   const Y = y=>center[1]-(y-worldCenter[1])*unit;
-  const step = [.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2].find(value=>unit*value>=36) || 5;
+  const markLabel = (x,y,text,color,dx,dy) => {
+    if (x<rulerWidth || x>width || y<0 || y>height-23) return "";
+    const right = width-(text.length*6.1+16);
+    return mapAnnotation(Math.max(rulerWidth+4,Math.min(x+dx,right)),
+      Math.max(4,Math.min(y+dy,height-45)),text,color);
+  };
+  const originLabel = (x,y,text,style,offset,lowOffset) =>
+    x < rulerWidth+90 ?
+      '<text class="map-label grid-label '+style+'" x="'+(x+10)+'" y="'+(y+lowOffset)+'">'+text+'</text>' :
+      '<text class="map-label grid-label '+style+'" x="'+(x-10)+'" y="'+(y+offset)+'" text-anchor="end">'+text+'</text>';
+  const step = [.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500].find(value=>unit*value>=36) || 1000;
   const firstX = Math.floor((worldCenter[0]-center[0]/unit)/step)*step;
   const firstY = Math.floor((worldCenter[1]-(height-center[1])/unit)/step)*step;
   let grid = "";
+  let ruler = '<path class="map-ruler" d="M0 0H'+rulerWidth+'V'+(height-23)+'H'+width+'V'+height+'H0Z"/>';
+  for (let x=firstX; X(x)<width; x+=step/4) grid += '<path class="grid-minor" d="M'+X(x)+' 0V'+height+'"/>';
+  for (let y=firstY; Y(y)>0; y+=step/4) grid += '<path class="grid-minor" d="M0 '+Y(y)+'H'+width+'"/>';
   for (let x=firstX; X(x)<width; x+=step) {
     grid += '<path class="grid-line" d="M'+X(x)+' 0V'+height+'"/>';
-    if (X(x)>37 && X(x)<width-25) grid += '<text class="grid-label" x="'+(X(x)+3)+'" y="'+(height-14)+'">'+mapTick(x)+'</text>';
+    if (X(x)>rulerWidth+17 && X(x)<width-54) ruler += '<path class="ruler-tick" d="M'+X(x)+' '+(height-23)+'v4"/>'+
+      '<text class="grid-label" x="'+X(x)+'" y="'+(height-7)+'" text-anchor="middle">'+mapTick(x)+'</text>';
   }
   for (let y=firstY; Y(y)>0; y+=step) {
     grid += '<path class="grid-line" d="M0 '+Y(y)+'H'+width+'"/>';
-    if (Y(y)>16 && Y(y)<height-35) grid += '<text class="grid-label" x="9" y="'+(Y(y)-4)+'">'+mapTick(y)+'</text>';
+    if (Y(y)>26 && Y(y)<height-31) ruler += '<path class="ruler-tick" d="M'+(rulerWidth-4)+' '+Y(y)+'h4"/>'+
+      '<text class="grid-label" x="'+(rulerWidth-7)+'" y="'+(Y(y)+3)+'" text-anchor="end">'+mapTick(y)+'</text>';
   }
   let marks = '<path class="world-axis" d="M0 '+Y(0)+'H'+width+'M'+X(0)+' 0V'+height+'"/>' +
-    '<text class="axis-label" x="'+(width-54)+'" y="'+(Y(0)-9)+'">X [m]</text>' +
-    '<text class="axis-label" x="'+(X(0)+9)+'" y="19">Y [m]</text>' +
-    '<rect x="'+(X(0)-4)+'" y="'+(Y(0)-4)+'" width="8" height="8" fill="#13181e" stroke="#93a3b5"/>' +
-    '<text class="grid-label" x="'+(X(0)+9)+'" y="'+(Y(0)+19)+'">WORLD 0</text>';
+    '<rect x="'+(X(0)-4)+'" y="'+(Y(0)-4)+'" width="8" height="8" fill="var(--map)" stroke="#93a3b5"/>' +
+    originLabel(X(0),Y(0),"WORLD 0","",18,39);
+  ruler += '<text class="axis-label" x="6" y="15">Y [m]</text>'+
+    '<text class="axis-label" x="'+(width-38)+'" y="'+(height-7)+'">X [m]</text>';
   if (isPose(current?.registration)) {
     const [tx,ty,angle] = current.registration;
     const atOrigin = tx === 0 && ty === 0;
     marks += '<g transform="translate('+X(tx)+' '+Y(ty)+') rotate('+(-angle*180/Math.PI)+')"><path d="M0 -10v20m-10 -10h20" stroke="#987db6" opacity=".8"/></g>' +
-      '<text class="grid-label camera-label" x="'+(X(tx)+9)+'" y="'+(Y(ty)+(atOrigin ? 35 : 22))+'">CAMERA ORIGIN</text>';
+      originLabel(X(tx),Y(ty),"CAMERA ORIGIN","camera-label",atOrigin ? 35 : 22,atOrigin ? 54 : 24);
   }
   let rangeMarks = "";
   anchors.forEach(([x,y],index)=>{
@@ -413,8 +464,8 @@ function renderMap() {
     }
     if (px<6 || py<12 || px>width-6 || py>height-6) return;
     marks += '<g class="survey-anchor" transform="translate('+px+' '+py+')">'+
-      '<path d="M-5 0H5M0 -5V5" stroke="#e2e8ee"/>'+
-      '<text class="grid-label" x="9" y="-8">LANDMARK '+(index+1)+'</text></g>';
+      '<path class="landmark-mark" d="M0 -6 6 0 0 6 -6 0Z M-3 0h6m-3-3v6"/>'+
+      '<text class="map-label grid-label" x="10" y="-8">LANDMARK '+(index+1)+'</text></g>';
   });
   if (!state.hidden.has("pose") && history.length>1) {
     marks += '<polyline class="pose-path" points="'+history.map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
@@ -427,8 +478,8 @@ function renderMap() {
     marks += '<g data-proposal="'+disposition+'" transform="translate('+X(x)+' '+Y(y)+')">' +
       '<path d="M0 -15 15 0 0 15 -15 0Z" fill="none" stroke="'+color+'" stroke-dasharray="4 3"/>' +
       (disposition === "rejected" ? '<path d="m-4 -4 8 8m0-8-8 8" stroke="'+color+'"/>' : "") + "</g>" +
-      (disposition !== "proposed" ? '<text class="grid-label" style="fill:'+color+'" x="'+(X(x)+13)+'" y="'+(Y(y)-28)+'">'+
-        ({unknown:"OUTCOME UNKNOWN",unavailable:"NOT SUBMITTED",rejected:"REJECTED PROPOSAL"}[disposition])+"</text>" : "");
+      (disposition !== "proposed" ? markLabel(X(x),Y(y),
+        {unknown:"Outcome unknown",unavailable:"Not submitted",rejected:"Proposal held"}[disposition],color,14,-39) : "");
   }
   for (const source of sources) {
     const sourceName = ["encoder","optical","reference"][source.source];
@@ -442,37 +493,42 @@ function renderMap() {
     if (sourceName === "optical" && currentPose && Math.hypot(x-currentPose[0], y-currentPose[1])*unit > 34) {
       const [rx,ry] = currentPose;
       marks += '<path d="M'+X(rx)+' '+Y(ry)+'L'+px+' '+py+'" stroke="'+color+'" stroke-dasharray="4 5" opacity=".6"/>' +
-        '<text class="grid-label camera-label" text-anchor="middle" x="'+px+'" y="'+(py-21)+'">OPTICAL</text>';
+        markLabel(px,py,"Optical",color,-26,-26);
     }
   }
   if (!state.hidden.has("pose") && currentPose) {
     const [x,y,a] = currentPose;
     marks += '<g transform="translate('+X(x)+' '+Y(y)+') rotate('+(-a*180/Math.PI)+')">' +
-      '<circle r="12" fill="#19302e" stroke="'+palette.pose+'" stroke-width="1.4"/>' +
-      '<path d="M-4 -5L9 0 -4 5 -2 0Z" fill="'+palette.pose+'"/></g>' +
-      '<text class="grid-label pose-label" x="'+(X(x)+15)+'" y="'+(Y(y)-10)+'">COMMITTED</text>';
+      '<circle r="13" fill="#142824" stroke="'+palette.pose+'" stroke-width="1.4"/>' +
+      '<path d="M-5 -6L9 0 -5 6 -2 0Z" fill="'+palette.pose+'"/></g>' +
+      markLabel(X(x),Y(y),"Committed",palette.pose,17,12);
   }
   if (!currentPose) marks += '<text x="'+width/2+'" y="'+height/2+'" class="empty-label" text-anchor="middle">Authoritative pose unavailable</text>';
-  svg.innerHTML = (coverage ? conditioningCells(anchors,X,Y) : "") + grid + rangeMarks + marks;
+  svg.innerHTML = (coverage ? conditioningCells(anchors,X,Y) : "") + grid + rangeMarks + marks + ruler;
   $("map-scale").textContent = (fitPose ? "POSE · " : fitSurvey ? "SURVEY · " : fitEvent ? "EVENT FIT · " : "") +
     "GRID " + mapTick(step) + " m  ·  " + format(state.zoom,1) + "×";
   $("focus-event").setAttribute("aria-pressed", state.focus);
   $("focus-event").disabled = !eventPoints.length;
-  $("legend").innerHTML = layers.map(key => '<button data-layer="'+key+'" aria-pressed="'+!state.hidden.has(key)+
-    '"><i style="--key:'+palette[key]+'"></i>'+layerLabels[key]+"</button>").join("") +
-    (anchors.length ? '<button data-survey="landmarks" aria-pressed="'+Boolean(fitSurvey)+'">Fit landmarks</button>'+
+  $("legend").innerHTML = '<div class="layer-row"><span class="track-caption">Layers</span>'+layers.map(key =>
+    '<button data-layer="'+key+'" aria-pressed="'+!state.hidden.has(key)+
+    '"><i style="--key:'+palette[key]+'"></i>'+layerLabels[key]+"</button>").join("") + '</div>' +
+    (anchors.length ? '<div class="layer-row survey-tools"><span class="track-caption">Survey</span>'+
+      '<button data-survey="landmarks" aria-pressed="'+Boolean(fitSurvey)+'">Fit landmarks</button>'+
       '<button data-survey="pose" aria-pressed="'+Boolean(fitPose)+'" '+(currentPose ? "" : "disabled")+'>Focus pose</button>'+
       '<button data-survey="rangeCircles" aria-pressed="'+state.rangeCircles+'">Range circles</button>'+
-      '<button data-survey="conditioning" aria-pressed="'+state.conditioning+'">Conditioning</button>' : "") +
+      '<button data-survey="conditioning" aria-pressed="'+state.conditioning+'">Conditioning</button></div>' : "") +
     '<span class="legend-note">'+(coverage ? "Derived condition κ · blue 1 · amber ≥2" :
        anchors.length && state.rangeCircles ? "Dashed expected · solid measured" :
        '<span class="warn">× Rejected</span> · Rings are declared 1σ')+'</span>';
 }
 
-function timelineCoordinates(data, width) {
-  const stamped = data.every(row => Number.isFinite(row.time_ns));
-  const duration = stamped ? data.at(-1)?.time_ns-data[0]?.time_ns : 0;
-  return data.map((row,i) => 36 + (width-54)*(duration > 0 ? (row.time_ns-data[0].time_ns)/duration : i/Math.max(1,data.length-1)));
+function timelineDuration(data) {
+  return data.length > 1 && data.every(row => Number.isFinite(row.time_ns)) ?
+    Math.max(0,data.at(-1).time_ns-data[0].time_ns) : 0;
+}
+
+function timelineCoordinates(data, width, duration=timelineDuration(data)) {
+  return data.map((row,i) => 42 + (width-66)*(duration > 0 ? (row.time_ns-data[0].time_ns)/duration : i/Math.max(1,data.length-1)));
 }
 
 function renderTimeline() {
@@ -480,19 +536,30 @@ function renderTimeline() {
   const current = frame();
   const width = Math.max(210, $("timeline").clientWidth);
   $("timeline").setAttribute("viewBox", "0 0 " + width + " 145");
-  const x = timelineCoordinates(data,width);
-  const top = 12, bottom = 75;
+  const duration = timelineDuration(data);
+  const x = timelineCoordinates(data,width,duration);
+  const top = 33, bottom = 90;
   const keys = ["ab_m","ac_m","bc_m"];
   const colors = [palette.optical,palette.encoder,palette.reference];
   const maxValue = Math.max(50,...data.flatMap(row=>[...keys,"ab_limit_m"].map(key=>residual(row,key)||0)));
   const max = Math.ceil(maxValue/50)*50;
   const Y = value=>bottom-(bottom-top)*value/max;
-  let content = "";
-  for (const value of [0,max/2,max]) {
-    content += '<path class="grid-line" d="M0 '+Y(value)+'H'+width+'"/><text class="grid-label" x="6" y="'+(Y(value)-3)+'">'+value+'</text>';
+  let content = '<rect class="timeline-ruler" width="'+width+'" height="23"/>'+
+    '<rect class="timeline-motion" y="100" width="'+width+'" height="23"/>';
+  if (current) content += '<rect class="timeline-selection" x="'+(x[state.index]-4)+'" width="8" height="145"/>';
+  const ticks = Math.min(duration ? Math.max(2,Math.floor(width/125)) : Math.max(0,data.length-1),8);
+  for (let i=0;i<=(data.length ? ticks : -1);i++) {
+    const fraction = ticks ? i/ticks : 0;
+    const index = Math.round(fraction*(data.length-1));
+    const tickX = duration ? 42+(width-66)*fraction : x[index];
+    const tickLabel = duration ? format(duration*fraction/1e9,duration < 1e9 ? 2 : 1)+" s" : "#"+(index+1);
+    content += '<path class="timeline-grid" d="M'+tickX+' 19V145"/>'+
+      '<text class="time-tick" x="'+tickX+'" y="14" text-anchor="middle">'+tickLabel+'</text>';
   }
-  for (let i=1;i<=10;i++) content += '<path class="grid-line" d="M'+(i*width/11)+' 0V145"/>';
-  content += '<path class="plot-divider" d="M0 89H'+width+'M0 116H'+width+'"/>';
+  for (const value of [0,max/2,max]) {
+    content += '<path class="timeline-grid" d="M0 '+Y(value)+'H'+width+'"/><text class="grid-label" x="8" y="'+(Y(value)+3)+'">'+value+'</text>';
+  }
+  content += '<path class="plot-divider" d="M0 23H'+width+'M0 100H'+width+'M0 123H'+width+'"/>';
   for (const [series,color] of [...keys,"ab_limit_m"].map((key,i)=>[key,colors[i] || "#8b97a5"])) {
     let path = "", ongoing = false;
     data.forEach((row,i) => {
@@ -508,23 +575,26 @@ function renderTimeline() {
     const result = row.result;
     if (result.command) {
       const color = result.outcome ? "#a6b2be" : result.allow ? palette.pose : palette.reference;
-      content += '<rect x="'+(x[i]-2.5)+'" y="99" width="5" height="9" fill="'+color+'"><title>'+
+      content += '<rect x="'+(x[i]-3)+'" y="107" width="6" height="9" rx="1" fill="'+color+'"><title>'+
         (result.outcome === 2 ? "Unknown" : result.outcome === 1 ? "Unavailable" : result.allow ? "Committed" : "Held")+'</title></rect>';
     }
     if (row.action !== "healthy") {
       const color = ["begin","finish"].includes(row.action) || row.action.startsWith("recovery-") ? palette.encoder : palette.reference;
-      content += '<circle cx="'+x[i]+'" cy="130" r="3.5" fill="'+color+'"><title>'+escape(label(row))+'</title></circle>';
+      content += '<circle cx="'+x[i]+'" cy="134" r="3.5" fill="'+color+'"><title>'+escape(label(row))+'</title></circle>';
     }
   });
   if (current) {
-    content += '<path d="M'+x[state.index]+' 0V145" stroke="#d0dbe6" stroke-dasharray="3 3" opacity=".75"/>';
+    content += '<path class="timeline-cursor" d="M'+x[state.index]+' 0V145"/>'+
+      '<path class="timeline-notch" d="M'+(x[state.index]-5)+' 0h10v5l-5 5-5-5Z"/>';
   } else {
-    content += '<text x="'+width/2+'" y="55" text-anchor="middle" class="empty-label">Run a Live step or open a QNX recording</text>';
+    content += '<text x="'+width/2+'" y="66" text-anchor="middle" class="empty-label">No events on this timeline</text>';
   }
   $("timeline").innerHTML = content;
   $("seek").max = Math.max(0,data.length-1);
   $("seek").value = state.index;
   $("event-number").textContent = data.length ? (state.index+1) + " / " + data.length : "—";
+  $("ruler-label").textContent = duration ? "Time" : "Event";
+  $("timeline-event").textContent = current ? label(current) : "";
   $("time").textContent = Number.isFinite(current?.time_ns) && Number.isFinite(data[0]?.time_ns) ?
     "+"+format((current.time_ns-data[0].time_ns)/1e9,2)+" s" : "—";
   const replaying = state.mode === "replay";
@@ -601,12 +671,23 @@ function renderSecondary() {
 
 function render() {
   renderChrome();
+  const native = showNativeViewer && state.view === 0;
   $("workspace").hidden = state.view !== 0;
   $("secondary").hidden = state.view === 0;
-  $("timeline-panel").hidden = state.view === 2;
+  $("timeline-panel").hidden = state.view === 2 || native;
+  $("native-panel").hidden = !native;
+  $("spatial-title").closest(".map-panel").hidden = native;
+  $("viewer-switch").hidden = !nativeViewer || state.view!==0;
+  $("viewer-switch").textContent = native ? "Legacy viewport" : "Rerun viewport";
+  if (!native && nativeViewer) nativeViewer.update({mode:"offline",token:state.token});
   if (state.view === 0) {
     renderInspection();
-    renderMap();
+    if (native) {
+      nativeViewer.update({mode:state.mode,raw:state.mode==="replay" ? state.replayText : undefined,
+        frames:frames(),index:state.index,sequence:state.frameSequence ?? 0,token:state.token,online:state.online});
+    } else {
+      renderMap();
+    }
   } else renderSecondary();
   if (!$("timeline-panel").hidden) renderTimeline();
 }
@@ -655,6 +736,11 @@ $("modes").addEventListener("click",event=>{
   const button = event.target.closest("button[data-mode]");
   if (button) setMode(button.dataset.mode);
 });
+$("viewer-switch").addEventListener("click",()=>{
+  stopPlayback();
+  showNativeViewer = !showNativeViewer;
+  render();
+});
 $("scenario-actions").addEventListener("click",event=>{
   const button = event.target.closest("button[data-action]");
   if (!button || button.disabled) return;
@@ -666,9 +752,14 @@ $("inspection").addEventListener("click",event=>{
   if (!button || button.disabled || state.mode !== "live" || !state.online) return;
   updateLive(button.dataset.recoveryAction,Number(button.dataset.epoch));
 });
+$("inspection").addEventListener("toggle",event=>{
+  const group = event.target.dataset.inspector;
+  if (group) state.inspectorOpen.set(group,event.target.open);
+},true);
 $("open-recording").addEventListener("click",()=>$("recording-input").click());
 $("witness-recording").addEventListener("click",()=>{
   state.replay = state.witnessReplay;
+  state.replayText = state.witnessReplayText;
   state.replayName = "Native survey witness";
   setMode("replay");
 });
@@ -678,7 +769,9 @@ $("recording-input").addEventListener("change",async event=>{
   if (!file) return;
   try {
     if (file.size > 40_000_000) throw Error("Recording exceeds 40 MB.");
-    state.replay = parseRecording(await file.text());
+    const text = await file.text();
+    state.replay = parseRecording(text);
+    state.replayText = text;
     state.replayName = file.name;
     setMode("replay");
   } catch (error) { notice(error.message); }
@@ -732,7 +825,7 @@ $("map").addEventListener("pointermove",event=>{
   renderMap();
 });
 for (const name of ["pointerup","pointercancel","lostpointercapture"]) $("map").addEventListener(name,()=>{drag=null;});
-new ResizeObserver(()=>{if (state.view===0) renderMap();}).observe($("map"));
+new ResizeObserver(()=>{if (state.view===0 && !showNativeViewer) renderMap();}).observe($("map"));
 new ResizeObserver(()=>{if (!$("timeline-panel").hidden) renderTimeline();}).observe($("timeline"));
 $("seek").addEventListener("input",event=>{stopPlayback();seek(Number(event.target.value));});
 $("play").addEventListener("click",play);
@@ -741,8 +834,9 @@ $("next").addEventListener("click",()=>{stopPlayback();seek(state.index+1);});
 $("timeline").addEventListener("click",event=>{
   if (state.mode!=="replay" || !frames().length) return;
   const box=$("timeline").getBoundingClientRect();
-  const x=event.clientX-box.left;
-  const nearest=timelineCoordinates(frames(),box.width).map(value=>Math.abs(x-value));
+  const width=Math.max(210,$("timeline").clientWidth);
+  const x=(event.clientX-box.left)*width/box.width;
+  const nearest=timelineCoordinates(frames(),width).map(value=>Math.abs(x-value));
   stopPlayback();
   seek(nearest.indexOf(Math.min(...nearest)));
 });
@@ -759,6 +853,7 @@ $("secondary").addEventListener("click",event=>{
   if(button.dataset.event) {
     if (state.mode==="live") {
       state.replay=[...state.live];
+      state.replayText=state.replay.map(row=>JSON.stringify(row)).join("\n");
       state.replayName="Current session capture";
       setMode("replay");
     }
@@ -777,7 +872,8 @@ $("secondary").addEventListener("click",event=>{
 });
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape") $("scenario-menu").open=false;
-  if(state.mode!=="replay" || !frames().length || /INPUT|BUTTON|SELECT|SUMMARY/.test(event.target.tagName)) return;
+  if(showNativeViewer && state.view===0 || state.mode!=="replay" ||
+     !frames().length || /INPUT|BUTTON|SELECT|SUMMARY/.test(event.target.tagName)) return;
   if(event.code==="Space") {event.preventDefault();play();}
   if(event.key==="ArrowLeft" || event.key==="ArrowRight") {stopPlayback();seek(state.index+(event.key==="ArrowLeft"?-1:1));}
 });
@@ -785,11 +881,28 @@ document.addEventListener("keydown",event=>{
 async function initialize() {
   render();
   const jobs = [
-    request("/api/config").then(config=>{state.token=config.token;}),
+    request("/api/config").then(async config=>{
+      state.token=config.token;
+      if (!config.rerun) return;
+      const {mountViewer} = await import("/viewer-assets/viewer.js").catch(error=>{
+        throw Error("Rerun bundle could not be loaded: "+error.message);
+      });
+      nativeViewer = mountViewer($("native-panel"),index=>{
+        if (state.mode==="replay" && showNativeViewer && state.view===0 && state.index!==index) {
+          state.index=index;
+          renderChrome();
+          renderInspection();
+        }
+      });
+      showNativeViewer = true;
+    }),
     request("/api/experiments").then(data=>{state.experimentRows=data;}),
     request("/api/witness-experiments").then(data=>{state.witnessRows=data;}),
     fetch("/api/witness-recording").then(response=>response.text()).then(text=>{
-      if (text.trim()) state.witnessReplay=parseRecording(text);
+      if (text.trim()) {
+        state.witnessReplay=parseRecording(text);
+        state.witnessReplayText=text;
+      }
       $("witness-recording").hidden=!state.witnessReplay.length;
     }),
     fetch("/api/recording").then(response=>{
@@ -797,11 +910,13 @@ async function initialize() {
       return response.text();
     }).then(text=>{
       state.replay=parseRecording(text);
+      state.replayText=text;
       if(state.mode==="replay") state.index=Math.max(0,state.replay.findIndex(row=>row.action==="fault"));
     }),
   ];
   const results=await Promise.allSettled(jobs);
-  if(results.some(result=>result.status==="rejected")) notice("Some workbench data could not be loaded.");
+  if(results[0].status==="rejected") notice(results[0].reason.message);
+  else if(results.some(result=>result.status==="rejected")) notice("Some workbench data could not be loaded.");
   render();
   updateLive();
   setInterval(()=>updateLive(),5000);

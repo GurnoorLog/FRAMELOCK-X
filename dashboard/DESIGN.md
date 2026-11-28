@@ -1,5 +1,9 @@
 # Workbench design
 
-Charcoal surfaces with thin neutral dividers. A compact system sans is used for text and monospace for measurements. Teal indicates the active view and current committed pose. Ochre marks holds, pale blue identifies the encoder, and violet identifies the optical stream. Explicit labels accompany state colors.
+Use blue-black canvases, graphite panels, and narrow toolbars. The top bar groups the QNX connection, data mode, and scenario controls. A slim navigation rail gives the spatial viewport room and keeps recording actions available across views.
 
-The main map and timeline share a cursor. The inspector uses short rows and tabular values. Controls sit above the data they change. At narrow widths navigation becomes horizontal and the inspector follows the map.
+Use cyan for navigation and timeline focus, green for verified observations and committed motion, amber for holds, and lilac for optical data, replay, and an unknown reply. State always has a text label. System sans labels controls and monospace aligns measurements and timestamps.
+
+The spatial viewport uses metre rulers, major and minor gridlines, and compact event labels. Observation layers and witness overlays have separate controls. The time ruler and residual, motion, and state tracks share one cursor with the map and inspector. The decision and authoritative pose stay visible at the top of the inspector. Inputs, residuals, and motion authorization can collapse independently. Recovery and witness sections appear when there is relevant evidence.
+
+On narrow screens, the rail becomes a horizontal toolbar and the inspector stacks under the map. Keep the timeline legend available at all supported widths.

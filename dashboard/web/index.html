@@ -16,27 +16,27 @@
   <div class="header-right">
     <span id="connection" class="connection"><i></i> Checking QNX</span>
     <div id="modes" class="segmented" aria-label="Data mode"><button data-mode="live">Live</button><button data-mode="replay" aria-pressed="true">Replay</button><button data-mode="offline">Offline</button></div>
+    <details id="scenario-menu"><summary><span data-icon="sliders"></span> Run scenario <span data-icon="chevron"></span></summary><div id="scenario-actions" class="scenario-actions"></div></details>
   </div>
 </header>
 <div class="shell">
   <aside class="sidebar">
-    <p class="nav-label">WORKSPACE</p>
     <nav id="navigation" aria-label="Workspace views"></nav>
-    <div class="session-block">
-      <p class="nav-label">SIMULATION SESSION</p>
-      <strong id="session-name">Loading</strong>
-      <span id="session-detail"></span>
-      <button class="text-button" id="open-recording"><span data-icon="folder"></span> Open recording</button>
-      <button class="text-button" id="witness-recording" hidden>Open witness replay</button>
+    <div class="recording-actions">
+      <button id="open-recording" title="Open recording" aria-label="Open recording"><span data-icon="folder"></span><span>Open file</span></button>
+      <button id="witness-recording" title="Open witness replay" aria-label="Open witness replay" hidden><span data-icon="crosshair"></span><span>Witness</span></button>
       <input type="file" id="recording-input" accept=".jsonl,.ndjson" hidden>
     </div>
   </aside>
   <main>
     <div class="workspace-heading">
-      <div><div class="crumb"><span>Simulator</span><span>/</span><span id="crumb-view">Workspace</span></div><h1 id="view-title">Spatial Workspace</h1></div>
-      <div class="heading-actions">
+      <div class="workspace-title">
+        <h1 id="view-title">Spatial Workspace</h1>
+        <div class="session-context"><strong id="session-name">Loading</strong><span id="session-detail"></span></div>
+      </div>
+      <div class="view-actions">
         <span id="source-label" class="source-label"><i></i> QNX recording</span>
-        <details id="scenario-menu"><summary><span data-icon="sliders"></span> Run scenario <span data-icon="chevron"></span></summary><div id="scenario-actions" class="scenario-actions"></div></details>
+        <button id="viewer-switch" type="button" hidden>Legacy viewport</button>
       </div>
     </div>
     <p class="notice" id="notice" role="status" hidden></p>
@@ -45,9 +45,20 @@
         <div class="panel-header"><div class="panel-title"><span data-icon="crosshair"></span><h2 id="spatial-title">Spatial viewport</h2></div><div class="panel-context"><span id="map-scale"></span><span class="panel-meta">WORLD / XY</span></div></div>
         <div class="map-body">
           <svg id="map" viewBox="0 0 800 410" role="img" aria-label="World frame with recorded or live robot pose and observations"></svg>
-          <div class="map-controls"><button id="focus-event" aria-label="Fit selected event" title="Fit selected event" aria-pressed="false"><span data-icon="focus"></span></button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view" aria-label="Reset view" title="Reset workspace view"><span data-icon="crosshair"></span></button></div>
+          <div class="map-controls" role="group" aria-label="Spatial view controls"><button id="focus-event" aria-label="Fit selected event" title="Fit selected event" aria-pressed="false"><span data-icon="focus"></span></button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-view" aria-label="Reset view" title="Reset workspace view"><span data-icon="crosshair"></span></button></div>
         </div>
         <div id="legend" class="legend"></div>
+      </section>
+      <section class="panel native-panel" id="native-panel" hidden aria-labelledby="native-title">
+        <div class="panel-header">
+          <div class="panel-title"><span data-icon="crosshair"></span><h2 id="native-title">Rerun Viewer</h2></div>
+          <div class="native-toolbar"></div>
+        </div>
+        <div class="native-caption"><span class="native-status" role="status">Preparing the native viewer…</span><span id="native-event"></span></div>
+        <div class="native-body">
+          <div class="native-canvas" aria-label="Interactive Rerun spatial, chart and timeline viewer"><div class="native-mount"></div></div>
+          <div class="native-overlay"></div>
+        </div>
       </section>
       <aside class="panel inspector" aria-labelledby="inspection-title">
         <div class="panel-header"><div class="panel-title"><span data-icon="inspect"></span><h2 id="inspection-title">Decision inspector</h2></div></div>
@@ -56,11 +67,8 @@
     </div>
     <section id="secondary" class="panel secondary" hidden></section>
     <section id="timeline-panel" class="panel timeline" aria-labelledby="timeline-title">
-      <div class="panel-header">
+      <div class="panel-header timeline-header">
         <div class="panel-title"><span data-icon="wave"></span><h2 id="timeline-title">Synchronized timeline</h2></div>
-        <div class="plot-legend" aria-label="Residual series">
-          <span class="pair-ab">Encoder–optical</span><span class="pair-ac">Encoder–reference</span><span class="pair-bc">Optical–reference</span><span class="pair-limit">Encoder–optical limit</span>
-        </div>
         <div class="timeline-actions">
           <button id="previous" aria-label="Previous event" title="Previous event"><span data-icon="back"></span></button>
           <button id="play" aria-label="Play recording" title="Play recording"><span data-icon="play"></span></button>
@@ -68,8 +76,14 @@
           <select id="speed" aria-label="Playback speed"><option>.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
         </div>
       </div>
-      <div class="plot"><div class="lane-labels"><span>Residuals <small>mm</small></span><span>Motion</span><span>State</span></div><svg id="timeline" viewBox="0 0 900 145" preserveAspectRatio="none" aria-label="Residual and transaction history"></svg></div>
+      <div class="plot"><div class="lane-labels"><span id="ruler-label">Time</span><span>Residuals <small>mm</small></span><span>Motion</span><span>State</span></div><svg id="timeline" viewBox="0 0 900 145" preserveAspectRatio="none" aria-label="Residual and transaction history"></svg></div>
       <div class="scrub"><span id="event-number" class="reading"></span><input id="seek" aria-label="Timeline cursor" type="range" min="0" max="0" value="0"><span id="time" class="reading"></span></div>
+      <div class="timeline-meta">
+        <span id="timeline-event"></span>
+        <div class="plot-legend" aria-label="Residual series">
+          <span class="pair-ab">Encoder–optical</span><span class="pair-ac">Encoder–reference</span><span class="pair-bc">Optical–reference</span><span class="pair-limit">Encoder–optical limit</span>
+        </div>
+      </div>
     </section>
   </main>
 </div>
