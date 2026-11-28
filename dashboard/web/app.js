@@ -803,7 +803,7 @@ $("map").addEventListener("pointermove",event=>{
   renderMap();
 });
 for (const name of ["pointerup","pointercancel","lostpointercapture"]) $("map").addEventListener(name,()=>{drag=null;});
-new ResizeObserver(()=>{if (state.view===0 && !showNativeViewer) renderMap();}).observe($("map"));
+new ResizeObserver(()=>{if (state.view===0) renderMap();}).observe($("map"));
 new ResizeObserver(()=>{if (!$("timeline-panel").hidden) renderTimeline();}).observe($("timeline"));
 $("seek").addEventListener("input",event=>{stopPlayback();seek(Number(event.target.value));});
 $("play").addEventListener("click",play);
