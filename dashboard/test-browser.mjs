@@ -4,9 +4,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 const output = resolve(process.env.WORKBENCH_SCREENSHOTS || "build/prompt4/screenshots");
-const url = process.env.WORKBENCH_URL || "http://127.0.0.1:8765/";
-const chrome = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const rerun = process.argv.includes("--rerun");
+const baseUrl = process.env.WORKBENCH_URL || "http://127.0.0.1:8765/";
+const url = rerun ? baseUrl : new URL("/legacy/",baseUrl).href;
+const chrome = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const port = rerun ? 9231 : 9229;
 await mkdir(output, { recursive: true });
 const browser = spawn(chrome, [
@@ -97,10 +98,10 @@ try {
   if (rerun) {
     const { testRerun } = await import("./test-rerun.mjs");
     try {
-      await testRerun({evalPage,click,text,until,screenshot,canvasClick});
+      await testRerun({evalPage,click,text,until,screenshot,canvasClick,send,output,url});
     } catch (error) {
-      console.error("Rerun status:",await text(".native-status"),await text("#native-event"),
-        await text("#notice"),browserLog,pageErrors);
+      console.error("Rerun status:",await text("#startup"),await text("#source"),
+        await text("#operation"),browserLog,pageErrors);
       throw error;
     }
   } else {

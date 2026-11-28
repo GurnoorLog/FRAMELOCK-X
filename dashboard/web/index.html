@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>FRAMELOCK-X | Simulator Workbench</title>
-<link rel="stylesheet" href="/style.css">
-<script type="module" src="/app.js"></script>
+<link rel="stylesheet" href="/legacy/style.css">
+<script type="module" src="/legacy/app.js"></script>
 </head>
 <body>
 <header class="app-header">
@@ -36,7 +36,6 @@
       </div>
       <div class="view-actions">
         <span id="source-label" class="source-label"><i></i> QNX recording</span>
-        <button id="viewer-switch" type="button" hidden>Legacy viewport</button>
       </div>
     </div>
     <p class="notice" id="notice" role="status" hidden></p>
@@ -48,17 +47,6 @@
           <div class="map-controls" role="group" aria-label="Spatial view controls"><button id="focus-event" aria-label="Fit selected event" title="Fit selected event" aria-pressed="false"><span data-icon="focus"></span></button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-view" aria-label="Reset view" title="Reset workspace view"><span data-icon="crosshair"></span></button></div>
         </div>
         <div id="legend" class="legend"></div>
-      </section>
-      <section class="panel native-panel" id="native-panel" hidden aria-labelledby="native-title">
-        <div class="panel-header">
-          <div class="panel-title"><span data-icon="crosshair"></span><h2 id="native-title">Rerun Viewer</h2></div>
-          <div class="native-toolbar"></div>
-        </div>
-        <div class="native-caption"><span class="native-status" role="status">Preparing the native viewer…</span><span id="native-event"></span></div>
-        <div class="native-body">
-          <div class="native-canvas" aria-label="Interactive Rerun spatial, chart and timeline viewer"><div class="native-mount"></div></div>
-          <div class="native-overlay"></div>
-        </div>
       </section>
       <aside class="panel inspector" aria-labelledby="inspection-title">
         <div class="panel-header"><div class="panel-title"><span data-icon="inspect"></span><h2 id="inspection-title">Decision inspector</h2></div></div>

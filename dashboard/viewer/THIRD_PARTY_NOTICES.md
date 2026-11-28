@@ -10,6 +10,6 @@ The FRAMELOCK-X app imports and distributes the unmodified npm WebViewer and use
 
 ## Historical Foxglove Studio
 
-`Stack.tsx`, `ToolbarIconButton.tsx`, and `EmptyState.tsx` in `upstream/foxglove/` keep their original copyright and MPL-2.0 notices. The full MPL-2.0 license is in that directory and served at `/viewer-source/LICENSE`. The exact source files used by the build are available at `/viewer-source/Stack.tsx`, `/viewer-source/ToolbarIconButton.tsx`, and `/viewer-source/EmptyState.tsx`.
+`Stack.tsx`, `ToolbarIconButton.tsx`, and `EmptyState.tsx` in `upstream/foxglove/` are archived from the earlier integration. They keep their original copyright and MPL-2.0 notices. The full MPL-2.0 license is in that directory and served at `/viewer-source/LICENSE`. The archived sources are available at `/viewer-source/Stack.tsx`, `/viewer-source/ToolbarIconButton.tsx`, and `/viewer-source/EmptyState.tsx`.
 
 Upstream archive: https://github.com/AD-EYE/foxglove-opensource/tree/a65add813d0c1271a21a023a08fd66252dc9a054

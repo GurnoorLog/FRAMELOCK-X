@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FRAMELOCK-X · Rerun</title>
+  <link rel="stylesheet" href="/viewer.css">
+  <script type="module" src="/viewer-assets/viewer.js"></script>
+</head>
+<body>
+  <main id="viewer" aria-label="Rerun viewer"></main>
+  <p id="startup" role="status">Starting Rerun… <a href="/legacy/">Legacy dashboard</a></p>
+  <button id="controls-launcher" aria-haspopup="dialog" hidden>FRAMELOCK-X Controls</button>
+  <dialog id="controls" aria-labelledby="control-title">
+    <form method="dialog"><button id="close-controls" aria-label="Close controls" autofocus>Close</button></form>
+    <h1 id="control-title">FRAMELOCK-X Controls</h1>
+    <p id="connection" role="status">Checking QNX…</p>
+    <p id="source" role="status"></p>
+    <p id="operation" role="status" hidden></p>
+    <fieldset>
+      <legend>Source</legend>
+      <button data-source="live">Follow live QNX</button>
+      <button data-source="baseline">Replay baseline</button>
+      <button data-source="witness">Replay witness</button>
+      <label for="recording">Open recording</label>
+      <input id="recording" type="file" accept=".jsonl,.ndjson,.rrd">
+    </fieldset>
+    <fieldset id="scenarios" disabled>
+      <legend>Live simulator</legend>
+      <button data-action="healthy">Run healthy step</button>
+      <button data-action="fault">Inject optical registration shift</button>
+      <button data-action="shared">Exercise experimental witness</button>
+      <button data-action="restart">Restart safety service</button>
+    </fieldset>
+    <fieldset id="recovery" disabled>
+      <legend>Explicit recovery</legend>
+      <button data-action="recovery-begin">Begin revalidation</button>
+      <button data-action="recovery-collect">Collect qualifying observations</button>
+      <button data-action="recovery-finish">Request explicit finish</button>
+      <button data-action="healthy" id="new-proposal">Submit new motion proposal</button>
+    </fieldset>
+    <div class="control-links"><a href="/legacy/">Legacy dashboard</a><a href="/viewer-notices" target="_blank" rel="noreferrer">Upstream notices</a></div>
+  </dialog>
+</body>
+</html>

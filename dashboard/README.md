@@ -1,12 +1,16 @@
 # FRAMELOCK-X simulator workbench
 
-From the repository root, start the gateway with Python 3.11 or later. The local UI opens in Replay using the included 24-event QNX capture. Experiments and recording playback work without an SSH session.
+The default workbench opens in full-screen Rerun using the included 24-event QNX recording. Follow the [native workbench setup](../docs/FULL_NATIVE_VIEWER_REPORT.md) to build and start it. Open **FRAMELOCK-X Controls** to select a source or run an action in the simulator.
+
+## Legacy dashboard
+
+The previous dashboard, including Experiments, is available at `/legacy/` alongside the native viewer. To run it on its own, start the gateway from the repository root with Python 3.11 or later. Experiments and replay can run without QNX SSH.
 
 ```powershell
-python dashboard/gateway.py
+python dashboard/gateway.py --legacy-only
 ```
 
-Open [the local workbench](http://127.0.0.1:8765/). For Live, provision a separate guest session first using the existing QNX SDP, pinned host key and SSH identity from [QNX setup](../docs/QNX_SETUP.md) and the [Prompt 3.2 regression](../docs/PROMPT3_2_QNX_REGRESSION.md). Run these in a second terminal if the HTTP gateway is already open.
+Open [the legacy dashboard](http://127.0.0.1:8765/legacy/). For Live, provision a separate guest session first using the existing QNX SDP, pinned host key and SSH identity from [QNX setup](../docs/QNX_SETUP.md) and the [Prompt 3.2 regression](../docs/PROMPT3_2_QNX_REGRESSION.md). Run these in a second terminal if the HTTP gateway is already open.
 
 ```powershell
 .\dashboard\build-guest.cmd "$env:USERPROFILE/qnx800" build/prompt4/guest
@@ -58,7 +62,7 @@ After a hold, use **Begin revalidation** in the inspector. **Collect qualifying 
 
 ```powershell
 python dashboard/gateway.py --session build/witness-browser.txt --prepare build/witness-workbench --witness 1
-python dashboard/gateway.py --session build/witness-browser.txt --port 8767
+python dashboard/gateway.py --legacy-only --session build/witness-browser.txt --port 8767
 ```
 
 With that gateway running, use a fresh shell for the browser checks. The test intentionally disconnects its private guest session after the live assertions.

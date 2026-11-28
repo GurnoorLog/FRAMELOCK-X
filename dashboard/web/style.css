@@ -153,15 +153,6 @@ h2 { font-size: 13px; font-weight: 650; }
 .source-label.replay { color: #d9c6f4; }
 .source-label.live { color: #b4ebcf; }
 .view-actions { display: flex; flex: none; align-items: center; gap: 6px; }
-#viewer-switch { padding: 4px 7px; color: var(--muted); font-size: 11px; }
-.native-panel { display: flex; flex-direction: column; min-height: 0; }
-.native-toolbar a { font-size: 11px; }
-.native-toolbar button { min-width: 30px; border-radius: 4px; }
-.native-caption { display: flex; justify-content: space-between; gap: 8px; padding: 5px 11px; border-bottom: 1px solid var(--edge); color: var(--muted); font-size: 11px; }
-.native-body { flex: 1; min-height: 405px; position: relative; background: var(--map); }
-.native-canvas, .native-overlay { position: absolute; inset: 0; }
-.native-mount { width: 100%; height: 100%; }
-.native-overlay { background: var(--map); }
 .notice { border: 1px solid #705737; background: #2a2118; color: #f4c995; padding: 6px 9px; border-radius: 4px; }
 
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(306px, 24vw, 360px); gap: 9px; flex: 1; min-height: 416px; }

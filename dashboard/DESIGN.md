@@ -1,5 +1,7 @@
 # Workbench design
 
+The default route is the full-screen Rerun WebViewer. Its blueprint, spatial view, plots, selection, timeline, and panel arrangement use Rerun 0.44.0. The only app control outside the viewer is the FRAMELOCK-X launcher and its dialog. The notes below describe the retained `/legacy/` dashboard.
+
 Use blue-black canvases, graphite panels, and narrow toolbars. The top bar groups the QNX connection, data mode, and scenario controls. A slim navigation rail gives the spatial viewport room and keeps recording actions available across views.
 
 Use cyan for navigation and timeline focus, green for verified observations and committed motion, amber for holds, and lilac for optical data, replay, and an unknown reply. State always has a text label. System sans labels controls and monospace aligns measurements and timestamps.

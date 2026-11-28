@@ -60,8 +60,6 @@ const state = {
   hidden:new Set(), inspectorOpen:new Map(), experimentRows:[], witnessRows:[],
   witnessReplay:[], experimentVersion:"archived", family:"All families", eventFilter:"All events",
 };
-let nativeViewer;
-let showNativeViewer = false;
 const escape = value => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const format = (value, digits=3) => Number.isFinite(value) ? value.toFixed(digits) : "—";
 const isPose = pose => Array.isArray(pose) && pose.length === 3 &&
@@ -125,7 +123,6 @@ async function updateLive(action, epoch) {
     state.session = data.session;
     state.liveMessage = data.message;
     state.live = data.frames;
-    state.frameSequence = data.frame_sequence ?? 0;
     if (state.mode === "live") state.index = Math.max(0, state.live.length-1);
   } catch (error) {
     if (action && error.status === 403) {
@@ -172,7 +169,6 @@ function renderChrome() {
     (state.online ? "Safety now: " + (state.status?.state || "—").replaceAll("_"," ") :
       current?.result?.outcome === 2 ? "Transaction outcome unknown" : "Live source unavailable") :
     mode === "replay" ? "Recorded data · " + label(current) : "No telemetry loaded";
-  $("native-event").textContent = mode === "replay" && current ? `Event ${state.index+1} / ${frames().length}` : "";
   $("modes").querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.mode === mode));
   $("navigation").querySelectorAll("button").forEach((button,i) =>
     button.setAttribute("aria-current",i === state.view ? "page" : "false"));
@@ -671,23 +667,12 @@ function renderSecondary() {
 
 function render() {
   renderChrome();
-  const native = showNativeViewer && state.view === 0;
   $("workspace").hidden = state.view !== 0;
   $("secondary").hidden = state.view === 0;
-  $("timeline-panel").hidden = state.view === 2 || native;
-  $("native-panel").hidden = !native;
-  $("spatial-title").closest(".map-panel").hidden = native;
-  $("viewer-switch").hidden = !nativeViewer || state.view!==0;
-  $("viewer-switch").textContent = native ? "Legacy viewport" : "Rerun viewport";
-  if (!native && nativeViewer) nativeViewer.update({mode:"offline",token:state.token});
+  $("timeline-panel").hidden = state.view === 2;
   if (state.view === 0) {
     renderInspection();
-    if (native) {
-      nativeViewer.update({mode:state.mode,raw:state.mode==="replay" ? state.replayText : undefined,
-        frames:frames(),index:state.index,sequence:state.frameSequence ?? 0,token:state.token,online:state.online});
-    } else {
-      renderMap();
-    }
+    renderMap();
   } else renderSecondary();
   if (!$("timeline-panel").hidden) renderTimeline();
 }
@@ -736,11 +721,6 @@ $("modes").addEventListener("click",event=>{
   const button = event.target.closest("button[data-mode]");
   if (button) setMode(button.dataset.mode);
 });
-$("viewer-switch").addEventListener("click",()=>{
-  stopPlayback();
-  showNativeViewer = !showNativeViewer;
-  render();
-});
 $("scenario-actions").addEventListener("click",event=>{
   const button = event.target.closest("button[data-action]");
   if (!button || button.disabled) return;
@@ -759,7 +739,6 @@ $("inspection").addEventListener("toggle",event=>{
 $("open-recording").addEventListener("click",()=>$("recording-input").click());
 $("witness-recording").addEventListener("click",()=>{
   state.replay = state.witnessReplay;
-  state.replayText = state.witnessReplayText;
   state.replayName = "Native survey witness";
   setMode("replay");
 });
@@ -771,7 +750,6 @@ $("recording-input").addEventListener("change",async event=>{
     if (file.size > 40_000_000) throw Error("Recording exceeds 40 MB.");
     const text = await file.text();
     state.replay = parseRecording(text);
-    state.replayText = text;
     state.replayName = file.name;
     setMode("replay");
   } catch (error) { notice(error.message); }
@@ -853,7 +831,6 @@ $("secondary").addEventListener("click",event=>{
   if(button.dataset.event) {
     if (state.mode==="live") {
       state.replay=[...state.live];
-      state.replayText=state.replay.map(row=>JSON.stringify(row)).join("\n");
       state.replayName="Current session capture";
       setMode("replay");
     }
@@ -872,7 +849,7 @@ $("secondary").addEventListener("click",event=>{
 });
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape") $("scenario-menu").open=false;
-  if(showNativeViewer && state.view===0 || state.mode!=="replay" ||
+  if(state.mode!=="replay" ||
      !frames().length || /INPUT|BUTTON|SELECT|SUMMARY/.test(event.target.tagName)) return;
   if(event.code==="Space") {event.preventDefault();play();}
   if(event.key==="ArrowLeft" || event.key==="ArrowRight") {stopPlayback();seek(state.index+(event.key==="ArrowLeft"?-1:1));}
@@ -881,27 +858,12 @@ document.addEventListener("keydown",event=>{
 async function initialize() {
   render();
   const jobs = [
-    request("/api/config").then(async config=>{
-      state.token=config.token;
-      if (!config.rerun) return;
-      const {mountViewer} = await import("/viewer-assets/viewer.js").catch(error=>{
-        throw Error("Rerun bundle could not be loaded: "+error.message);
-      });
-      nativeViewer = mountViewer($("native-panel"),index=>{
-        if (state.mode==="replay" && showNativeViewer && state.view===0 && state.index!==index) {
-          state.index=index;
-          renderChrome();
-          renderInspection();
-        }
-      });
-      showNativeViewer = true;
-    }),
+    request("/api/config").then(config=>{state.token=config.token;}),
     request("/api/experiments").then(data=>{state.experimentRows=data;}),
     request("/api/witness-experiments").then(data=>{state.witnessRows=data;}),
     fetch("/api/witness-recording").then(response=>response.text()).then(text=>{
       if (text.trim()) {
         state.witnessReplay=parseRecording(text);
-        state.witnessReplayText=text;
       }
       $("witness-recording").hidden=!state.witnessReplay.length;
     }),
@@ -910,13 +872,11 @@ async function initialize() {
       return response.text();
     }).then(text=>{
       state.replay=parseRecording(text);
-      state.replayText=text;
       if(state.mode==="replay") state.index=Math.max(0,state.replay.findIndex(row=>row.action==="fault"));
     }),
   ];
   const results=await Promise.allSettled(jobs);
-  if(results[0].status==="rejected") notice(results[0].reason.message);
-  else if(results.some(result=>result.status==="rejected")) notice("Some workbench data could not be loaded.");
+  if(results.some(result=>result.status==="rejected")) notice("Some workbench data could not be loaded.");
   render();
   updateLive();
   setInterval(()=>updateLive(),5000);

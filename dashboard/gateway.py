@@ -17,6 +17,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "dashboard/web"
+NATIVE = ROOT / "dashboard/viewer"
 VIEWER = ROOT / "build/real-viewer/web"
 CONFIG = tomllib.loads((ROOT / "core/verifier.defaults.toml").read_text())
 FILES = ("workbench_sensor", "framelock_motion_sim", "framelock_safety", "framelock_ctl")
@@ -136,9 +137,14 @@ class Guest:
         return [0, 0, 0]
 
     def status(self):
-        events = rows(self.call("./framelock_ctl safety"))
+        output = self.call('./framelock_ctl safety && if [ -r safety.witness ] && read mode < safety.witness; '
+                           'then printf "witness=%s\\n" "$mode"; fi')
+        events = rows(output)
         if len(events) != 1 or events[0].get("event") != "cli":
             raise RuntimeError("No authoritative status received")
+        mode = re.search(r"^witness=([012])$", output, re.MULTILINE)
+        if mode:
+            events[0]["witness_required"] = mode[1] != "0"
         return events[0]
 
 
@@ -261,12 +267,13 @@ class Workbench:
 
     def snapshot(self, connected, status, message):
         return {"connected": connected, "status": status, "message": message,
+                "authority_epoch": str(status["epoch"]) if status is not None else None,
                 "session": self.guest.session.read_text(encoding="ascii").strip().split("/")[-1]
                 if self.guest.session.is_file() else None, "frames": list(self.frames),
                 "frame_sequence": self.frame_sequence}
 
 
-def serve(app, port, native_viewer=False):
+def serve(app, port, native_viewer=True):
     if native_viewer:
         from rerun_adapter import encode, parse_recording
         if not (VIEWER/"viewer.js").is_file():
@@ -282,27 +289,38 @@ def serve(app, port, native_viewer=False):
             self.send_response(200)
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Cache-Control", (headers or {}).get("Cache-Control", "no-store"))
             self.send_header("X-Content-Type-Options", "nosniff")
             policy = "default-src 'self'; style-src 'self' 'unsafe-inline'"
             if native_viewer:
                 policy += "; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; worker-src 'self' blob:"
             self.send_header("Content-Security-Policy", policy)
             for key,value in (headers or {}).items():
-                self.send_header(key,str(value))
+                if key != "Cache-Control":
+                    self.send_header(key,str(value))
             self.end_headers()
             self.wfile.write(body)
 
         def do_GET(self):
             if not self.valid_host():
                 return self.send_error(403)
-            assets = {"/": ("index.html", "text/html; charset=utf-8"),
-                      "/app.js": ("app.js", "text/javascript; charset=utf-8"),
-                      "/style.css": ("style.css", "text/css; charset=utf-8")}
+            assets = {"/legacy/": (WEB/"index.html", "text/html; charset=utf-8"),
+                      "/legacy/app.js": (WEB/"app.js", "text/javascript; charset=utf-8"),
+                      "/legacy/style.css": (WEB/"style.css", "text/css; charset=utf-8"),
+                      "/": (NATIVE/"index.html", "text/html; charset=utf-8"),
+                      "/viewer.css": (NATIVE/"viewer.css", "text/css; charset=utf-8")}
             try:
-                if self.path in assets:
-                    name, mime = assets[self.path]
-                    self.send((WEB / name).read_bytes(), mime)
+                if self.path == "/legacy" or self.path == "/" and not native_viewer:
+                    self.send_response(302)
+                    self.send_header("Location", "/legacy/")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                elif self.path == "/favicon.ico":
+                    self.send_response(204)
+                    self.end_headers()
+                elif self.path in assets:
+                    path, mime = assets[self.path]
+                    self.send(path.read_bytes(), mime)
                 elif self.path == "/api/config":
                     self.send({"token": app.token, "rerun": native_viewer})
                 elif native_viewer and self.path.startswith("/viewer-assets/"):
@@ -311,8 +329,20 @@ def serve(app, port, native_viewer=False):
                         return self.send_error(404)
                     mime = {".js":"text/javascript; charset=utf-8",".wasm":"application/wasm",".css":"text/css"}
                     path = VIEWER/name
-                    self.send(path.read_bytes(),mime[path.suffix]) if path.is_file() else self.send_error(404)
-                elif native_viewer and (match:=re.fullmatch(r"/api/rerun/live\.rrd\?after=(-1|[0-9]{1,16})",self.path)):
+                    if not path.is_file():
+                        return self.send_error(404)
+                    headers = {"Cache-Control":"public, max-age=31536000, immutable"} if name.startswith("assets/") else {}
+                    compressed = path.with_suffix(".wasm.gz")
+                    if path.suffix == ".wasm":
+                        headers["Vary"] = "Accept-Encoding"
+                        headers["rerun-final-length"] = path.stat().st_size
+                        gzip = re.search(r"(?:^|,)\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?\s*(?:,|$))[\d.]+)?\s*(?:,|$)",
+                                         self.headers.get("Accept-Encoding", ""), re.IGNORECASE)
+                        if gzip and compressed.is_file():
+                            headers["Content-Encoding"] = "gzip"
+                            return self.send(compressed.read_bytes(),mime[path.suffix],headers)
+                    self.send(path.read_bytes(),mime[path.suffix],headers)
+                elif native_viewer and (match:=re.fullmatch(r"/api/rerun/live\.rrd\?after=(-1|[0-9]{1,16})(&compact=1)?",self.path)):
                     if self.headers.get("X-Workbench-Token") != app.token:
                         return self.send_error(403)
                     after = int(match[1])
@@ -322,7 +352,8 @@ def serve(app, port, native_viewer=False):
                         start = max(first,after)
                         frames = list(app.frames)[start-first:]
                         zero = app.first_capture_ns
-                    recording = encode(frames,start,zero,live_id,include_blueprint=after == -1) if frames else b""
+                    recording = encode(frames,start,zero,live_id,include_blueprint=after == -1,
+                                       compact=bool(match[2])) if frames else b""
                     self.send(recording,"application/octet-stream",{"X-Frame-Sequence":sequence})
                 elif native_viewer and self.path == "/viewer-notices":
                     self.send((ROOT/"dashboard/viewer/THIRD_PARTY_NOTICES.md").read_bytes(),"text/plain; charset=utf-8")
@@ -355,13 +386,13 @@ def serve(app, port, native_viewer=False):
         def do_POST(self):
             if not self.valid_host() or self.headers.get("X-Workbench-Token") != app.token:
                 return self.send_error(403)
-            if native_viewer and self.path == "/api/rerun/replay.rrd":
+            if native_viewer and self.path in ("/api/rerun/replay.rrd", "/api/rerun/replay.rrd?compact=1"):
                 length = self.headers.get("Content-Length","")
                 if not re.fullmatch(r"[0-9]{1,8}",length) or not 0 < int(length) <= 40_000_000:
                     return self.send_error(413)
                 try:
                     rows = parse_recording(self.rfile.read(int(length)).decode("utf-8-sig"))
-                    self.send(encode(rows),"application/octet-stream")
+                    self.send(encode(rows,compact=self.path.endswith("?compact=1")),"application/octet-stream")
                 except (TypeError,AttributeError,ValueError,OverflowError):
                     self.send_error(400)
                 return
@@ -391,7 +422,9 @@ def main():
     parser.add_argument("--prepare", type=Path, help="Upload and launch a fresh guest session, then exit")
     parser.add_argument("--witness", choices=("1","degenerate"), help="Require witness in a new guest session")
     parser.add_argument("--stop-session", action="store_true", help="Stop the processes owned by this session")
-    parser.add_argument("--rerun", action="store_true", help="Enable the optional packaged native viewer")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--legacy-only", action="store_true", help="Serve only the legacy dashboard without the Rerun SDK")
+    modes.add_argument("--rerun", action="store_true", help="Start the native viewer (also the default)")
     args = parser.parse_args()
     guest = Guest(args.key, args.ssh_port, args.session)
     if args.prepare:
@@ -399,7 +432,7 @@ def main():
     elif args.stop_session:
         guest.call('for f in safety.pid motion.pid sensor.pid; do kill "$(cat "$f")" 2>/dev/null || :; done')
     else:
-        serve(Workbench(guest), args.port,args.rerun)
+        serve(Workbench(guest), args.port,not args.legacy_only)
 
 
 if __name__ == "__main__":

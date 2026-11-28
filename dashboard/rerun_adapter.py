@@ -17,7 +17,7 @@ SOURCES = ("Encoder", "Optical", "Registration reference")
 COLORS = ([110,171,238], [199,167,255], [240,189,113])
 
 
-def blueprint(rows=()):
+def blueprint(rows=(), compact=False):
     xy = [(0,0),(.05,.05)]
     for frame in rows:
         result = frame["result"]
@@ -35,18 +35,21 @@ def blueprint(rows=()):
 
     x,y = zip(*xy,strict=True)
     bounds = rrb.VisualBounds2D(x_range=padded(x), y_range=padded(y))
+    residuals = rrb.TimeSeriesView(name="Residuals and limits · m", origin="/residuals",
+                                   plot_legend=rrb.PlotLegend(visible=False))
+    events = rrb.TextLogView(name="QNX events", origin="/events")
+    raw = rrb.TextDocumentView(name="Raw frame", origin="/diagnostics/raw_frame")
+    decision = rrb.TextDocumentView(name="QNX decision", origin="/diagnostics/decision")
+    lower = rrb.Tabs(residuals,events,raw,decision) if compact else rrb.Horizontal(
+        residuals,rrb.Tabs(events,raw,decision),column_shares=[5,4])
     return rrb.Blueprint(
-        rrb.Horizontal(
-            rrb.Spatial2DView(name="World XY (m)", origin="/world", background=[17,23,32], visual_bounds=bounds),
-            rrb.Vertical(
-                rrb.TimeSeriesView(name="Residuals and limits (m)", origin="/residuals"),
-                rrb.TextLogView(name="QNX decisions and transactions", origin="/events"),
-                row_shares=[3,2],
-            ),
-            column_shares=[3,2],
+        rrb.Vertical(
+            rrb.Spatial2DView(name="World XY · metres", origin="/world", visual_bounds=bounds),
+            lower,
+            row_shares=[7,3],
         ),
-        rrb.BlueprintPanel(expanded=False),
-        rrb.SelectionPanel(expanded=False),
+        rrb.BlueprintPanel(expanded=not compact),
+        rrb.SelectionPanel(expanded=not compact),
         rrb.TimePanel(expanded=True),
         auto_views=False,
     )
@@ -87,12 +90,12 @@ def metadata(record, keys):
     return {key: str(record[key]) for key in keys if record.get(key) is not None}
 
 
-def point(rec, path, value, color, caption, fields):
+def point(rec, path, value, color, caption, fields, show_label=False):
     if not vector(value,3):
         rec.log(path,rr.Clear(recursive=True))
         return
     rec.log(path,rr.Points2D([value[:2]],colors=color,radii=rr.Radius.ui_points(4),
-                             labels=[caption],show_labels=path in ("world/committed","world/observation/1")),
+                             labels=[caption],show_labels=show_label),
             rr.AnyValues(x_m=value[0],y_m=value[1],heading_rad=value[2],**fields))
 
 
@@ -111,7 +114,7 @@ def log_frame(rec, frame, index, zero):
     known_pose = [result.get(key) for key in ("x_m","y_m","heading_rad")] if outcome == 0 else None
     identity = metadata(result,("instance","epoch","session","command","command_epoch","last_epoch",
                                 "last_session","last_command","outcome","reason","state"))
-    point(rec,"world/committed",known_pose,[101,223,169],"Committed pose",identity)
+    point(rec,"world/committed",known_pose,[101,223,169],"Committed pose",identity,show_label=True)
     if vector(known_pose,3):
         heading = known_pose[2]
         rec.log("world/heading",rr.Arrows2D(origins=[known_pose[:2]],
@@ -127,7 +130,10 @@ def log_frame(rec, frame, index, zero):
     for source,name in enumerate(SOURCES):
         row = obs.get(source,{})
         fields = metadata(row,("capture_ns","age_ms","sigma_m","sigma_rad","valid"))
-        point(rec,"world/observation/"+str(source),row.get("world"),COLORS[source],name,fields)
+        world = row.get("world")
+        separated = vector(world,3) and (not vector(known_pose,3) or math.dist(world[:2],known_pose[:2])>=.08)
+        point(rec,"world/observation/"+str(source),world,COLORS[source],name,
+              {"source_name":name,**fields},show_label=source==1 and separated)
 
     anchors = witness.get("landmarks_m")
     if isinstance(anchors,list) and len(anchors)==3 and all(vector(a,2) for a in anchors):
@@ -146,6 +152,15 @@ def log_frame(rec, frame, index, zero):
     residuals.update({"Encoder - reference limit": (frame.get("derived_limits") or {}).get("ac_m"),
                       "Optical - reference limit": (frame.get("derived_limits") or {}).get("bc_m")})
     measured,expected = witness.get("measured_m"),witness.get("expected_m")
+    if (witness.get("reason")=="WITNESS_DISAGREEMENT" and isinstance(anchors,list)
+            and len(anchors)==3 and all(vector(a,2) for a in anchors) and vector(measured,3)):
+        angles = np.linspace(0,2*np.pi,101)
+        directions = np.column_stack((np.cos(angles),np.sin(angles)))
+        rings = [np.asarray(anchor)+radius*directions for anchor,radius in zip(anchors,measured,strict=True)]
+        rec.log("world/witness_ranges",rr.LineStrips2D(rings,colors=[187,166,241,124]),
+                rr.AnyValues(measured_m=measured,expected_m=expected))
+    else:
+        rec.log("world/witness_ranges",rr.Clear(recursive=True))
     if vector(measured,3) and vector(expected,3):
         residuals.update({f"Witness landmark {i+1}": abs(m-e)
                           for i,(m,e) in enumerate(zip(measured,expected,strict=True))})
@@ -155,7 +170,25 @@ def log_frame(rec, frame, index, zero):
 
     phase = "Unknown reply" if outcome == 2 else "Unavailable" if outcome == 1 else result.get("state","Unknown")
     reason = assessment.get("reason") or result.get("reason","Unknown")
-    label = "Authoritative status reconciled" if action=="reconcile" else action
+    if action in ("begin","finish","recovery-begin","recovery-collect","recovery-finish","reconcile"):
+        reason = result.get("reason",reason)
+    label = {"healthy":"Healthy step", "fault":"Optical registration shift",
+             "shared":"Shared primary offset", "recovery-begin":"Begin revalidation",
+             "recovery-collect":"Collect qualifying sets", "recovery-finish":"Request finish",
+             "reconcile":"Authoritative status reconciled"}.get(action,action)
+    registration = frame.get("registration")
+    coordinates = (", ".join(f"{value:.9g}" for value in known_pose) if vector(known_pose,3) else "Unknown")
+    decision = {
+        **identity, "action":label, "state":phase, "observation_reason":assessment.get("reason"),
+        "committed_x_m, y_m, heading_rad":coordinates,
+        "qualifying_sets":result.get("recovery"),
+        "registration_x_m, y_m, heading_rad":registration,
+        "witness_state":witness.get("reason"), "witness_sigma_m":witness.get("sigma_m"),
+    }
+    evidence = {key:value for key,value in decision.items() if value is not None}
+    rec.log("diagnostics/decision",rr.TextDocument("\n".join(f"{key}: {value}" for key,value in evidence.items())),
+            rr.AnyValues(**{key:str(value) for key,value in evidence.items() if "," not in key}))
+    rec.log("diagnostics/raw_frame",rr.TextDocument(json.dumps(frame,indent=2,ensure_ascii=False)))
     rec.log("events/decision",rr.TextLog(f"{label} · {phase} · {reason}"),
             rr.AnyValues(**identity,capture_ns=str(stamp) if stamp is not None else "unknown"))
     rec.log("events/state",rr.StateChange(state=phase))
@@ -184,11 +217,12 @@ def write_frames(rec, rows, start, zero, static=False):
         log_frame(rec,frame,index,zero)
 
 
-def encode(rows, start=0, zero=None, recording_id=None, include_blueprint=True):
+def encode(rows, start=0, zero=None, recording_id=None, include_blueprint=True, compact=False):
     rec = recording(recording_id or uuid4())
     pipe = rr.binary_stream(recording=rec)
     if include_blueprint:
-        rec.send_blueprint(blueprint(rows))
+        rec.send_recording_name("Live QNX" if recording_id else "Replay · recorded QNX data")
+        rec.send_blueprint(blueprint(rows,compact=compact))
     write_frames(rec,rows,start,origin_ns(rows) if zero is None else zero,static=include_blueprint)
     result = pipe.read()
     rec.disconnect()
