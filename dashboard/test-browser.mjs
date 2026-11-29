@@ -5,19 +5,22 @@ import { join, resolve } from "node:path";
 
 const output = resolve(process.env.WORKBENCH_SCREENSHOTS || "build/prompt4/screenshots");
 const rerun = process.argv.includes("--rerun");
+const hardware = rerun && process.argv.includes("--hardware");
 const baseUrl = process.env.WORKBENCH_URL || "http://127.0.0.1:8765/";
 const url = rerun ? baseUrl : new URL("/legacy/",baseUrl).href;
 const chrome = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const port = rerun ? 9231 : 9229;
+const port = process.env.WORKBENCH_CHROME_PORT || (hardware ? 9232 : rerun ? 9231 : 9229);
+const profile = process.env.WORKBENCH_CHROME_PROFILE ||
+  (hardware ? "build/final-rerun/chrome-hardware" : rerun ? "build/real-viewer/chrome" : "build/prompt4/chrome-test");
 await mkdir(output, { recursive: true });
 const browser = spawn(chrome, [
   "--headless=new", "--no-first-run", "--disable-background-networking",
-  ...(rerun ? ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--disable-gpu"]),
-  "--remote-debugging-port=" + port, "--user-data-dir=" + resolve(rerun ? "build/real-viewer/chrome" : "build/prompt4/chrome-test"), "about:blank",
+  ...(!rerun ? ["--disable-gpu"] : hardware ? [] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
+  "--remote-debugging-port=" + port, "--user-data-dir=" + resolve(profile), "about:blank",
 ], { stdio: "ignore", windowsHide: true });
 const delay = ms => new Promise(done => setTimeout(done, ms));
 async function until(check, description) {
-  for (let i=0;i<100;i++) {
+  for (let i=0;i<200;i++) {
     if (await check()) return;
     await delay(150);
   }
@@ -81,6 +84,37 @@ try {
     await send("Input.dispatchMouseEvent",{...point,type:"mouseReleased",button:"left",clickCount:1});
   }
   const text = selector => evalPage("document.querySelector(" + JSON.stringify(selector) + ")?.textContent");
+  async function browserProcessMemory() {
+    const {webSocketDebuggerUrl} = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+    const connection = new WebSocket(webSocketDebuggerUrl);
+    const processes = await new Promise((accept,reject)=>{
+      const timer = setTimeout(()=>reject(Error("Browser process query timed out")),5000);
+      connection.addEventListener("open",()=>connection.send(JSON.stringify({id:1,method:"SystemInfo.getProcessInfo"})),{once:true});
+      connection.addEventListener("error",()=>reject(Error("Browser process query failed")),{once:true});
+      connection.addEventListener("message",event=>{
+        const reply = JSON.parse(event.data);
+        if (reply.id!==1) return;
+        if (reply.error) reject(Error(reply.error.message));
+        else accept(reply.result.processInfo);
+      });
+      connection.addEventListener("close",()=>clearTimeout(timer),{once:true});
+    }).finally(()=>connection.close());
+    const measured = processes.filter(p=>["renderer","GPU"].includes(p.type) && Number.isInteger(p.id));
+    if (!measured.length) return {};
+    const probe = spawnSync("powershell.exe",["-NoProfile","-NonInteractive","-Command",
+      `ConvertTo-Json -Compress -InputObject @(Get-Process -Id ${measured.map(p=>p.id).join(",")} -ErrorAction SilentlyContinue | Select-Object Id,PrivateMemorySize64,WorkingSet64)`],
+      {encoding:"utf8",windowsHide:true,timeout:5000});
+    if (probe.status!==0 || !probe.stdout.trim()) return {};
+    const memory = JSON.parse(probe.stdout);
+    return Object.fromEntries(["renderer","GPU"].map(type=>{
+      const group = memory.filter(row=>measured.some(p=>p.id===row.Id && p.type===type));
+      return [type,{
+        count:group.length,
+        privateBytes:group.reduce((total,row)=>total+row.PrivateMemorySize64,0),
+        workingSetBytes:group.reduce((total,row)=>total+row.WorkingSet64,0),
+      }];
+    }));
+  }
   async function screenshot(name,width,height,mobile=false,selector) {
     await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});
     await delay(250);
@@ -91,14 +125,17 @@ try {
     assert.equal(await evalPage("document.documentElement.scrollWidth <= window.innerWidth"),true,"No horizontal overflow at "+width);
   }
   await send("Runtime.enable");
-  if (rerun) await send("Log.enable");
+  if (rerun) {
+    await send("Log.enable");
+    await send("Performance.enable");
+  }
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url});
   if (rerun) {
     const { testRerun } = await import("./test-rerun.mjs");
     try {
-      await testRerun({evalPage,click,text,until,screenshot,canvasClick,send,output,url});
+      await testRerun({evalPage,click,text,until,screenshot,canvasClick,send,browserProcessMemory,output,url});
     } catch (error) {
       console.error("Rerun status:",await text("#startup"),await text("#source"),
         await text("#operation"),browserLog,pageErrors);

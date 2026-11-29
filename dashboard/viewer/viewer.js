@@ -1,4 +1,4 @@
-import { WebViewer } from "@rerun-io/web-viewer";
+import { parseStoreId, WebViewer } from "@rerun-io/web-viewer";
 
 export const viewer = new WebViewer();
 const byId = id => document.getElementById(id);
@@ -9,6 +9,7 @@ const EVENT = "QNX event";
 const TIME = "QNX elapsed";
 const compact = () => matchMedia("(max-width: 700px)").matches;
 let token, mode, snapshot, channel, liveStore, liveConnected, after = -1, busy = false;
+let replayStore, replayLabel, replayKind, visibleStore, qnxReplay = false;
 
 async function request(path, options) {
   const response = await fetch(path, options);
@@ -22,25 +23,59 @@ function setOperation(text) {
   node.hidden = !text;
 }
 
+function visibleSource() {
+  if (mode === "live" && visibleStore === liveStore) return "live";
+  if (visibleStore && visibleStore === replayStore) return "replay";
+  return visibleStore ? "external" : "empty";
+}
+
+function setText(id, value) {
+  const node = byId(id);
+  if (node.textContent !== value) node.textContent = value;
+}
+
 function updateControls() {
   const online = snapshot?.connected;
   const status = snapshot?.status;
-  const live = mode === "live";
-  byId("connection").textContent = online ? "QNX connected" : "QNX disconnected";
-  if (live) {
-    byId("source").textContent = online ? "Following live QNX" : "Live disconnected · retained recording";
-  }
-  launcher.textContent = live && snapshot && !online ? "FRAMELOCK-X Controls · disconnected" : "FRAMELOCK-X Controls";
+  const source = visibleSource();
+  const live = source === "live";
+  const connection = online ? "connected" : snapshot ? "disconnected" : "checking";
+  const liveTitle = liveStore ? "Live disconnected · retained recording" : "Live disconnected · awaiting data";
+  const sources = {
+    live: [online ? "Live QNX" : "Live QNX · disconnected", online ? "Following live QNX" : liveTitle],
+    replay: [qnxReplay ? "Replay QNX" : "Rerun recording", `Replay · ${replayLabel}`],
+    external: ["Rerun recording", "Recording opened in Rerun"],
+    empty: ["No recording", "Choose a recording or follow Live QNX."],
+  };
+  setText("connection", connection === "checking" ? "Checking QNX…" : `QNX ${connection}`);
+  byId("connection").dataset.state = connection;
+  setText("witness-policy", !online ? (snapshot ? "Unavailable while disconnected" : "Awaiting QNX status") : status?.witness_required === true ?
+    "Experimental witness required" : status?.witness_required === false ? "Witness disabled" : "Policy unavailable");
+  setText("launcher-source", sources[source][0]);
+  setText("source", sources[source][1]);
+  launcher.dataset.state = live ? connection : source;
   byId("scenarios").disabled = busy || !live || !online;
   byId("recovery").disabled = busy || !live || !online;
   const witness = controls.querySelector('[data-action="shared"]');
   witness.disabled = !status?.witness_required;
   witness.title = witness.disabled ? "Start a witness-enabled QNX session to run this scenario." : "";
-  for (const button of controls.querySelectorAll("[data-source], #recording")) button.disabled = busy;
+  for (const button of controls.querySelectorAll("[data-source]")) {
+    button.disabled = busy;
+    button.setAttribute("aria-pressed", String(button.dataset.source === (live ? "live" : source === "replay" ? replayKind : undefined)));
+  }
+  byId("recording").disabled = busy;
+  const actionHelp = !live ? "Switch to Live QNX to run simulator actions." :
+    !online ? "Simulator actions require a connected QNX guest." :
+    status?.witness_required === false ? "The witness scenario needs a witness-enabled QNX session." : "";
+  setText("action-help", actionHelp);
+  byId("action-help").hidden = !actionHelp;
   controls.querySelector('[data-action="recovery-begin"]').disabled = !(status?.state.startsWith("HOLD") || status?.state==="INIT");
   controls.querySelector('[data-action="recovery-collect"]').disabled = status?.state!=="REVALIDATING" || status.recovery>=2;
   controls.querySelector('[data-action="recovery-finish"]').disabled = status?.state!=="REVALIDATING" || status.recovery<2;
   byId("new-proposal").disabled = status?.state!=="VERIFIED";
+  const recovering = live && online && status?.state === "REVALIDATING";
+  setText("recovery-help", recovering ? `QNX confirmed ${status.recovery} of 2 qualifying sets in this epoch.` : "");
+  byId("recovery-help").hidden = !recovering;
 }
 
 async function perform(operation, report=true) {
@@ -59,6 +94,10 @@ async function perform(operation, report=true) {
 }
 
 async function liveStatus(action, guarded=false) {
+  if (action) {
+    await refreshSource();
+    if (visibleSource() !== "live") throw Error("Switch to Live QNX to run simulator actions.");
+  }
   const headers = {"X-Workbench-Token":token};
   if (guarded) headers["X-Workbench-Epoch"] = snapshot.authority_epoch;
   try {
@@ -94,6 +133,7 @@ async function readLive() {
   if (!liveStore) {
     const recording = await decodedRecording();
     liveStore = recording.storeId;
+    visibleStore = liveStore;
     await viewer.setTime({recording:liveStore,timeline:EVENT,playState:snapshot.connected ? "following" : "paused"});
   }
   after = Number(response.headers.get("X-Frame-Sequence"));
@@ -121,6 +161,8 @@ async function openViewer() {
     renderBackend:"webgl",
   });
   liveStore = undefined;
+  replayStore = undefined;
+  visibleStore = undefined;
   liveConnected = undefined;
   after = -1;
 }
@@ -131,12 +173,16 @@ async function replay(input="baseline") {
   const native = file && /\.rrd$/i.test(file.name);
   const raw = native ? null : file ? await file.text() :
     await (await request(input==="witness" ? "/api/witness-recording" : "/api/recording")).text();
-  const bytes = new Uint8Array(native ? await file.arrayBuffer() : await (await request(`/api/rerun/replay.rrd${compact() ? "?compact=1" : ""}`, {
+  const params = new URLSearchParams();
+  if (compact()) params.set("compact","1");
+  if (!file) params.set("capture",input);
+  const endpoint = `/api/rerun/replay.rrd${params.size ? `?${params}` : ""}`;
+  const bytes = new Uint8Array(native ? await file.arrayBuffer() : await (await request(endpoint, {
     method:"POST", headers:{"X-Workbench-Token":token}, body:raw,
   })).arrayBuffer());
   await openViewer();
   mode = "replay";
-  const replayChannel = viewer.openChannel(`Replay · ${label}`);
+  const replayChannel = viewer.openChannel(`Replay QNX · ${label}`);
   replayChannel.sendRrd(bytes);
   const recording = await decodedRecording();
   replayChannel.close();
@@ -151,15 +197,27 @@ async function replay(input="baseline") {
       await viewer.setTime({...cursor,recording:recording.storeId,playState:"paused"});
     }
   }
-  byId("source").textContent = `Replay · ${label}`;
+  replayStore = recording.storeId;
+  visibleStore = replayStore;
+  qnxReplay = !native || parseStoreId(replayStore).applicationId === "FRAMELOCK-X";
+  replayLabel = label;
+  replayKind = file ? undefined : input;
+  updateControls();
+}
+
+async function refreshSource() {
+  const requestedStore = visibleStore;
+  const requestedMode = mode;
+  const {activeStoreId} = await viewer.getState();
+  if (requestedStore === visibleStore && requestedMode === mode) visibleStore = activeStoreId;
 }
 
 launcher.addEventListener("click",()=>controls.showModal());
 controls.addEventListener("click",event=>{
   const button = event.target.closest("button");
-  if (!button) return;
+  if (!button || button.matches(":disabled")) return;
   if (button.dataset.source==="live") void perform(async()=>{
-    if (mode!=="live") {
+    if (visibleSource()!=="live") {
       await openViewer();
       mode="live";
       channel=viewer.openChannel("Live QNX");
@@ -188,7 +246,12 @@ async function initialize() {
     launcher.hidden = false;
     void perform(()=>liveStatus(),false);
     setInterval(()=>{
-      if (mode==="live" || controls.open) void perform(()=>liveStatus(),false);
+      if (busy) return;
+      if (mode==="live" || controls.open) void perform(async()=>{
+        await refreshSource();
+        await liveStatus();
+      },false);
+      else void refreshSource().then(updateControls).catch(()=>{});
     },2500);
   } catch (error) {
     startup.firstChild.textContent = `Rerun could not start. ${error.message} `;

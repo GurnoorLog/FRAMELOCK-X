@@ -11,35 +11,43 @@
 <body>
   <main id="viewer" aria-label="Rerun viewer"></main>
   <p id="startup" role="status">Starting Rerun… <a href="/legacy/">Legacy dashboard</a></p>
-  <button id="controls-launcher" aria-haspopup="dialog" hidden>FRAMELOCK-X Controls</button>
+  <button id="controls-launcher" aria-haspopup="dialog" aria-controls="controls" hidden>
+    <span id="launcher-source">Replay QNX</span><span>FRAMELOCK-X Controls</span>
+  </button>
   <dialog id="controls" aria-labelledby="control-title">
-    <form method="dialog"><button id="close-controls" aria-label="Close controls" autofocus>Close</button></form>
-    <h1 id="control-title">FRAMELOCK-X Controls</h1>
-    <p id="connection" role="status">Checking QNX…</p>
-    <p id="source" role="status"></p>
+    <header class="control-heading">
+      <h1 id="control-title">FRAMELOCK-X Controls</h1>
+      <form method="dialog"><button id="close-controls" aria-label="Close controls" autofocus>Close</button></form>
+    </header>
+    <dl class="control-status" aria-live="polite">
+      <dt>Source</dt><dd id="source"></dd>
+      <dt>Connection</dt><dd id="connection">Checking QNX…</dd>
+      <dt>Guest policy</dt><dd id="witness-policy">Awaiting QNX status</dd>
+    </dl>
     <p id="operation" role="status" hidden></p>
-    <fieldset>
-      <legend>Source</legend>
+    <fieldset id="source-options">
+      <legend>Switch source</legend>
       <button data-source="live">Follow live QNX</button>
       <button data-source="baseline">Replay baseline</button>
       <button data-source="witness">Replay witness</button>
-      <label for="recording">Open recording</label>
-      <input id="recording" type="file" accept=".jsonl,.ndjson,.rrd">
+      <label class="recording-picker">Open recording<input id="recording" type="file" accept=".jsonl,.ndjson,.rrd"></label>
     </fieldset>
-    <fieldset id="scenarios" disabled>
+    <p id="action-help"></p>
+    <fieldset id="scenarios" aria-describedby="action-help" disabled>
       <legend>Live simulator</legend>
       <button data-action="healthy">Run healthy step</button>
       <button data-action="fault">Inject optical registration shift</button>
       <button data-action="shared">Exercise experimental witness</button>
       <button data-action="restart">Restart safety service</button>
     </fieldset>
-    <fieldset id="recovery" disabled>
+    <fieldset id="recovery" aria-describedby="recovery-help" disabled>
       <legend>Explicit recovery</legend>
       <button data-action="recovery-begin">Begin revalidation</button>
       <button data-action="recovery-collect">Collect qualifying observations</button>
       <button data-action="recovery-finish">Request explicit finish</button>
       <button data-action="healthy" id="new-proposal">Submit new motion proposal</button>
     </fieldset>
+    <p id="recovery-help" hidden></p>
     <div class="control-links"><a href="/legacy/">Legacy dashboard</a><a href="/viewer-notices" target="_blank" rel="noreferrer">Upstream notices</a></div>
   </dialog>
 </body>

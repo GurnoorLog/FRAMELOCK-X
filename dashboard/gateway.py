@@ -350,10 +350,12 @@ def serve(app, port, native_viewer=True):
                         sequence = app.frame_sequence
                         first = sequence-len(app.frames)
                         start = max(first,after)
-                        frames = list(app.frames)[start-first:]
+                        retained = list(app.frames)
                         zero = app.first_capture_ns
+                    offset = start-first
+                    frames = retained[offset:]
                     recording = encode(frames,start,zero,live_id,include_blueprint=after == -1,
-                                       compact=bool(match[2])) if frames else b""
+                                       compact=bool(match[2]),prior=retained[:offset]) if frames else b""
                     self.send(recording,"application/octet-stream",{"X-Frame-Sequence":sequence})
                 elif native_viewer and self.path == "/viewer-notices":
                     self.send((ROOT/"dashboard/viewer/THIRD_PARTY_NOTICES.md").read_bytes(),"text/plain; charset=utf-8")
@@ -386,13 +388,15 @@ def serve(app, port, native_viewer=True):
         def do_POST(self):
             if not self.valid_host() or self.headers.get("X-Workbench-Token") != app.token:
                 return self.send_error(403)
-            if native_viewer and self.path in ("/api/rerun/replay.rrd", "/api/rerun/replay.rrd?compact=1"):
+            replay = re.fullmatch(r"/api/rerun/replay\.rrd(?:\?(compact=1&?)?(?:capture=(baseline|witness))?)?",self.path)
+            if native_viewer and replay:
                 length = self.headers.get("Content-Length","")
                 if not re.fullmatch(r"[0-9]{1,8}",length) or not 0 < int(length) <= 40_000_000:
                     return self.send_error(413)
                 try:
                     rows = parse_recording(self.rfile.read(int(length)).decode("utf-8-sig"))
-                    self.send(encode(rows,compact=self.path.endswith("?compact=1")),"application/octet-stream")
+                    name = {"baseline":"Replay QNX · Baseline", "witness":"Replay QNX · Witness"}.get(replay[2])
+                    self.send(encode(rows,compact=bool(replay[1]),name=name),"application/octet-stream")
                 except (TypeError,AttributeError,ValueError,OverflowError):
                     self.send_error(400)
                 return

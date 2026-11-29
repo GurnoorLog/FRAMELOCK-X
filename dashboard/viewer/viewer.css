@@ -5,20 +5,34 @@ body { background: #1c1c1c; color: #eee; font: 13px/1.4 system-ui, sans-serif; }
 #startup { position: fixed; inset: auto 12px 12px; margin: 0; pointer-events: none; }
 #startup a { margin-inline-start: .6em; pointer-events: auto; }
 a { color: #9dcdf9; }
-#controls-launcher { position: fixed; inset: auto 10px 9px auto; }
+#controls-launcher { position: fixed; inset: auto 10px 9px auto; padding: 0; }
+#controls-launcher:not([hidden]) { display: flex; align-items: stretch; }
+#controls-launcher span { padding: 6px 9px; }
+#launcher-source { border-inline-end: 1px solid #555c65; color: #c7daec; }
+#controls-launcher[data-state="connected"] #launcher-source { color: #a7ddbb; }
+#controls-launcher[data-state="disconnected"] #launcher-source { color: #f4c391; }
 button, input { font: inherit; }
 button { color: inherit; background: #26292e; border: 1px solid #555c65; border-radius: 5px; padding: 5px 8px; cursor: pointer; }
 button:hover:not(:disabled) { background: #343941; }
 button:disabled { color: #a4aab1; cursor: default; }
 :focus-visible { outline: 2px solid #9dcdf9; outline-offset: 2px; }
-dialog { box-sizing: border-box; width: min(380px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto 12px 12px auto; padding: 14px; color: inherit; background: #1e2023; border: 1px solid #575e68; border-radius: 7px; }
+dialog { box-sizing: border-box; width: min(394px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto 12px 12px auto; padding: 14px; color: inherit; background: #1e2023; border: 1px solid #575e68; border-radius: 7px; }
 dialog::backdrop { background: #0003; }
-dialog h1 { font-size: 16px; margin: 2px 0 10px; }
-#close-controls { float: right; }
+.control-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+dialog h1 { font-size: 16px; line-height: 1.25; margin: 0; }
+.control-status { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 4px 14px; margin: 12px 0; }
+.control-status dt { color: #b7c0ca; }
+.control-status dd { margin: 0; overflow-wrap: anywhere; }
+#connection[data-state="connected"] { color: #a7ddbb; }
+#connection[data-state="disconnected"] { color: #f4c391; }
 dialog p { margin: 6px 0; overflow-wrap: anywhere; }
+#operation { padding: 6px 8px; background: #2b3037; border-radius: 4px; }
+#action-help, #recovery-help { color: #c3cad3; }
 fieldset { display: grid; gap: 6px; margin: 12px 0; padding: 8px; min-width: 0; border: 1px solid #555c65; border-radius: 5px; }
 legend { padding-inline: 4px; }
-fieldset button { text-align: left; }
-#scenarios, #recovery { grid-template-columns: repeat(2,minmax(0,1fr)); }
-#recording { width: 100%; }
+fieldset button { text-align: left; min-height: 34px; }
+fieldset button[aria-pressed="true"] { background: #303d4a; border-color: #889daf; }
+#source-options, #scenarios, #recovery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.recording-picker { grid-column: 1 / -1; display: grid; gap: 4px; }
+#recording { width: 100%; min-height: 28px; }
 .control-links { display: flex; justify-content: space-between; gap: 8px; }
