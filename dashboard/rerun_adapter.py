@@ -26,6 +26,7 @@ PAIR_SPECS = ((0,1,"ab_m","Encoder - optical",COLORS[1]),
 
 
 def blueprint(rows=(), compact=False, *, live=False):
+    clock = EVENT if live or any(capture_ns(row) is None for row in rows) else TIME
     xy = [(0,0),(.04,.04)]
     if not live:
         first_fault = next((i for i,row in enumerate(rows) if row["action"]=="fault"),None)
@@ -50,7 +51,6 @@ def blueprint(rows=(), compact=False, *, live=False):
     bounds = rrb.VisualBounds2D(x_range=padded(x,.20), y_range=padded(y,.14))
     residuals = rrb.TimeSeriesView(name="Residuals and limits · m", origin="/residuals",
                                    plot_legend=rrb.PlotLegend(visible=False))
-    clock = EVENT if live or any(capture_ns(row) is None for row in rows) else TIME
     events = rrb.TextLogView(name="QNX events", origin="/events", contents="/events/milestones",
         columns=rrb.TextLogColumns(timeline_columns=[TimelineColumn(TIME),TimelineColumn(EVENT)],
             text_log_columns=[TextLogColumn("EntityPath",visible=False),TextLogColumn("LogLevel",visible=False),
@@ -323,7 +323,7 @@ def write_frames(rec, rows, start, zero, static=False, prior=()):
         rec.log("world",rr.ViewCoordinates.RIGHT_HAND_Y_UP,static=True)
         has_survey = any(((frame.get("decision") or {}).get("witness") or {}).get("landmarks_m")
                          for frame in rows)
-        length = .23 if has_survey else .065
+        length = .34 if has_survey else .065
         axes = [[length,0],[0,length]]
         colors = [[170,110,110],[112,158,130]]
         rec.log("world/axes",rr.Arrows2D(origins=[[0,0],[0,0]],vectors=axes,colors=colors,draw_order=-3),
