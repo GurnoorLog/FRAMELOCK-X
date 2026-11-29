@@ -241,7 +241,18 @@ byId("recording").addEventListener("change",event=>{
 async function initialize() {
   try {
     ({token} = await (await request("/api/config")).json());
-    await replay();
+    if (new URLSearchParams(location.search).get("demo")==="1") {
+      await openViewer();
+      await viewer.open(`${location.origin}/demo.rrd`);
+      const recording = await decodedRecording();
+      replayStore = visibleStore = recording.storeId;
+      replayLabel = "Optical registration fault";
+      qnxReplay = true;
+      mode = "replay";
+      updateControls();
+    } else {
+      await replay();
+    }
     startup.hidden = true;
     launcher.hidden = false;
     void perform(()=>liveStatus(),false);

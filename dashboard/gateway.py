@@ -44,6 +44,7 @@ ACTIONS = {
 }
 READY = 'wait_ready() { i=0; until ./framelock_ctl safety 2>/dev/null; do i=$((i+1)); [ "$i" -lt 15 ] || return 1; sleep 0.1; done; }; '
 GUIDED_EPOCH = ("recovery-begin", "recovery-collect", "recovery-finish")
+MIN_GUEST_FREE_KIB = 16_384
 
 
 def run(command):
@@ -75,6 +76,18 @@ class Guest:
 
     def ssh(self, command):
         return run(["ssh", *self.options, "-p", self.port, self.target, command])
+
+    def storage_preflight(self, minimum):
+        output = self.ssh('set -e; uname -a; df -k "$HOME"')
+        if not re.match(r"QNX .+ 8\.0\.\d+ .+ x86_64",output):
+            raise RuntimeError("Expected the authorized QNX 8.0 x86-64 VM")
+        volumes = [line.split() for line in output.splitlines() if re.match(r"^\s*/dev/",line)]
+        if len(volumes)!=1 or len(volumes[0])<6 or not volumes[0][3].isdigit():
+            raise RuntimeError("Could not determine free space on the QNX session filesystem")
+        free = int(volumes[0][3])
+        if free<minimum:
+            raise RuntimeError(f"Insufficient QNX storage: {free} KiB free, {minimum} KiB required. Preserve logs before clearing identified test files.")
+        print(f"QNX storage preflight PASS: {free} KiB free ({minimum} KiB required)")
 
     def prepare(self, directory, witness=None):
         lines = self.ssh('set -e; uname -a; umask 077; mktemp -d "$HOME/framelock-workbench.XXXXXXXX"').splitlines()
@@ -273,7 +286,7 @@ class Workbench:
                 "frame_sequence": self.frame_sequence}
 
 
-def serve(app, port, native_viewer=True):
+def serve(app, port, native_viewer=True, demo_rrd=None):
     if native_viewer:
         from rerun_adapter import encode, parse_recording
         if not (VIEWER/"viewer.js").is_file():
@@ -318,6 +331,10 @@ def serve(app, port, native_viewer=True):
                 elif self.path == "/favicon.ico":
                     self.send_response(204)
                     self.end_headers()
+                elif self.path == "/?demo=1" and native_viewer and demo_rrd:
+                    self.send((NATIVE/"index.html").read_bytes(), "text/html; charset=utf-8")
+                elif self.path == "/demo.rrd" and native_viewer and demo_rrd:
+                    self.send(demo_rrd.read_bytes(),"application/octet-stream")
                 elif self.path in assets:
                     path, mime = assets[self.path]
                     self.send(path.read_bytes(), mime)
@@ -426,17 +443,29 @@ def main():
     parser.add_argument("--prepare", type=Path, help="Upload and launch a fresh guest session, then exit")
     parser.add_argument("--witness", choices=("1","degenerate"), help="Require witness in a new guest session")
     parser.add_argument("--stop-session", action="store_true", help="Stop the processes owned by this session")
+    parser.add_argument("--storage-preflight", action="store_true", help="Read QNX storage and exit before live testing")
+    parser.add_argument("--minimum-free-kib", type=int, default=MIN_GUEST_FREE_KIB)
+    parser.add_argument("--demo-rrd", type=Path, help="Serve a saved RRD through the native file reader at /?demo=1")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--legacy-only", action="store_true", help="Serve only the legacy dashboard without the Rerun SDK")
     modes.add_argument("--rerun", action="store_true", help="Start the native viewer (also the default)")
     args = parser.parse_args()
+    if args.minimum_free_kib<=0:
+        parser.error("--minimum-free-kib must be positive")
+    if args.demo_rrd and (not args.demo_rrd.is_file() or args.demo_rrd.suffix.lower()!=".rrd"):
+        parser.error("--demo-rrd requires an existing .rrd file")
     guest = Guest(args.key, args.ssh_port, args.session)
-    if args.prepare:
+    if args.storage_preflight:
+        try:
+            guest.storage_preflight(args.minimum_free_kib)
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+            parser.exit(1,f"{error}\n")
+    elif args.prepare:
         guest.prepare(args.prepare,args.witness)
     elif args.stop_session:
         guest.call('for f in safety.pid motion.pid sensor.pid; do kill "$(cat "$f")" 2>/dev/null || :; done')
     else:
-        serve(Workbench(guest), args.port,not args.legacy_only)
+        serve(Workbench(guest), args.port,not args.legacy_only,args.demo_rrd)
 
 
 if __name__ == "__main__":
