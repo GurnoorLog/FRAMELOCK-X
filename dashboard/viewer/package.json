@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "build:public": "vite build --config public.vite.config.js"
   },
   "dependencies": {
     "@rerun-io/web-viewer": "0.44.0"

@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "installCommand": "npm --prefix dashboard/viewer ci",
+  "buildCommand": "npm --prefix dashboard/viewer run build:public",
+  "outputDirectory": "build/public-replay",
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'" }
+    ] }
+  ]
+}

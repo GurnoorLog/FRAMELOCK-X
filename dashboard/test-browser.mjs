@@ -4,7 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 const output = resolve(process.env.WORKBENCH_SCREENSHOTS || "build/prompt4/screenshots");
-const rerun = process.argv.includes("--rerun");
+const publicReplay = process.argv.includes("--public-replay");
+const rerun = publicReplay || process.argv.includes("--rerun");
 const hardware = rerun && process.argv.includes("--hardware");
 const baseUrl = process.env.WORKBENCH_URL || "http://127.0.0.1:8765/";
 const url = rerun ? baseUrl : new URL("/legacy/",baseUrl).href;
@@ -132,7 +133,22 @@ try {
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url});
-  if (rerun) {
+  if (publicReplay) {
+    await until(async()=> (await text("#status"))?.includes("Replay QNX"),"public fault replay");
+    assert.equal(await evalPage("Boolean(document.querySelector('#viewer canvas')) && !document.querySelector('[data-action], #controls-launcher')"),true);
+    assert.equal(await evalPage(`(async()=>{
+      const entries=performance.getEntriesByType("resource");
+      const wasm=entries.find(r=>new URL(r.name).pathname.endsWith(".wasm"));
+      return wasm && !entries.some(r=>new URL(r.name).pathname.startsWith("/api/")) &&
+        (await fetch(wasm.name)).headers.get("Content-Type").startsWith("application/wasm") &&
+        (await fetch("/recordings/demo.rbl")).ok;
+    })()`),true);
+    await screenshot("public-fault-1440",1440,900);
+    await evalPage("const recording = document.querySelector('#recording'); recording.value='witness'; recording.dispatchEvent(new Event('change'))");
+    await until(async()=> (await text("#status"))?.includes("Experimental witness"),"public witness replay");
+    await screenshot("public-witness-390",390,844,true);
+    assert.deepEqual(browserLog,[],"Public replay browser console");
+  } else if (rerun) {
     const { testRerun } = await import("./test-rerun.mjs");
     try {
       await testRerun({evalPage,click,text,until,screenshot,canvasClick,send,browserProcessMemory,output,url});

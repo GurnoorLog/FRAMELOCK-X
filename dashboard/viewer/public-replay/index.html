@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FRAMELOCK-X | Recorded QNX simulation</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header>
+    <div><h1>FRAMELOCK-X</h1><p>Interactive replay of a recorded QNX 8.0 simulation.</p></div>
+    <nav aria-label="Project">
+      <a href="https://github.com/GurnoorLog/FRAMELOCK-X">Source</a>
+      <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+      <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/EVIDENCE_INDEX.md">Evidence and tests</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-label="Recording">
+      <label for="recording">Recording</label>
+      <select id="recording">
+        <option value="fault">Optical registration fault</option>
+        <option value="witness">Experimental witness</option>
+      </select>
+      <p id="status" role="status">Starting Rerun…</p>
+    </section>
+    <div id="viewer" aria-label="Rerun recording viewer"></div>
+    <p>At the recorded fault, encoder–optical disagreement reached <strong>202.5 mm</strong> against a <strong>35.1 mm</strong> limit. QNX held the committed pose and rejected the proposal. The verifier reported ambiguity.</p>
+    <p>The recordings come from a simulator. Shared errors can evade the three-source check, and the optional range witness has geometry-dependent coverage.</p>
+    <p><a href="/recordings/demo.rrd">Download fault RRD</a> · <a href="/recordings/demo.rbl">Download blueprint</a> · <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/dashboard/viewer/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
+  </main>
+  <script type="module" src="/replay.js"></script>
+</body>
+</html>

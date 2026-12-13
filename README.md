@@ -1,12 +1,28 @@
 # FRAMELOCK-X
 
-A QNX 8.0 robotics research prototype for the QNX Global Hackathon 2026 Robotics & Medical category. FRAMELOCK-X connects spatial integrity checks to authoritative simulated motion transactions and explicit recovery. It uses three separate native QNX processes and an optional Windows workbench.
+**Active Spatial Integrity Verification on QNX**
+
+FRAMELOCK-X is a QNX-native software safety prototype that verifies spatial consistency before authorizing simulated robot motion. Sensors can report timely, well-formed observations that disagree about where the robot is. The verifier evaluates that disagreement at the point where a simulated step would be committed.
+
+![Rerun showing the recorded optical registration fault](docs/images/public-rerun-fault.png)
+
+The recorded QNX 8.0 replay opens at the optical registration fault. Encoder–optical disagreement reached **202.5 mm** against a **35.1 mm** limit. QNX raised an ambiguous HOLD and rejected the proposal without advancing the authoritative pose. [Publication status and replay setup](docs/PUBLIC_RELEASE_AND_VERCEL.md)
 
 ## Quick start
 
-Use Python 3.11 or later. From a clone or extracted source release, start the workbench and open [localhost:8765](http://127.0.0.1:8765/).
+Build the static, read-only replay with Node 22.12 or later.
 
 ```powershell
+npm --prefix dashboard/viewer ci
+npm --prefix dashboard/viewer run build:public
+python -m http.server 8766 --directory build/public-replay
+```
+
+For the local Live and Replay workbench, install the pinned Python dependencies and build its separate viewer entry. Use Python 3.11 or later.
+
+```powershell
+python -m pip install -r dashboard/viewer/requirements.txt
+npm --prefix dashboard/viewer run build
 python dashboard/gateway.py
 ```
 
@@ -32,6 +48,8 @@ flowchart LR
 - Recovery requires a new epoch and sessions, qualifying captures and explicit finish. The workbench presents committed, proposed and rejected poses, synchronized events, and comparison tables from frozen data.
 
 The [architecture](docs/ARCHITECTURE.md), [IPC design](docs/IPC_DESIGN.md), and [portable algorithm](docs/ALGORITHM.md) describe the implementation and its assumptions.
+
+The optional independent witness compares simulated ranges to three surveyed landmarks. The recorded witness demonstration includes disagreement, two qualifying sets, explicit finish, and a separate commit. Its translation coverage depends on geometry, and heading and correlated faults remain limitations.
 
 ## Evidence and limits
 
