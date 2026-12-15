@@ -46,8 +46,17 @@ try {
   const requests = new Map();
   const pageErrors = [];
   const browserLog = [];
-  socket.onmessage = ({data}) => {
+  let protectedRecordingFetch;
+  socket.onmessage = async ({data}) => {
     const message = JSON.parse(data);
+    if (message.method === "Fetch.requestPaused" && protectedRecordingFetch) {
+      try {
+        await protectedRecordingFetch(message.params);
+      } catch {
+        await send("Fetch.failRequest",{requestId:message.params.requestId,errorReason:"Failed"});
+      }
+      return;
+    }
     if (message.method === "Runtime.exceptionThrown") pageErrors.push(message.params.exceptionDetails);
     if (message.method === "Log.entryAdded" && message.params.entry.level === "error") {
       browserLog.push(`${message.params.entry.url}: ${message.params.entry.text}`);
@@ -142,6 +151,19 @@ try {
       const {success} = await send("Network.setCookie",{url:origin.origin,path,name,value,secure:true,httpOnly:true});
       assert.equal(success,true);
     }
+    // Rerun's URL loader omits the Vercel cookie. Pass through the exact
+    // authenticated CDN response for the two frozen RRD assets in preview QA.
+    const cookie = matching.map(([, , , , , name, value]) => name + "=" + value).join("; ");
+    const recordingUrls = ["demo.rrd","witness.rrd"].map(file => origin.origin + "/recordings/" + file);
+    protectedRecordingFetch = async ({requestId,request}) => {
+      assert.ok(recordingUrls.includes(request.url));
+      const response = await fetch(request.url,{headers:{cookie},redirect:"error"});
+      assert.equal(response.status,200);
+      const body = Buffer.from(await response.arrayBuffer());
+      await send("Fetch.fulfillRequest",{requestId,responseCode:200,
+        responseHeaders:[{name:"Content-Type",value:"application/octet-stream"}],body:body.toString("base64")});
+    };
+    await send("Fetch.enable",{patterns:recordingUrls.map(urlPattern=>({urlPattern}))});
   }
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url});
@@ -154,6 +176,13 @@ try {
     await evalPage("document.querySelector('.primary').click()");
     await until(async()=> {
       const state = await text("#status");
+      if (state?.includes("Replay could not start")) {
+        console.error(await evalPage(`(async()=> {
+          const v = document.querySelector('#viewer').replayViewer;
+          const r = await fetch('/recordings/demo.rrd');
+          return {http:r.status, browserLogs: (await v.getLogs()).map(log=>log.message)};
+        })()`));
+      }
       assert.doesNotMatch(state ?? "", /Replay could not start/);
       return state?.includes("Replay QNX");
     },"public fault replay");
