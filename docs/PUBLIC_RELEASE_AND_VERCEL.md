@@ -1,3 +1,5 @@
+> Current public replay is available at [FRAMELOCK-X Studio](https://framelock-x.vercel.app/demo/). The deployed precision frontend was verified at commit `e5afe89f990f01d478d8213f53b7e626821e528f`. The sections below preserve the original publication audit.
+
 # FRAMELOCK-X public release
 
 The publication target is [GurnoorLog/FRAMELOCK-X](https://github.com/GurnoorLog/FRAMELOCK-X) on `main`. The release builds on verified judge source `1056aa1`. Its publication history preserves the existing GitHub initial commit and local project ancestry. Local baseline `07fd70d` and witness checkpoint `529a317` are retained.

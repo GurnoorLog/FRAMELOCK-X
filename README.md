@@ -8,6 +8,27 @@ FRAMELOCK-X is a QNX-native software safety prototype that verifies spatial cons
 
 The recorded QNX 8.0 replay opens at the optical registration fault. Encoder–optical disagreement reached **202.5 mm** against a **35.1 mm** limit. QNX raised an ambiguous HOLD and rejected the proposal without advancing the authoritative pose. [Publication status and replay setup](docs/PUBLIC_RELEASE_AND_VERCEL.md)
 
+## Core, CLI, and Studio
+
+- **FRAMELOCK-X Core** is the QNX-native spatial verification middleware. It owns simulated motion decisions and the authoritative committed pose.
+- **FRAMELOCK-X CLI** provides read-only native diagnostics, offline verification with the original C11 verifier, and machine-readable reports. See the [CLI guide](CLI/README.md) and [validation report](CLI/VALIDATION.md).
+- **FRAMELOCK-X Studio** is the interactive, read-only browser replay. [Open Studio](https://framelock-x.vercel.app/demo/).
+
+### CLI quick start
+
+From the repository root with CMake, Ninja, a C11 compiler, and Python for tests:
+
+```powershell
+cmake -S CLI -B build/cli -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/cli
+ctest --test-dir build/cli --output-on-failure --no-tests=error
+.\build\cli\framelock.exe inspect --file dashboard/demo.jsonl --event 6
+.\build\cli\framelock.exe inspect --file dashboard/demo.jsonl --event 6 --json
+.\build\cli\framelock.exe verify --file tests/fixtures/recovery.flx --json
+```
+
+The Windows suite passed all 22 methods. On an isolated QNX 8.0 x86-64 VM, native status and pose inspection matched the existing client, including the reported pose and last committed transaction identifiers. Both returned exit 4 when their services were stopped. This run covered the startup pose and service loss. Offline verification reports its own simulated verdict and always marks motion authorization false.
+
 ## Quick start
 
 Build the static, read-only replay with Node 22.12 or later.
