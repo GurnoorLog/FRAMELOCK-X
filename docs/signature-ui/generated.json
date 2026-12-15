@@ -1,0 +1,100 @@
+{
+  "design_system": {
+    "project_name": "FRAMELOCK-X",
+    "category": "Space Tech / Aerospace",
+    "pattern": {
+      "name": "Immersive/Interactive Experience",
+      "sections": "Full-screen interactive element > Guided product tour > Key benefits revealed > CTA after completion",
+      "cta_placement": "After interaction complete + Skip option for impatient users",
+      "color_strategy": "Immersive experience colors. Dark background for focus. Highlight interactive elements.",
+      "conversion": "Measure engagement for the specific audience and device mix. Performance trade-off. Provide skip option. Mobile fallback essential. Provide skip, keyboard, reduced-motion, and non-3D fallback paths. Pause animation when offscreen/hidden and preserve the completed final state when reduced motion is enabled."
+    },
+    "style": {
+      "id": "hud-sci-fi-fui",
+      "name": "HUD / Sci-Fi FUI",
+      "type": "General",
+      "effects": "Glow effects, scanning animations, ticker text, blinking markers, fine line drawing",
+      "keywords": "Futuristic, technical, wireframe, neon, data, transparency, iron man, sci-fi, interface",
+      "best_for": "Sci-fi games, space tech, cybersecurity, movie props, immersive dashboards",
+      "performance": "cost:moderate|drivers:animation,blur",
+      "accessibility": "risk:high|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion",
+      "light_mode": "supported",
+      "dark_mode": "supported"
+    },
+    "colors": {
+      "primary": "#F8FAFC",
+      "on_primary": "#0F172A",
+      "secondary": "#94A3B8",
+      "on_secondary": "#0F172A",
+      "accent": "#3B82F6",
+      "on_accent": "#000000",
+      "background": "#0B0B10",
+      "foreground": "#F8FAFC",
+      "card": "#1E1E23",
+      "card_foreground": "#F8FAFC",
+      "muted": "#232328",
+      "muted_foreground": "#94A3B8",
+      "border": "#1E293B",
+      "destructive": "#EF4444",
+      "on_destructive": "#000000",
+      "ring": "#F8FAFC",
+      "notes": "Star white + launch blue",
+      "cta": "#3B82F6",
+      "text": "#F8FAFC",
+      "on_cta": "#000000"
+    },
+    "typography": {
+      "heading": "Exo",
+      "body": "Roboto Mono",
+      "mood": "science, technology, research, data, futuristic, precise",
+      "best_for": "Science, research, tech documentation, data-heavy sites",
+      "google_fonts_url": "https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap');"
+    },
+    "key_effects": "Glow effects, scanning animations, ticker text, blinking markers, fine line drawing",
+    "anti_patterns": "Generic design + No immersion",
+    "decision_rules": {
+      "must_have": [
+        "constraint:high-tech-feel",
+        "constraint:precision-data"
+      ]
+    },
+    "activated_rules": [
+      {
+        "condition": "must_have",
+        "actions": [
+          "constraint:high-tech-feel",
+          "constraint:precision-data"
+        ]
+      }
+    ],
+    "constraints": [
+      "high-tech-feel",
+      "precision-data"
+    ],
+    "reasoning_default": false,
+    "source_identities": {
+      "product": "Space Tech / Aerospace",
+      "reasoning": "Space Tech / Aerospace",
+      "style": "hud-sci-fi-fui",
+      "color": "Space Tech / Aerospace",
+      "typography": "Science/Tech",
+      "landing": "Immersive/Interactive Experience"
+    },
+    "source_derivations": {
+      "color_mode": null
+    },
+    "severity": "HIGH",
+    "dials": {
+      "variance": null,
+      "variance_label": null,
+      "motion": null,
+      "motion_label": null,
+      "density": null,
+      "density_label": null
+    },
+    "motion_snippet": {},
+    "spacing_scale": null
+  },
+  "persistence": null
+}

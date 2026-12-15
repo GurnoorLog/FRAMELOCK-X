@@ -3,33 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>FRAMELOCK-X | Recorded QNX simulation</title>
+  <meta name="description" content="Recorded spatial integrity verification on QNX 8.0.">
+  <title>FRAMELOCK-X | Spatial integrity verification</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
-    <div><h1>FRAMELOCK-X</h1><p>Interactive replay of a recorded QNX 8.0 simulation.</p></div>
-    <nav aria-label="Project">
-      <a href="https://github.com/GurnoorLog/FRAMELOCK-X">Source</a>
-      <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/ARCHITECTURE.md">Architecture</a>
-      <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/EVIDENCE_INDEX.md">Evidence and tests</a>
-    </nav>
+  <header class="masthead">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"> FRAMELOCK-X</a>
+    <nav aria-label="Project"><a href="/demo/">Replay</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X">GitHub</a></nav>
   </header>
   <main>
-    <section aria-label="Recording">
-      <label for="recording">Recording</label>
-      <select id="recording">
-        <option value="fault">Optical registration fault</option>
-        <option value="witness">Experimental witness</option>
-      </select>
-      <p id="status" role="status">Starting Rerun…</p>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Spatial integrity verification / QNX 8.0</p>
+        <h1>Verify where.<br>Then move.</h1>
+        <p class="intro">FRAMELOCK-X checks independent spatial observations before QNX authorizes simulated motion. Conflicting evidence puts the proposal on hold.</p>
+        <div class="actions"><a class="primary" href="/demo/">Explore simulation <span aria-hidden="true">↗</span></a><a href="https://github.com/GurnoorLog/FRAMELOCK-X">View source</a></div>
+      </div>
+      <figure class="specimen">
+        <figcaption><span>RECORDED OPTICAL REGISTRATION FAULT</span><strong>HOLD</strong></figcaption>
+        <a href="/demo/" aria-label="Open the recorded optical registration fault"><img src="/fault-preview.png" width="1341" height="666" alt="Native Rerun capture of the optical estimate displaced from the committed pose, with the disagreement plotted below."></a>
+      </figure>
     </section>
-    <div id="viewer" aria-label="Rerun recording viewer"></div>
-    <p>At the recorded fault, encoder–optical disagreement reached <strong>202.5 mm</strong> against a <strong>35.1 mm</strong> limit. QNX held the committed pose and rejected the proposal. The verifier reported ambiguity.</p>
-    <p>The recordings come from a simulator. Shared errors can evade the three-source check, and the optional range witness has geometry-dependent coverage.</p>
-    <p><a href="/recordings/demo.rrd">Download fault RRD</a> · <a href="/recordings/demo.rbl">Download blueprint</a> · <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/dashboard/viewer/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
+    <section class="evidence" aria-label="Recorded finding" id="landing-evidence"></section>
   </main>
-  <script type="module" src="/replay.js"></script>
+  <script type="module" src="/evidence.js"></script>
 </body>
 </html>

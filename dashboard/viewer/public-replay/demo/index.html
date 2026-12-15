@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRAMELOCK-X | Recorded QNX simulation</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"> FRAMELOCK-X</a>
+    <nav aria-label="Project"><a href="/demo/" aria-current="page">Replay</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/EVIDENCE_INDEX.md">Evidence</a></nav>
+  </header>
+  <main>
+    <div class="demo-header">
+      <div><p class="eyebrow">Read-only · QNX 8.0</p><h1>Simulation replay</h1></div>
+      <div class="recording"><label for="recording">Recording</label><select id="recording">
+        <option value="fault">Optical registration fault</option>
+        <option value="witness">Experimental witness</option>
+      </select></div>
+    </div>
+    <div class="replay">
+      <section class="canvas" aria-label="Native Rerun viewer">
+        <p id="status" role="status">Starting Rerun…</p>
+        <button id="retry" hidden>Retry recording</button>
+        <div id="viewer"></div>
+      </section>
+      <aside class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Recorded checkpoints</h2>
+        <div id="checkpoints" aria-label="Jump to a recorded event">
+          <button data-event="healthy" disabled>Normal · Motion committed</button>
+          <button data-event="fault" disabled>Hold · Registration fault</button>
+          <button data-event="recovery" disabled>Recovery · Revalidation began</button>
+          <button data-event="confirmed" disabled>Confirmed · Explicit finish</button>
+          <button data-event="resumed" disabled>Normal · New motion committed</button>
+        </div>
+        <div id="finding" aria-live="polite"></div>
+        <p class="caption">Checkpoint summaries describe the selected event. Use the native timeline to inspect individual observations and verification decisions.</p>
+      </aside>
+    </div>
+    <footer><a href="/recordings/demo.rrd">Fault recording</a><a href="/recordings/demo.rbl">Rerun blueprint</a><a href="/recordings/witness.rrd">Witness recording</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/dashboard/viewer/THIRD_PARTY_NOTICES.md">Third-party notices</a></footer>
+  </main>
+  <script type="module" src="/replay.js"></script>
+</body>
+</html>

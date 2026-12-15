@@ -134,7 +134,14 @@ try {
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url});
   if (publicReplay) {
+    await until(async()=> (await text("h1"))?.includes("Verify where."),"public landing");
+    await screenshot("landing-1920",1920,1080);
+    await screenshot("landing-1440",1440,900);
+    await screenshot("landing-390",390,844,true);
+    await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+    await evalPage("document.querySelector('.primary').click()");
     await until(async()=> (await text("#status"))?.includes("Replay QNX"),"public fault replay");
+    assert.match(await text("#finding"),/202\.5 mm.*35\.1 mm/);
     assert.equal(await evalPage("Boolean(document.querySelector('#viewer canvas')) && !document.querySelector('[data-action], #controls-launcher')"),true);
     assert.equal(await evalPage(`(async()=>{
       const entries=performance.getEntriesByType("resource");
@@ -144,6 +151,11 @@ try {
         (await fetch("/recordings/demo.rbl")).ok;
     })()`),true);
     await screenshot("public-fault-1440",1440,900);
+    for (const [event, outcome] of [["healthy",/Motion committed/],["recovery",/REVALIDATING/],["confirmed",/2 qualifying sets/]]) {
+      await evalPage(`document.querySelector('[data-event="${event}"]').click()`);
+      await until(async()=> outcome.test(await text("#finding")),event + " checkpoint");
+    }
+    await screenshot("public-recovery-1920",1920,1080);
     await evalPage("const recording = document.querySelector('#recording'); recording.value='witness'; recording.dispatchEvent(new Event('change'))");
     await until(async()=> (await text("#status"))?.includes("Experimental witness"),"public witness replay");
     await screenshot("public-witness-390",390,844,true);
