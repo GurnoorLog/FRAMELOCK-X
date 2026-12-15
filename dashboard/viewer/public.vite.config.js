@@ -13,19 +13,24 @@ export default defineConfig({
     },
     async load(id) {
       if (id !== "\0virtual:demo-evidence") return;
-      const path = here("../demo.jsonl");
-      this.addWatchFile(path);
-      const capture = await readFile(path, "utf8");
-      const frames = capture.trim().split("\n").map(line => JSON.parse(line));
-      const [healthy, fault, recovery, confirmed, resumed] = [5, 6, 8, 11, 12].map(i => {
-        const {action, time_ns, decision, motion, result} = frames[i];
-        return {
-          action, time: time_ns - frames[0].time_ns, state: result.state,
-          reason: decision?.reason, separation: decision?.ab_m, limit: decision?.ab_limit_m,
-          applied: motion?.applied, sets: result.recovery,
-        };
-      });
-      return "export default " + JSON.stringify({healthy, fault, recovery, confirmed, resumed});
+      async function project(source, start) {
+        const path = here(source);
+        this.addWatchFile(path);
+        const capture = await readFile(path, "utf8");
+        const frames = capture.trim().split("\n").map(line => JSON.parse(line));
+        const origin = frames.find(frame => Number.isSafeInteger(frame.time_ns))?.time_ns;
+        return frames.slice(start).map(({action, time_ns, decision, motion, result}, i) => ({
+          index: i + start, action, time: Number.isSafeInteger(time_ns) ? time_ns - origin : null,
+          state: result.state,
+          reason: decision?.reason === "AMBIGUOUS" ? decision.reason : result.reason,
+          separation: decision?.ab_m, limit: decision?.ab_limit_m,
+          applied: motion?.applied, sets: result.recovery, outcome: result.outcome,
+          pose: result.outcome === 0 ? [result.x_m, result.y_m] : null,
+        }));
+      }
+      const fault = await project.call(this, "../demo.jsonl", 6);
+      const witness = await project.call(this, "../../evidence/witness-v1/native-replay.jsonl", 0);
+      return "export default " + JSON.stringify({fault, witness});
     },
   }],
   build: {

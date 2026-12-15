@@ -11,3 +11,11 @@ Installed UI UX Pro Max with the Codex installer. The generated master and JSON 
 The Vite build projects only the selected checkpoint times, native states, reasons, recovery counts, motion applied flags and residuals from dashboard/demo.jsonl. These are the same source frames used by the frozen fault recording. Recorded checkpoints seek the existing elapsed-time timeline. The guide describes the last explicitly selected checkpoint. Native timeline scrubbing remains independent and continues to show per-frame truth. The witness replay uses its own native event timeline and description.
 
 The public build has no connection to the QNX guest. Run npm --prefix dashboard/viewer run build:public to build and use node dashboard/test-browser.mjs --public-replay --hardware against a static server serving build/public-replay.
+
+## Precision workspace revision
+
+The workspace uses Rerun 0.44.0's runtime panel overrides and reads the active recording, timeline and cursor through its pinned WebViewer getState API. The Options menu releases the overrides and exposes the underlying viewer notices. The pinned module exposes no supported wordmark replacement. The native toolbar, wordmark, menus, blueprint, camera and timeline ship from the original viewer and frozen recording.
+
+The browser joins elapsed-time cursor positions to the latest recorded timed event. QNX event sequence resolves individual events, including those without a usable elapsed timestamp. Shared timestamps require the event timeline, and missing values show a dash. Unknown transaction results have no authoritative pose. Projection data comes from dashboard/demo.jsonl and evidence/witness-v1/native-replay.jsonl; the fault export starts at event 6 and pre-fault positions survive as trajectory history. The first healthy checkpoint is therefore the recorded post-recovery commit. The inspector reports the native result at explicit finish, while residuals describe the captured observation for that same event.
+
+The revised master accepts the skill's neutral hierarchy, native line chart and tabular data, keyboard focus and compact responsive layout. Its suggested drone classification, HUD effects, feature grids, repeated calls to action and external fonts were discarded. The landing image is a crop of the actual Chrome fault view.

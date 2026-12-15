@@ -140,8 +140,14 @@ try {
     await screenshot("landing-390",390,844,true);
     await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
     await evalPage("document.querySelector('.primary').click()");
-    await until(async()=> (await text("#status"))?.includes("Replay QNX"),"public fault replay");
-    assert.match(await text("#finding"),/202\.5 mm.*35\.1 mm/);
+    await until(async()=> {
+      const state = await text("#status");
+      assert.doesNotMatch(state ?? "", /Replay could not start/);
+      return state?.includes("Replay QNX");
+    },"public fault replay");
+    await until(async()=> (await text("#residual")) === "202.5 mm","fault cursor evidence");
+    assert.equal(await text("#limit"),"35.1 mm");
+    assert.match(await text("#decision"),/Ambiguous \/ hold/);
     assert.equal(await evalPage("Boolean(document.querySelector('#viewer canvas')) && !document.querySelector('[data-action], #controls-launcher')"),true);
     assert.equal(await evalPage(`(async()=>{
       const entries=performance.getEntriesByType("resource");
@@ -151,13 +157,17 @@ try {
         (await fetch("/recordings/demo.rbl")).ok;
     })()`),true);
     await screenshot("public-fault-1440",1440,900);
-    for (const [event, outcome] of [["healthy",/Motion committed/],["recovery",/REVALIDATING/],["confirmed",/2 qualifying sets/]]) {
-      await evalPage(`document.querySelector('[data-event="${event}"]').click()`);
-      await until(async()=> outcome.test(await text("#finding")),event + " checkpoint");
+    assert.equal(await evalPage("document.documentElement.scrollHeight <= innerHeight"),true);
+    for (const [event, outcome, name] of [[12,/Motion committed/,"healthy"],[8,/REVALIDATING/,"recovery"],[11,/2 qualifying sets/,"finish"]]) {
+      await evalPage(`{const checkpoint = document.querySelector('#checkpoint'); checkpoint.value='${event}'; checkpoint.dispatchEvent(new Event('change'));}`);
+      await until(async()=> outcome.test(await text("#finding")),name + " checkpoint");
+      assert.equal(await text("#event-id"),"Recorded event #" + event);
+      if (name !== "finish") await screenshot("public-" + name + "-1440",1440,900);
     }
     await screenshot("public-recovery-1920",1920,1080);
     await evalPage("const recording = document.querySelector('#recording'); recording.value='witness'; recording.dispatchEvent(new Event('change'))");
     await until(async()=> (await text("#status"))?.includes("Experimental witness"),"public witness replay");
+    assert.equal(await text("#event-id"),"Recorded event #1");
     await screenshot("public-witness-390",390,844,true);
     assert.deepEqual(browserLog,[],"Public replay browser console");
   } else if (rerun) {

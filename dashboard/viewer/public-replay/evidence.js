@@ -5,7 +5,7 @@ export default evidence;
 
 const landing = document.querySelector("#landing-evidence");
 if (landing) {
-  const {fault} = evidence;
+  const [fault] = evidence.fault;
   landing.innerHTML = `
     <div><span>Encoder–optical separation</span><strong>${mm(fault.separation)}</strong></div>
     <div><span>Recorded threshold</span><strong>${mm(fault.limit)}</strong></div>

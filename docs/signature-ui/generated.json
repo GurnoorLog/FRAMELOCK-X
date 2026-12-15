@@ -1,13 +1,13 @@
 {
   "design_system": {
     "project_name": "FRAMELOCK-X",
-    "category": "Space Tech / Aerospace",
+    "category": "Autonomous Drone Fleet Manager",
     "pattern": {
-      "name": "Immersive/Interactive Experience",
-      "sections": "Full-screen interactive element > Guided product tour > Key benefits revealed > CTA after completion",
-      "cta_placement": "After interaction complete + Skip option for impatient users",
-      "color_strategy": "Immersive experience colors. Dark background for focus. Highlight interactive elements.",
-      "conversion": "Measure engagement for the specific audience and device mix. Performance trade-off. Provide skip option. Mobile fallback essential. Provide skip, keyboard, reduced-motion, and non-3D fallback paths. Pause animation when offscreen/hidden and preserve the completed final state when reduced motion is enabled."
+      "name": "Real-Time / Operations Landing",
+      "sections": "Hero (product + live preview or status) > Key metrics/indicators > How it works > CTA (Start trial / Contact)",
+      "cta_placement": "Primary CTA in nav + After metrics",
+      "color_strategy": "Dark or neutral. Status colors (green/amber/red). Data-dense but scannable.",
+      "conversion": "Offer a demo or sandbox and show trust signals. Label telemetry as live only when backed by a current source, with update time and stale state. Provide pause/hide or update-frequency controls for tickers and previews, stop offscreen/hidden work, support keyboard controls, and render a static final snapshot under reduced motion."
     },
     "style": {
       "id": "hud-sci-fi-fui",
@@ -22,64 +22,64 @@
       "dark_mode": "supported"
     },
     "colors": {
-      "primary": "#F8FAFC",
+      "primary": "#00FF41",
       "on_primary": "#0F172A",
-      "secondary": "#94A3B8",
-      "on_secondary": "#0F172A",
-      "accent": "#3B82F6",
+      "secondary": "#008F11",
+      "on_secondary": "#000000",
+      "accent": "#FF3333",
       "on_accent": "#000000",
-      "background": "#0B0B10",
-      "foreground": "#F8FAFC",
-      "card": "#1E1E23",
-      "card_foreground": "#F8FAFC",
-      "muted": "#232328",
+      "background": "#0D1117",
+      "foreground": "#E6EDF3",
+      "card": "#182424",
+      "card_foreground": "#E6EDF3",
+      "muted": "#25292F",
       "muted_foreground": "#94A3B8",
-      "border": "#1E293B",
+      "border": "#30363D",
       "destructive": "#EF4444",
       "on_destructive": "#000000",
-      "ring": "#F8FAFC",
-      "notes": "Star white + launch blue",
-      "cta": "#3B82F6",
-      "text": "#F8FAFC",
+      "ring": "#00FF41",
+      "notes": "Terminal green + alert red",
+      "cta": "#FF3333",
+      "text": "#E6EDF3",
       "on_cta": "#000000"
     },
     "typography": {
-      "heading": "Exo",
-      "body": "Roboto Mono",
-      "mood": "science, technology, research, data, futuristic, precise",
-      "best_for": "Science, research, tech documentation, data-heavy sites",
-      "google_fonts_url": "https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap",
-      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap');"
+      "heading": "Inter",
+      "body": "Inter",
+      "mood": "minimal, clean, swiss, functional, neutral, professional",
+      "best_for": "Dashboards, admin panels, documentation, enterprise apps, design systems",
+      "google_fonts_url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');"
     },
     "key_effects": "Glow effects, scanning animations, ticker text, blinking markers, fine line drawing",
-    "anti_patterns": "Generic design + No immersion",
+    "anti_patterns": "Slow updates + Poor spatial viz",
     "decision_rules": {
       "must_have": [
-        "constraint:high-tech-feel",
-        "constraint:precision-data"
+        "constraint:real-time-telemetry",
+        "constraint:safety-alerts"
       ]
     },
     "activated_rules": [
       {
         "condition": "must_have",
         "actions": [
-          "constraint:high-tech-feel",
-          "constraint:precision-data"
+          "constraint:real-time-telemetry",
+          "constraint:safety-alerts"
         ]
       }
     ],
     "constraints": [
-      "high-tech-feel",
-      "precision-data"
+      "real-time-telemetry",
+      "safety-alerts"
     ],
     "reasoning_default": false,
     "source_identities": {
-      "product": "Space Tech / Aerospace",
-      "reasoning": "Space Tech / Aerospace",
+      "product": "Autonomous Drone Fleet Manager",
+      "reasoning": "Autonomous Drone Fleet Manager",
       "style": "hud-sci-fi-fui",
-      "color": "Space Tech / Aerospace",
-      "typography": "Science/Tech",
-      "landing": "Immersive/Interactive Experience"
+      "color": "Autonomous Drone Fleet Manager",
+      "typography": "Minimal Swiss",
+      "landing": "Real-Time / Operations Landing"
     },
     "source_derivations": {
       "color_mode": null

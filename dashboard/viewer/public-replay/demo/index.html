@@ -3,42 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FRAMELOCK-X | Recorded QNX simulation</title>
+  <title>FRAMELOCK-X | Spatial integrity</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="workspace">
   <header class="masthead">
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"> FRAMELOCK-X</a>
-    <nav aria-label="Project"><a href="/demo/" aria-current="page">Replay</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/docs/EVIDENCE_INDEX.md">Evidence</a></nav>
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> FRAMELOCK-X</a>
+    <div class="tools">
+      <label for="recording">Recording</label>
+      <select id="recording">
+        <option value="fault">Optical registration fault</option>
+        <option value="witness">Experimental witness</option>
+      </select>
+      <details class="options">
+        <summary>Options</summary>
+        <div>
+          <label><input id="panels" type="checkbox"> Use native panel layout</label>
+          <a href="/recordings/demo.rrd">Download fault recording</a>
+          <a href="/recordings/demo.rbl">Download fault blueprint</a>
+          <a href="/recordings/witness.rrd">Download witness recording</a>
+          <p>About · Rerun 0.44.0 visualization engine</p>
+          <a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/dashboard/viewer/THIRD_PARTY_NOTICES.md">Source and license notices</a>
+        </div>
+      </details>
+    </div>
   </header>
   <main>
     <div class="demo-header">
-      <div><p class="eyebrow">Read-only · QNX 8.0</p><h1>Simulation replay</h1></div>
-      <div class="recording"><label for="recording">Recording</label><select id="recording">
-        <option value="fault">Optical registration fault</option>
-        <option value="witness">Experimental witness</option>
-      </select></div>
+      <div><h1>Spatial integrity</h1><p id="status" role="status">Starting Rerun…</p></div>
+      <label class="tools">Checkpoint
+        <select id="checkpoint" disabled>
+          <option value="">Native timeline</option>
+          <option value="6">Optical fault</option>
+          <option value="8">Revalidation began</option>
+          <option value="11">Explicit finish</option>
+          <option value="12">Healthy motion committed</option>
+        </select>
+      </label>
+      <strong id="phase" class="phase" hidden></strong>
     </div>
     <div class="replay">
       <section class="canvas" aria-label="Native Rerun viewer">
-        <p id="status" role="status">Starting Rerun…</p>
         <button id="retry" hidden>Retry recording</button>
         <div id="viewer"></div>
       </section>
       <aside class="guide" aria-labelledby="guide-title">
-        <h2 id="guide-title">Recorded checkpoints</h2>
-        <div id="checkpoints" aria-label="Jump to a recorded event">
-          <button data-event="healthy" disabled>Normal · Motion committed</button>
-          <button data-event="fault" disabled>Hold · Registration fault</button>
-          <button data-event="recovery" disabled>Recovery · Revalidation began</button>
-          <button data-event="confirmed" disabled>Confirmed · Explicit finish</button>
-          <button data-event="resumed" disabled>Normal · New motion committed</button>
-        </div>
-        <div id="finding" aria-live="polite"></div>
-        <p class="caption">Checkpoint summaries describe the selected event. Use the native timeline to inspect individual observations and verification decisions.</p>
+        <h2 id="guide-title">Verification</h2>
+        <p id="event-id" class="caption">Waiting for replay</p>
+        <dl id="finding">
+          <dt>Spatial residual</dt><dd id="residual" class="measurement">—</dd>
+          <dt>Recorded limit</dt><dd id="limit" class="measurement">—</dd>
+          <dt>Native decision</dt><dd id="decision">—</dd>
+          <dt>Motion transaction</dt><dd id="transaction">—</dd>
+          <dt>Authoritative pose</dt><dd id="pose">—</dd>
+        </dl>
       </aside>
     </div>
-    <footer><a href="/recordings/demo.rrd">Fault recording</a><a href="/recordings/demo.rbl">Rerun blueprint</a><a href="/recordings/witness.rrd">Witness recording</a><a href="https://github.com/GurnoorLog/FRAMELOCK-X/blob/main/dashboard/viewer/THIRD_PARTY_NOTICES.md">Third-party notices</a></footer>
   </main>
   <script type="module" src="/replay.js"></script>
 </body>

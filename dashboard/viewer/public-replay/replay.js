@@ -3,96 +3,153 @@ import evidence, { mm } from "./evidence.js";
 import "./style.css";
 
 const viewer = new WebViewer();
-const selector = document.querySelector("#recording");
-const status = document.querySelector("#status");
-const retry = document.querySelector("#retry");
-const finding = document.querySelector("#finding");
-const checkpoints = [...document.querySelectorAll("[data-event]")];
-const narrow = matchMedia("(max-width: 700px)");
-const recordings = {
-  fault: ["/recordings/demo.rrd", "QNX elapsed"],
-  witness: ["/recordings/witness.rrd", "QNX event"],
-};
-let activeRecording;
+const element = id => document.getElementById(id);
+const selector = element("recording");
+const checkpoint = element("checkpoint");
+const status = element("status");
+const retry = element("retry");
+const phase = element("phase");
+const paths = {fault:"demo.rrd", witness:"witness.rrd"};
+const stores = new Map();
 const params = new URLSearchParams(location.search);
-selector.value = params.get("recording") === "witness" ? "witness" : "fault";
+let busy = false;
+let lastKey;
 
-function fitPanels() {
-  if (!viewer.ready) return;
-  for (const panel of ["blueprint", "selection"]) {
-    viewer.overridePanelState(panel, narrow.matches ? "collapsed" : null);
+function render(event, label = "No matched QNX event") {
+  const unknown = event?.outcome === 2;
+  const known = event?.outcome === 0;
+  const hold = known && event.state?.startsWith("HOLD");
+  const decision = known
+    ? hold ? (event.reason === "AMBIGUOUS" ? "Ambiguous / hold" : event.state.replaceAll("_", " "))
+      : [event.state, event.reason].filter(Boolean).join(" / ")
+    : unknown ? "Unknown reply" : event ? "Unavailable" : "—";
+  const transaction = !known ? (unknown ? "Outcome unknown" : "—")
+    : event.applied === 1 ? "Motion committed"
+    : event.applied === 0 ? "Proposal not committed"
+    : event.action === "finish" && event.state === "VERIFIED"
+      ? `Explicit finish · ${event.sets} qualifying sets` : "No motion transaction";
+  element("event-id").textContent = event ? `Recorded event #${event.index}` : label;
+  element("residual").textContent = Number.isFinite(event?.separation) ? mm(event.separation) : "—";
+  element("limit").textContent = Number.isFinite(event?.limit) ? mm(event.limit) : "—";
+  element("decision").textContent = decision;
+  element("transaction").textContent = transaction;
+  element("pose").textContent = known && event.pose?.every(Number.isFinite)
+    ? `${event.applied === 1 ? "Committed" : "Reported"} · ${event.pose.map(n => n.toFixed(4)).join(", ")} m (XY)`
+    : unknown ? "Unreconciled" : "—";
+  phase.hidden = !event;
+  phase.textContent = hold ? "Hold" : unknown ? "Unknown" : decision.split(" / ")[0];
+  phase.classList.toggle("hold", hold);
+  phase.classList.toggle("critical", unknown || event?.outcome === 1);
+  checkpoint.value = [...checkpoint.options].some(option => option.value === String(event?.index))
+    ? String(event.index) : "";
+}
+
+async function updateInspector() {
+  const state = await viewer.getState();
+  const recording = state.recordings.find(recording => recording.storeId === state.activeStoreId);
+  const source = stores.get(state.activeStoreId);
+  const cursor = recording?.currentTime;
+  if (!busy && retry.hidden) {
+    if (source) selector.value = source;
+    const sourceLabel = source
+      ? "Replay QNX · " + selector.selectedOptions[0].textContent
+      : "Replay · Select a FRAMELOCK-X recording";
+    if (status.textContent !== sourceLabel) status.textContent = sourceLabel;
+  }
+  const time = cursor?.time;
+  let event;
+  let label = "Select a FRAMELOCK-X recording and QNX timeline";
+  if (source && time != null) {
+    if (cursor.timeline === "QNX event") {
+      event = evidence[source].find(frame => frame.index === Number(time));
+    } else if (cursor.timeline === "QNX elapsed") {
+      const elapsed = Number(time);
+      const candidates = evidence[source].filter(frame => frame.time !== null && frame.time <= elapsed);
+      const latest = Math.max(...candidates.map(frame => frame.time));
+      const matches = candidates.filter(frame => frame.time === latest);
+      if (matches.length === 1) [event] = matches;
+      if (matches.length > 1) label = "Shared timestamp · select the QNX event timeline";
+    }
+  }
+  checkpoint.disabled = source !== "fault";
+  checkpoint.closest("label").hidden = source !== "fault";
+  const key = event ? `${source}:${event.index}` : label;
+  if (key !== lastKey) {
+    lastKey = key;
+    render(event, label);
   }
 }
 
-async function seek(name) {
-  const event = evidence[name];
-  await viewer.setTime({
-    recording: activeRecording, timeline: recordings[selector.value][1],
-    durationNanos: event.time, playState: "paused",
-  });
-  const result = event.applied === 1 ? "Motion committed."
-    : event.applied === 0 ? "Proposed motion was not committed."
-    : event.action === "finish" ? `Explicit finish accepted · ${event.sets} qualifying sets.`
-    : "Revalidation started.";
-  const measurement = Number.isFinite(event.separation) && Number.isFinite(event.limit)
-    ? ` · ${mm(event.separation)} separation / ${mm(event.limit)} limit.` : "";
-  finding.textContent = `${event.state}${event.reason ? " / " + event.reason : ""}. ${result}${measurement}`;
-  finding.classList.toggle("hold", name === "fault");
-  for (const button of checkpoints) {
-    button.setAttribute("aria-current", String(button.dataset.event === name));
-  }
-  history.replaceState(null, "", "?event=" + name);
-}
-
-function reportError(error) {
-  status.textContent = "Replay could not start. " + error.message;
-  retry.hidden = false;
+async function seek(store, index) {
+  await viewer.setTime({recording:store, timeline:"QNX event", sequence:index, playState:"paused"});
 }
 
 async function show() {
+  busy = true;
   selector.disabled = true;
+  checkpoint.disabled = true;
+  checkpoint.closest("label").hidden = selector.value !== "fault";
   retry.hidden = true;
-  for (const button of checkpoints) button.disabled = true;
   status.textContent = "Loading recorded QNX evidence…";
-  finding.textContent = "";
-  finding.classList.remove("hold");
+  render(null, "Loading recording");
+  lastKey = undefined;
   try {
     if (!viewer.ready) {
-      await viewer.start(null, document.querySelector("#viewer"), {
+      await viewer.start(null, element("viewer"), {
         width:"100%", height:"100%", hideWelcomeScreen:true, checkForUpdatesOnStartup:false,
         analytics:"off", theme:"dark", renderBackend:"webgl",
       });
+      viewer.overridePanelState("blueprint", "collapsed");
+      viewer.overridePanelState("selection", "collapsed");
     }
-    const [path, timeline] = recordings[selector.value];
-    const {storeIds} = await viewer.open(new URL(path, location.origin).href);
+    const source = selector.value;
+    const {storeIds} = await viewer.open(new URL("/recordings/" + paths[source], location.origin).href);
     if (!storeIds.length) throw Error("Rerun did not load the recording.");
-    activeRecording = storeIds[0];
-    const witness = selector.value === "witness";
-    document.querySelector("#checkpoints").hidden = witness;
-    document.querySelector("#guide-title").textContent = witness ? "Experimental witness" : "Recorded checkpoints";
-    document.querySelector(".caption").hidden = witness;
-    if (witness) {
-      await viewer.setTime({recording:activeRecording, timeline, sequence:1, playState:"paused"});
-      finding.textContent = "Recorded range evidence from the optional witness. Coverage depends on landmark geometry.";
-      history.replaceState(null, "", "?recording=witness");
+    stores.set(storeIds[0], source);
+    if (source === "fault") {
+      const requested = Number(new URLSearchParams(location.search).get("event"));
+      const target = evidence.fault.find(frame => frame.index === requested) ?? evidence.fault[0];
+      await viewer.setTime({recording:storeIds[0], timeline:"QNX elapsed", durationNanos:target.time, playState:"paused"});
     } else {
-      const requested = new URLSearchParams(location.search).get("event");
-      await seek(Object.hasOwn(evidence, requested) ? requested : "fault");
-      for (const button of checkpoints) button.disabled = false;
+      await seek(storeIds[0], 1);
     }
-    fitPanels();
+    await updateInspector();
     status.textContent = "Replay QNX · " + selector.selectedOptions[0].textContent;
   } catch (error) {
-    reportError(error);
+    status.textContent = "Replay could not start. " + error.message;
+    retry.hidden = false;
   } finally {
+    busy = false;
     selector.disabled = false;
   }
 }
 
-for (const button of checkpoints) {
-  button.addEventListener("click", () => void seek(button.dataset.event).catch(reportError));
-}
-selector.addEventListener("change", show);
-retry.addEventListener("click", show);
-narrow.addEventListener("change",fitPanels);
+let reading = false;
+setInterval(async () => {
+  if (!viewer.ready || busy || reading || document.hidden) return;
+  reading = true;
+  try {
+    await updateInspector();
+  } catch {
+    lastKey = undefined;
+    render(null, "Waiting for native cursor");
+  } finally {
+    reading = false;
+  }
+}, 200);
+
+selector.value = params.get("recording") === "witness" ? "witness" : "fault";
+selector.addEventListener("change", () => {
+  history.replaceState(null, "", "?recording=" + selector.value);
+  void show();
+});
+checkpoint.addEventListener("change", async () => {
+  if (!checkpoint.value) return;
+  const {activeStoreId} = await viewer.getState();
+  if (stores.get(activeStoreId) !== "fault") return;
+  await seek(activeStoreId, Number(checkpoint.value));
+  history.replaceState(null, "", "?event=" + checkpoint.value);
+});
+element("panels").addEventListener("change", event => viewer.togglePanelOverrides(!event.target.checked));
+retry.addEventListener("click", () => location.reload());
 void show();
