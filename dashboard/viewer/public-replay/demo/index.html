@@ -15,6 +15,15 @@
         <option value="fault">Optical registration fault</option>
         <option value="witness">Experimental witness</option>
       </select>
+      <label class="tools">Checkpoint
+        <select id="checkpoint" disabled>
+          <option value="">Jump to event</option>
+          <option value="6">Optical fault</option>
+          <option value="8">Revalidation began</option>
+          <option value="11">Explicit finish</option>
+          <option value="12">First post-recovery commit</option>
+        </select>
+      </label>
       <details class="options">
         <summary>Options</summary>
         <div>
@@ -29,33 +38,22 @@
     </div>
   </header>
   <main>
-    <div class="demo-header">
-      <div><h1>Spatial integrity</h1><p id="status" role="status">Starting Rerun…</p></div>
-      <label class="tools">Checkpoint
-        <select id="checkpoint" disabled>
-          <option value="">Native timeline</option>
-          <option value="6">Optical fault</option>
-          <option value="8">Revalidation began</option>
-          <option value="11">Explicit finish</option>
-          <option value="12">Healthy motion committed</option>
-        </select>
-      </label>
-      <strong id="phase" class="phase" hidden></strong>
-    </div>
     <div class="replay">
       <section class="canvas" aria-label="Native Rerun viewer">
         <button id="retry" hidden>Retry recording</button>
         <div id="viewer"></div>
       </section>
       <aside class="guide" aria-labelledby="guide-title">
-        <h2 id="guide-title">Verification</h2>
+        <h1 id="guide-title">Verification</h1>
+        <p id="status" role="status">Starting Rerun…</p>
         <p id="event-id" class="caption">Waiting for replay</p>
+        <strong id="phase" class="phase" hidden></strong>
+        <p id="decision"></p>
         <dl id="finding">
-          <dt>Spatial residual</dt><dd id="residual" class="measurement">—</dd>
+          <dt>Encoder–optical separation</dt><dd id="residual" class="measurement">—</dd>
           <dt>Recorded limit</dt><dd id="limit" class="measurement">—</dd>
-          <dt>Native decision</dt><dd id="decision">—</dd>
-          <dt>Motion transaction</dt><dd id="transaction">—</dd>
-          <dt>Authoritative pose</dt><dd id="pose">—</dd>
+          <dt class="sr-only">Motion transaction</dt><dd id="transaction">—</dd>
+          <dt class="sr-only">Authoritative pose</dt><dd id="pose">—</dd>
         </dl>
       </aside>
     </div>

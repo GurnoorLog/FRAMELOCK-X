@@ -4,6 +4,8 @@ import "./style.css";
 
 const viewer = new WebViewer();
 const element = id => document.getElementById(id);
+// Browser regressions exercise the native viewer's playback API on this replay-only host.
+Object.defineProperty(element("viewer"), "replayViewer", {value: viewer});
 const selector = element("recording");
 const checkpoint = element("checkpoint");
 const status = element("status");
@@ -20,7 +22,7 @@ function render(event, label = "No matched QNX event") {
   const known = event?.outcome === 0;
   const hold = known && event.state?.startsWith("HOLD");
   const decision = known
-    ? hold ? (event.reason === "AMBIGUOUS" ? "Ambiguous / hold" : event.state.replaceAll("_", " "))
+    ? hold ? (event.reason === "AMBIGUOUS" ? "Ambiguous spatial evidence" : event.state.replaceAll("_", " "))
       : [event.state, event.reason].filter(Boolean).join(" / ")
     : unknown ? "Unknown reply" : event ? "Unavailable" : "—";
   const transaction = !known ? (unknown ? "Outcome unknown" : "—")
@@ -33,7 +35,8 @@ function render(event, label = "No matched QNX event") {
   element("limit").textContent = Number.isFinite(event?.limit) ? mm(event.limit) : "—";
   element("decision").textContent = decision;
   element("transaction").textContent = transaction;
-  element("pose").textContent = known && event.pose?.every(Number.isFinite)
+  element("pose").textContent = event?.unchanged ? "Authoritative pose unchanged"
+    : known && event.pose?.every(Number.isFinite)
     ? `${event.applied === 1 ? "Committed" : "Reported"} · ${event.pose.map(n => n.toFixed(4)).join(", ")} m (XY)`
     : unknown ? "Unreconciled" : "—";
   phase.hidden = !event;

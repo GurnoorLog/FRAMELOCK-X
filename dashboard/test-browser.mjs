@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 const output = resolve(process.env.WORKBENCH_SCREENSHOTS || "build/prompt4/screenshots");
@@ -131,6 +131,18 @@ try {
     await send("Performance.enable");
   }
   await send("Page.enable");
+  if (publicReplay && process.env.WORKBENCH_PREVIEW_COOKIES) {
+    const origin = new URL(url);
+    assert.equal(origin.protocol,"https:");
+    const jar = await readFile(process.env.WORKBENCH_PREVIEW_COOKIES,"utf8");
+    const rows = jar.split(/\r?\n/).map(line => line.replace(/^#HttpOnly_/,"").split("\t"));
+    const matching = rows.filter(row => row.length === 7 && row[0] === origin.hostname);
+    assert.ok(matching.length,"Authorized preview cookie is scoped to the test host");
+    for (const [, , path, , , name, value] of matching) {
+      const {success} = await send("Network.setCookie",{url:origin.origin,path,name,value,secure:true,httpOnly:true});
+      assert.equal(success,true);
+    }
+  }
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url});
   if (publicReplay) {
@@ -147,7 +159,8 @@ try {
     },"public fault replay");
     await until(async()=> (await text("#residual")) === "202.5 mm","fault cursor evidence");
     assert.equal(await text("#limit"),"35.1 mm");
-    assert.match(await text("#decision"),/Ambiguous \/ hold/);
+    assert.equal(await text("#decision"),"Ambiguous spatial evidence");
+    assert.equal(await text("#pose"),"Authoritative pose unchanged");
     assert.equal(await evalPage("Boolean(document.querySelector('#viewer canvas')) && !document.querySelector('[data-action], #controls-launcher')"),true);
     assert.equal(await evalPage(`(async()=>{
       const entries=performance.getEntriesByType("resource");
@@ -158,9 +171,44 @@ try {
     })()`),true);
     await screenshot("public-fault-1440",1440,900);
     assert.equal(await evalPage("document.documentElement.scrollHeight <= innerHeight"),true);
+    const native = body => evalPage(`(async () => {
+      const viewer = document.querySelector('#viewer').replayViewer;
+      ${body}
+    })()`);
+    const cursor = () => native(`
+      const state = await viewer.getState();
+      const row = state.recordings.find(r => r.storeId === state.activeStoreId);
+      return {time:Number(row.currentTime.time), mode:row.playState, store:row.storeId};
+    `);
+    async function checkNative(first) {
+      const seek = (event, mode) => native(`await viewer.setTime({
+        timeline:'QNX event', sequence:${event}, playState:'${mode}'
+      });`);
+      const at = event => until(async()=> (await text("#event-id")) === "Recorded event #" + event,
+        "inspector matches native event " + event);
+      await seek(first + 3, "paused");
+      await at(first + 3);
+      await seek(first, "paused");
+      await at(first);
+      await seek(first, "playing");
+      await until(async()=> {
+        const state = await cursor();
+        return state.mode === "playing" && state.time > first &&
+          (await text("#event-id")) !== "Recorded event #" + first;
+      },"native playback and inspector advance");
+      await native("await viewer.setTime({playState:'paused'});");
+      await until(async()=> (await cursor()).mode === "paused","native playback paused");
+      const paused = await cursor();
+      await delay(400);
+      assert.deepEqual(await cursor(),paused,"native paused cursor stays fixed");
+      await seek(first,"paused");
+      await at(first);
+      return paused.store;
+    }
+    const faultStore = await checkNative(6);
     for (const [event, outcome, name] of [[12,/Motion committed/,"healthy"],[8,/REVALIDATING/,"recovery"],[11,/2 qualifying sets/,"finish"]]) {
       await evalPage(`{const checkpoint = document.querySelector('#checkpoint'); checkpoint.value='${event}'; checkpoint.dispatchEvent(new Event('change'));}`);
-      await until(async()=> outcome.test(await text("#finding")),name + " checkpoint");
+      await until(async()=> outcome.test(await text(name === "recovery" ? "#decision" : "#transaction")),name + " checkpoint");
       assert.equal(await text("#event-id"),"Recorded event #" + event);
       if (name !== "finish") await screenshot("public-" + name + "-1440",1440,900);
     }
@@ -168,7 +216,12 @@ try {
     await evalPage("const recording = document.querySelector('#recording'); recording.value='witness'; recording.dispatchEvent(new Event('change'))");
     await until(async()=> (await text("#status"))?.includes("Experimental witness"),"public witness replay");
     assert.equal(await text("#event-id"),"Recorded event #1");
+    const witnessStore = await checkNative(1);
+    assert.notEqual(witnessStore,faultStore,"switch activates a different native store");
     await screenshot("public-witness-390",390,844,true);
+    await evalPage("{const recording=document.querySelector('#recording'); recording.value='fault'; recording.dispatchEvent(new Event('change'));}");
+    await until(async()=> (await text("#residual")) === "202.5 mm","switch back restores fault measurements");
+    assert.equal((await cursor()).store,faultStore);
     assert.deepEqual(browserLog,[],"Public replay browser console");
   } else if (rerun) {
     const { testRerun } = await import("./test-rerun.mjs");

@@ -19,14 +19,19 @@ export default defineConfig({
         const capture = await readFile(path, "utf8");
         const frames = capture.trim().split("\n").map(line => JSON.parse(line));
         const origin = frames.find(frame => Number.isSafeInteger(frame.time_ns))?.time_ns;
-        return frames.slice(start).map(({action, time_ns, decision, motion, result}, i) => ({
+        return frames.slice(start).map(({action, time_ns, decision, motion, result}, i) => {
+          const previous = frames[i + start - 1]?.result;
+          const unchanged = motion?.applied === 0 && result.outcome === 0 && previous?.outcome === 0
+            && ["x_m", "y_m", "heading_rad"].every(key => Number.isFinite(result[key]) && result[key] === previous[key]);
+          return ({
           index: i + start, action, time: Number.isSafeInteger(time_ns) ? time_ns - origin : null,
           state: result.state,
           reason: decision?.reason === "AMBIGUOUS" ? decision.reason : result.reason,
           separation: decision?.ab_m, limit: decision?.ab_limit_m,
-          applied: motion?.applied, sets: result.recovery, outcome: result.outcome,
+          applied: motion?.applied, sets: result.recovery, outcome: result.outcome, unchanged,
           pose: result.outcome === 0 ? [result.x_m, result.y_m] : null,
-        }));
+          });
+        });
       }
       const fault = await project.call(this, "../demo.jsonl", 6);
       const witness = await project.call(this, "../../evidence/witness-v1/native-replay.jsonl", 0);
